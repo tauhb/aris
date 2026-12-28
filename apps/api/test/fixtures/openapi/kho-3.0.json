@@ -1,0 +1,37 @@
+{
+  "openapi": "3.0.3",
+  "info": { "title": "Kho hàng nội bộ", "version": "1.0" },
+  "servers": [{ "url": "https://kho.anphat.test/{ver}", "variables": { "ver": { "default": "v1" } } }],
+  "security": [{ "KhoaKho": [] }],
+  "paths": {
+    "/stock/{sku}": {
+      "parameters": [{ "name": "sku", "in": "path", "required": true, "schema": { "type": "string" }, "description": "Mã hàng" }],
+      "get": { "operationId": "getStockBySku", "summary": "Tra tồn kho theo mã", "tags": ["kho"], "parameters": [{ "name": "warehouse", "in": "query", "schema": { "type": "string" } }] }
+    },
+    "/warehouses": { "get": { "operationId": "listWarehouses", "summary": "Danh sách kho", "tags": ["kho"] } },
+    "/exports": {
+      "post": {
+        "operationId": "createExport", "summary": "Tạo phiếu xuất", "tags": ["phieu"],
+        "parameters": [{ "name": "X-Request-Id", "in": "header", "schema": { "type": "string" } }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ExportInput" } } } }
+      }
+    },
+    "/exports/{id}": { "delete": { "operationId": "cancelExport", "summary": "Huỷ phiếu xuất", "tags": ["phieu"], "parameters": [{ "$ref": "#/components/parameters/ExportId" }] } },
+    "/exports/{id}/file": {
+      "post": { "operationId": "uploadExportFile", "summary": "Tải tệp đính kèm", "parameters": [{ "$ref": "#/components/parameters/ExportId" }],
+        "requestBody": { "content": { "multipart/form-data": { "schema": { "type": "object" } } } } }
+    },
+    "/subscribe": {
+      "post": { "operationId": "subscribe", "summary": "Đăng ký báo tồn", "callbacks": { "onLow": { "{$request.body#/url}": { "post": { "responses": { "200": { "description": "ok" } } } } } } }
+    },
+    "/legacy": { "get": { "operationId": "legacy", "summary": "Cũ", "parameters": [{ "$ref": "./chung.yaml#/components/parameters/X" }] } }
+  },
+  "components": {
+    "securitySchemes": { "KhoaKho": { "type": "apiKey", "in": "header", "name": "X-Api-Key" } },
+    "parameters": { "ExportId": { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } } },
+    "schemas": {
+      "ExportInput": { "type": "object", "required": ["lines"], "properties": { "warehouse": { "type": "string" }, "lines": { "type": "array", "items": { "$ref": "#/components/schemas/Line" } } } },
+      "Line": { "type": "object", "properties": { "sku": { "type": "string" }, "qty": { "type": "integer" }, "parent": { "$ref": "#/components/schemas/Line" } } }
+    }
+  }
+}

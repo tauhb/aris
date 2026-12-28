@@ -1,0 +1,35 @@
+- id: llm-pi-ai
+  config:
+    providers:
+      aris-gateway:
+        displayName: aris gateway
+        apiKeyEnv: ARIS_RUNNER_TOKEN
+        api: openai-completions
+        baseURL: !!js process.env.ARIS_GATEWAY_URL
+        models:
+          - id: mock-a
+            contextWindow: 65536
+          - id: mock-b
+            contextWindow: 65536
+
+- id: session-query-sqlite
+  config:
+    path: ':memory:'
+    openAt: first-search
+
+# Cửa sổ ≤ 64K làm headroom mặc định 65.536 ra ngưỡng âm; đặt riêng cho route aris-gateway.
+- id: compaction-basic
+  config:
+    modelPolicies:
+      - provider: aris-gateway
+        model: mock-a
+        thresholdRatio: 0.7
+        headroomTokens: 4096
+        maxTokens: 2048
+        retainTokens: 4096
+      - provider: aris-gateway
+        model: mock-b
+        thresholdRatio: 0.7
+        headroomTokens: 4096
+        maxTokens: 2048
+        retainTokens: 4096

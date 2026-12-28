@@ -1,0 +1,17 @@
+{
+  "swagger": "2.0",
+  "info": { "title": "Pets", "version": "1" },
+  "host": "pets.test", "basePath": "/v2", "schemes": ["https"],
+  "securityDefinitions": { "co_ban": { "type": "basic" } },
+  "paths": {
+    "/pets": {
+      "get": { "operationId": "listPets", "summary": "Danh sách thú", "parameters": [{ "name": "limit", "in": "query", "type": "integer" }] },
+      "post": { "operationId": "addPet", "summary": "Thêm thú", "parameters": [{ "name": "pet", "in": "body", "required": true, "schema": { "$ref": "#/definitions/Pet" } }] }
+    },
+    "/pets/{id}/photo": {
+      "post": { "operationId": "uploadPhoto", "summary": "Tải ảnh", "consumes": ["multipart/form-data"],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "type": "string" }, { "name": "file", "in": "formData", "type": "file" }] }
+    }
+  },
+  "definitions": { "Pet": { "type": "object", "properties": { "name": { "type": "string" } } } }
+}

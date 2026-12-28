@@ -1,0 +1,1 @@
+ALTER TABLE "computer" ADD COLUMN "lost_at" timestamp with time zone;

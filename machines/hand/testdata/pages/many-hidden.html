@@ -1,0 +1,13 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>nhieu nut</title></head><body>
+<p>Nhiều nút không có hộp</p>
+<div id="d"></div>
+<script>
+const d = document.getElementById('d')
+for (let i = 0; i < 2000; i++) {
+  const b = document.createElement('button')
+  b.textContent = 'n' + i
+  b.style.cssText = 'width:0;height:0;padding:0;border:0;margin:0;overflow:hidden;display:block'
+  d.appendChild(b)
+}
+</script>
+</body></html>

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="vi" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#080d0c">
+<!-- Chạy trước khi vẽ để không nháy sai màu; cùng quy tắc với lib/theme.ts và lib/motion.ts. Trang chia sẻ công khai không đọc lựa chọn đã lưu. -->
+<script>(function(){var d=document.documentElement,g=function(k){try{return localStorage.getItem(k)}catch(e){return null}},m=function(q){try{return matchMedia(q).matches}catch(e){return false}},p=/^\/(share|chia-se)\//.test(location.pathname),t=p?null:g("aris.theme"),f=p?null:g("aris.motion");if(t!=="light"&&t!=="dark")t=m("(prefers-color-scheme: light)")?"light":"dark";if(f!=="full"&&f!=="off")f="normal";if(m("(prefers-reduced-motion: reduce)"))f="off";d.dataset.theme=t;d.dataset.motion=f;var c=document.querySelector('meta[name="theme-color"]');if(c)c.setAttribute("content",t==="light"?"#d9e8e5":"#080d0c")})()</script>
+<title>aris</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/brand/aris-mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Aris">
+<link rel="preload" href="/fonts/inter/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter/inter-vietnamese-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body>
+</html>

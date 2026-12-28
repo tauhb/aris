@@ -1,0 +1,12 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>mo</title></head><body>
+<nut-luu></nut-luu>
+<script>
+customElements.define('nut-luu', class extends HTMLElement {
+  connectedCallback() {
+    const r = this.attachShadow({ mode: 'open' })
+    r.innerHTML = '<p>Bản nháp đơn hàng</p><button>Lưu nháp</button>'
+    r.querySelector('button').onclick = () => { document.title = 'da luu' }
+  }
+})
+</script>
+</body></html>

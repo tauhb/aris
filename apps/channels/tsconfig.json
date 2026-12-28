@@ -1,0 +1,8 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    // zca-js 2.2.0: index.d.ts là `export * from "./dist"` (import thư mục), NodeNext không giải được; trỏ thẳng vào dist/index.d.ts.
+    "paths": { "zca-js": ["./node_modules/zca-js/dist/index.d.ts"] }
+  },
+  "include": ["src", "test"]
+}

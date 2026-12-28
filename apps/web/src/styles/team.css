@@ -1,0 +1,70 @@
+/* NC10: hộp Nhập đội và Xuất đội. Dùng lại .ng, .imp-*, .btn-*; chỉ thêm phần riêng của đội. */
+.tm { width: min(800px, 100%); max-height: calc(100vh - 32px); overflow: auto; }
+.tm-or { display: flex; align-items: center; gap: 12px; color: var(--faint); font-size: 12px; }
+.tm-or::before, .tm-or::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.tm-gh { display: flex; gap: 8px; }
+.tm-gh input { flex: 1; min-width: 0; height: 40px; padding: 0 12px; border: 1px solid var(--control); border-radius: var(--r-card); background: var(--ground); color: var(--text); font: inherit; font-size: 13px; }
+.tm-gh-btn { height: 40px; padding: 0 16px; border-radius: var(--r-control); background: var(--raised); color: var(--text); font-weight: 500; }
+.tm-gh-btn:disabled { opacity: .5; cursor: not-allowed; }
+.tm-hint { margin: -6px 0 0; color: var(--faint); font-size: 12px; line-height: 16px; }
+.tm-sum { display: grid; gap: 4px; }
+.tm-sum b { font-size: 16px; font-weight: 600; }
+.tm-sum > span { color: var(--muted); font-size: 13px; line-height: 18px; }
+.tm-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.tm-chips i, .tm-pill { font-style: normal; padding: 2px 10px; border-radius: var(--r-pill); background: var(--pill-neutral-bg); color: var(--pill-neutral-ink); font-size: 12px; white-space: nowrap; }
+.tm-pill.ok { background: var(--pill-positive-bg); color: var(--pill-positive-ink); }
+.tm-pill.warn { background: var(--pill-warning-bg); color: var(--pill-warning-ink); }
+.tm-pill.bad { background: var(--pill-negative-bg); color: var(--pill-negative-ink); }
+.tm-safe { margin: 0; display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: var(--r-card); background: var(--pill-positive-bg); color: var(--pill-positive-ink); font-size: 13px; line-height: 18px; }
+.tm-safe .i { flex: none; margin-top: 1px; }
+.tm-sec { display: grid; gap: 8px; }
+.tm-sec-h { display: flex; align-items: baseline; gap: 10px; }
+.tm-sec-h b { font-size: 15px; font-weight: 600; }
+.tm-sec-h span { color: var(--faint); font-size: 12px; }
+.tm-box { padding: 2px 14px; border-radius: var(--r-card); background: var(--surface); display: grid; }
+.tm-box > * + *, .tm-col + .tm-col { border-top: 1px solid var(--rule); }
+.tm-col { display: grid; gap: 8px; padding: 0; }
+.tm-line { display: flex; align-items: center; gap: 10px; padding: 12px 0; min-width: 0; }
+.tm-line input[type="checkbox"] { flex: none; width: 16px; height: 16px; margin: 0; accent-color: var(--primary); cursor: pointer; }
+.tm-line .mascot { flex: none; }
+.tm-pick { display: contents; }
+.tm-grow { flex: 1; min-width: 0; display: grid; }
+.tm-grow b { font-weight: 500; overflow-wrap: anywhere; }
+.tm-sub { color: var(--faint); font-size: 12px; line-height: 16px; overflow-wrap: anywhere; }
+.tm-ok-t { color: var(--positive); font-size: 12px; white-space: nowrap; }
+.tm-warn-t { color: var(--warning); font-size: 12px; white-space: nowrap; }
+.tm-link { flex: none; border: 0; background: none; padding: 0; color: var(--muted); font: inherit; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.tm-link:hover { color: var(--text); }
+.tm-text { margin: 0 0 12px 26px; padding: 12px; border-radius: var(--r-control); background: var(--ground); border: 1px solid var(--border); color: var(--muted); font-size: 13px; line-height: 19px; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 280px; overflow: auto; }
+.tm-text > span { display: block; margin-bottom: 6px; color: var(--faint); font-size: 12px; }
+.tm-err { margin: 0 0 12px 0; padding: 8px 10px; border-radius: var(--r-control); background: var(--pill-negative-bg); color: var(--pill-negative-ink); font-size: 13px; line-height: 18px; }
+.tm-common { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: var(--r-card); background: var(--surface); font-size: 13px; }
+.tm-common span { flex: 1; min-width: 0; }
+.tm-common select, .imp-warn select { height: 32px; max-width: 100%; padding: 0 10px; border: 1px solid var(--control); border-radius: var(--r-control); background: var(--ground); color: var(--text); font: inherit; font-size: 13px; }
+.tm-dot { flex: none; width: 12px; height: 12px; border-radius: var(--r-pill); border: 1.5px solid var(--muted); }
+.tm-dot.ok { border-color: var(--positive); background: var(--positive); }
+.tm-foot2 { justify-content: space-between; }
+@media (max-width: 600px) {
+  .tm { width: 100%; max-height: 100%; border-radius: 0; }
+  .tm-line { flex-wrap: wrap; }
+  .tm-line .tm-grow { flex: 1 1 120px; min-width: 120px; }
+  .tm .imp-warn { flex-wrap: wrap; }
+  .tm .imp-warn > span { flex: 1 1 160px; min-width: 0; }
+  .tm .imp-warn select { flex: 1 1 100%; width: 100%; }
+  .tm .imp-step { white-space: nowrap; }
+  .tm-gh { flex-direction: column; }
+  .tm-gh input { flex: none; }
+  .tm-gh-btn { width: 100%; }
+  .tm-common { flex-direction: column; align-items: stretch; }
+  .tm .ng-foot .btn-primary { flex: 1; min-height: 44px; }
+}
+
+.tm-export { width: min(580px, 100%); }
+.tm-dim { opacity: .55; cursor: default; }
+.tm-export .imp-list { padding: 2px 14px; }
+/* Điện thoại: vùng bấm từ 44px. */
+@media (max-width: 767px) {
+  .tm :is(.btn-primary, .btn-text, .icon-btn, .tm-link, .tm-gh-btn) { min-height: 44px; min-width: 44px; }
+  .tm :is(input:not([type="checkbox"], [type="file"]), select), label.tm-line { min-height: 44px; }
+  .tm-pick { display: grid; place-items: center; flex: none; width: 44px; height: 44px; margin: -14px; }
+}

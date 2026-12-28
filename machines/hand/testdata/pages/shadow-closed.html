@@ -1,0 +1,12 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>dong</title></head><body>
+<gio-hang></gio-hang>
+<script>
+customElements.define('gio-hang', class extends HTMLElement {
+  connectedCallback() {
+    const r = this.attachShadow({ mode: 'closed' })
+    r.innerHTML = '<p>Giỏ hàng</p><input type="password" aria-label="Mật khẩu giỏ" value="bi-mat-gio"><button>Xoá giỏ</button>'
+    r.querySelector('button').onclick = () => { document.title = 'da xoa' }
+  }
+})
+</script>
+</body></html>

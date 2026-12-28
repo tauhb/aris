@@ -1,0 +1,138 @@
+{
+  "format": "aris-workflow",
+  "version": 1,
+  "name": "Chuyển tin kênh thành việc",
+  "description": "Tin khách gửi vào kênh được phân loại; tin nhờ làm việc sẽ thành một dòng việc trong bảng.",
+  "graph": {
+    "steps": [
+      {
+        "id": "s_chn00001",
+        "kind": "trigger.channel",
+        "name": "Tin từ kênh",
+        "config": {
+          "channelId": "",
+          "roomId": null,
+          "match": {
+            "mode": "any",
+            "value": ""
+          },
+          "guestsOnly": true
+        },
+        "pos": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "id": "s_pl000001",
+        "kind": "ai.classify",
+        "name": "Phân loại tin",
+        "config": {
+          "text": "{{s_chn00001.text}}",
+          "labels": [
+            {
+              "key": "task",
+              "name": "Cần làm việc",
+              "description": "Khách nhờ làm một việc cụ thể"
+            },
+            {
+              "key": "question",
+              "name": "Hỏi đáp thường",
+              "description": "Hỏi thông tin, không cần giao việc"
+            }
+          ],
+          "minConfidence": 0.7
+        },
+        "pos": {
+          "x": 260,
+          "y": 0
+        }
+      },
+      {
+        "id": "s_wrt00001",
+        "kind": "table.write",
+        "name": "Tạo việc",
+        "config": {
+          "tableId": "",
+          "mode": "add",
+          "values": {
+            "Việc": "{{s_chn00001.text}}",
+            "Người gửi": "{{s_chn00001.from.name}}"
+          }
+        },
+        "pos": {
+          "x": 520,
+          "y": 0
+        }
+      },
+      {
+        "id": "s_ntf00001",
+        "kind": "send.message",
+        "name": "Báo có việc mới",
+        "config": {
+          "to": "member",
+          "userIds": [
+            ""
+          ],
+          "text": "Việc mới từ {{s_chn00001.from.name}}: {{s_chn00001.text}}"
+        },
+        "pos": {
+          "x": 780,
+          "y": 0
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "s_chn00001",
+        "port": "next",
+        "to": "s_pl000001"
+      },
+      {
+        "from": "s_pl000001",
+        "port": "task",
+        "to": "s_wrt00001"
+      },
+      {
+        "from": "s_wrt00001",
+        "port": "done",
+        "to": "s_ntf00001"
+      }
+    ]
+  },
+  "needs": [
+    {
+      "stepId": "s_chn00001",
+      "path": "/channelId",
+      "kind": "channel",
+      "name": "Kênh nhận tin khách"
+    },
+    {
+      "stepId": "s_wrt00001",
+      "path": "/tableId",
+      "kind": "table",
+      "name": "Bảng việc cần làm",
+      "hint": "cần các cột Việc và Người gửi"
+    },
+    {
+      "stepId": "s_wrt00001",
+      "path": "/values/Việc",
+      "kind": "column",
+      "name": "Việc",
+      "hint": "cột kiểu Chữ"
+    },
+    {
+      "stepId": "s_wrt00001",
+      "path": "/values/Người gửi",
+      "kind": "column",
+      "name": "Người gửi",
+      "hint": "cột kiểu Chữ"
+    },
+    {
+      "stepId": "s_ntf00001",
+      "path": "/userIds/0",
+      "kind": "person",
+      "name": "Người nhận thông báo"
+    }
+  ]
+}

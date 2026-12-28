@@ -1,0 +1,170 @@
+/* GĐ 4D quản lý bot: menu chuột phải có Lưu trữ, Xoá; thông báo Đã lưu trữ · Hoàn tác (bản vẽ màn `menu`). */
+
+/* Mục có icon ở đầu (Lưu trữ, Xoá): icon trước chữ như bản vẽ, khác các mục section có dấu chọn ở cuối. */
+.float-menu button.lead { grid-template-columns: 18px minmax(0, 1fr); gap: 10px; }
+.float-menu button.lead .i { width: 18px; height: 18px; color: var(--muted); }
+.float-menu button.lead.danger .i { color: var(--negative); }
+
+/* Thông báo nằm cuối sidebar, ngay trên chân; không đẩy danh sách bot. */
+.sidebar { position: relative; }
+.sidebar-toast { position: absolute; left: 12px; right: 12px; bottom: 70px; z-index: 5; }
+/* 768–1023: cột danh sách trượt có thể đang đóng, toast đứng ngoài cột. */
+body > .sidebar-toast { position: fixed; left: calc(var(--rail-w) + 2 * var(--gap-block) + 12px); right: auto; width: calc(var(--sidebar-width) - 24px); z-index: 20; }
+.undo-toast {
+  display: flex; align-items: center; gap: 10px; padding: 12px 12px 12px 14px; border-radius: var(--r-card);
+  background: var(--primary); color: var(--primary-ink); font-size: 13px; line-height: 18px;
+  box-shadow: var(--shadow-float);
+}
+.undo-toast > span { flex: 1; min-width: 0; }
+.undo-toast .btn-text { flex: none; border: 0; padding: 0; background: transparent; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+.undo-toast .btn-text:hover { text-decoration: underline; text-underline-offset: 3px; }
+.undo-toast .btn-text:focus-visible { outline: 2px solid var(--primary-ink); outline-offset: 2px; border-radius: var(--r-chip); }
+
+/* Hộp Nhân bản (bản vẽ màn `clone`): khung dùng chung .ng của Nhóm mới; linh vật trước tiêu đề, danh sách chép/không chép trên nền surface. */
+.dup { width: min(480px, 100%); }
+.dup-head { gap: 10px; }
+.dup-name { display: grid; gap: 8px; }
+.dup-name label { color: var(--muted); font-size: 13px; font-weight: 400; }
+.dup-name input { height: 40px; padding: 0 14px; border-radius: var(--r-card); }
+.dup-name input[aria-invalid] { border-color: var(--negative); }
+.dup-name .form-error { margin: 0; font-size: 12px; line-height: 18px; }
+.dup-list { padding: 2px 14px; border-radius: var(--r-card); background: var(--surface); display: grid; }
+.dup-row { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.dup-row + .dup-row { border-top: 1px solid var(--rule); }
+.dup-ic { flex: none; width: 16px; height: 16px; display: grid; place-items: center; color: var(--faint); }
+.dup-ic .i { width: 16px; height: 16px; }
+.dup-ic.yes { color: var(--positive); }
+.dup-lab { flex: 1; min-width: 0; }
+.dup-sub { color: var(--faint); font-size: 12px; text-align: right; }
+.dup-mem { cursor: pointer; }
+.dup-mem input { flex: none; width: 16px; height: 16px; margin: 0; accent-color: var(--primary); cursor: pointer; }
+@media (max-width: 640px) { .dup-row { flex-wrap: wrap; padding: 8px 0; } .dup-sub { flex-basis: 100%; padding-left: 26px; text-align: left; } }
+
+/* Hộp Xoá hẳn (bản vẽ màn `delete`): nền hộp là ground để khung gợi ý Lưu trữ (surface) nổi lên; nút Xoá tô màu âm. */
+.del-hard { background: var(--ground); box-shadow: var(--shadow-dialog); }
+.del-hard > .muted { line-height: 20px; }
+.del-keep { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: var(--r-card); background: var(--surface); font-size: 13px; line-height: 18px; }
+.del-keep > .i { flex: none; width: 18px; height: 18px; color: var(--muted); }
+.del-keep > span { flex: 1; }
+.del-keep > .cmp-btn { flex: none; height: 32px; padding: 0 12px; font-size: 13px; }
+.del-hard .del-choice { gap: 4px; }
+.del-hard .del-choice-h { padding-bottom: 4px; color: var(--muted); font-size: 13px; }
+.del-hard .del-choice label { padding: 10px 12px; border: 0; border-radius: var(--r-card); }
+.del-hard .del-choice label:has(input:checked) { background: var(--surface); }
+.del-hard .del-choice span span { color: var(--faint); font-size: 12px; }
+.del-hard .del-end > .cmp-btn:first-child { background: transparent; }
+.del-hard .del-end > .cmp-btn:first-child:hover { background: var(--raised); }
+.del-hard .del-end > .cmp-btn.danger { background: var(--negative); color: var(--on-negative); }
+/* Không tải được ghi chú: lời lỗi ngay trong hộp, chữ Thử lại gạch chân như link. */
+.del-mem-err button { border: 0; padding: 0; background: none; color: inherit; font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+/* Ngăn bot là cột flex (thay grid). Chỉ khi ngăn mở: luật này thắng `.app[data-panel-open] .work > .panel { display: grid }` (cả ở máy nhỏ), còn ngăn đóng vẫn ẩn. */
+.app[data-panel-open] .work > .panel:has(> .bot-tabs) { display: flex; flex-direction: column; }
+.panel:has(> .bot-tabs) > * { flex-shrink: 0; }
+
+/* Menu ⋯ ở đầu ngăn bot (bản vẽ quan-ly-bot, hướng A): Nhân bản…, Export cấu hình…, Lưu trữ, Xoá …. Tên bot và nút Đóng chỉ hiện ở bảng dưới trên điện thoại. */
+.float-menu.bot-more { width: 248px; }
+.bot-more button.lead { grid-template-columns: 18px minmax(0, 1fr) auto; min-height: 38px; font-size: 14px; }
+.bot-more button small { color: var(--faint); font-size: 12px; }
+.bot-more-head, .float-menu .bot-more-close { display: none; }
+@media (max-width: 767px) { .bot-more button.lead { min-height: 44px; } }
+@media (max-width: 640px) {
+  .float-menu.bot-more { left: 8px !important; right: 8px; top: auto !important; bottom: 8px; width: auto; padding: 8px; border-radius: var(--r-block); background: var(--surface); box-shadow: 0 0 0 100vmax var(--scrim-strong), var(--shadow-float); }
+  .bot-more-head { display: block; padding: 10px 12px 8px; color: var(--faint); font-size: 13px; }
+  .bot-more button.lead { min-height: 50px; padding: 0 12px; gap: 12px; font-size: 15px; }
+  .bot-more button.lead .i { width: 20px; height: 20px; }
+  .float-menu .bot-more-close { display: block; margin-top: 6px; min-height: 48px; border-radius: var(--r-card); background: var(--raised); text-align: center; font-size: 15px; font-weight: 500; }
+}
+
+/* Hộp Export cấu hình: khung .ng như Nhân bản; ô kèm ghi chú trên nền raised, chữ phụ mờ. */
+.bot-export { width: min(440px, 100%); }
+.bot-export .ng-note { margin: 0; }
+.bot-export-mem { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: var(--r-card); background: var(--raised); cursor: pointer; }
+.bot-export-mem input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--primary); cursor: pointer; }
+.bot-export-mem > span { display: grid; min-width: 0; }
+.bot-export-mem small { color: var(--faint); font-size: 12px; line-height: 16px; }
+
+/* Cài đặt → Đã lưu trữ (bản vẽ màn `archived`): nhãn Bot/Nhóm mờ, thẻ surface, mỗi dòng linh vật 30, tên, dòng phụ mờ, nút phụ Khôi phục và chữ Xoá hẳn màu âm. */
+.arc .arc-h { margin: 4px 0 -12px; color: var(--muted); font-size: 13px; font-weight: 500; }
+.arc-card { margin: 0; padding: 2px 16px; list-style: none; border-radius: var(--r-card); background: var(--surface); display: grid; }
+.arc-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; min-height: 60px; padding: 8px 0; }
+.arc-row + .arc-row { border-top: 1px solid var(--rule); }
+.arc-row > .mascot, .arc-row > .g-stack { flex: none; }
+.arc-text { flex: 1; min-width: 0; display: grid; }
+.arc-name { font-weight: 500; }
+.arc-sub { color: var(--faint); font-size: 12px; line-height: 16px; }
+.arc-acts { flex: none; display: flex; align-items: center; gap: 4px; }
+.arc-acts .cmp-btn.sm { height: 32px; padding: 0 14px; }
+.arc-del { height: 32px; padding: 0 10px; border: 0; border-radius: var(--r-control); background: transparent; color: var(--negative); font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; }
+.arc-del:hover { background: var(--raised); }
+.arc-done { flex: none; color: var(--positive); font-size: 13px; }
+.arc-err { flex-basis: 100%; margin: 4px 0 0 42px; font-size: 12px; line-height: 18px; }
+/* Mỗi linh vật trong chồng có vỏ để làm mờ thành viên đang lưu trữ; vỏ nhận chỗ đứng của .g-stack. */
+.g-stack > .arc-m { position: absolute; width: 20px; height: 20px; }
+.g-stack > .arc-m:nth-child(1) { left: 0; top: 0; }
+.g-stack > .arc-m:nth-child(2) { right: 0; top: 4px; }
+.g-stack > .arc-m:nth-child(3) { left: 5px; bottom: 0; }
+.g-stack > .arc-m > .mascot { left: 0; top: 0; right: auto; bottom: auto; }
+.arc-dim { opacity: .45; }
+.arc-empty { margin: 0; padding: 16px; border-radius: var(--r-card); background: var(--surface); color: var(--faint); font-size: 13px; }
+.arc-note { margin: 0; color: var(--faint); font-size: 12px; line-height: 18px; }
+/* Điện thoại (Phone.dc.html): hai nút xuống dòng dưới tên, thẳng cột chữ. */
+@media (max-width: 640px) {
+  .arc-card { padding: 2px 14px; }
+  .arc-row { display: grid; grid-template-columns: 30px minmax(0, 1fr); column-gap: 12px; row-gap: 10px; padding: 14px 0; }
+  .arc-acts, .arc-done, .arc-err { grid-column: 2; justify-self: start; margin-left: 0; }
+  .arc-acts { gap: 8px; }
+  .arc-acts .cmp-btn.sm, .arc-del { height: 34px; font-size: 14px; }
+}
+
+/* Hộp Nhập bot từ tệp (bản vẽ màn `import`, `review`): khung .ng; vùng thả viền đứt, ô tệp và danh sách tick trên nền surface,
+   cảnh báo màu cảnh báo nằm trong dòng đang tick. */
+.imp { width: min(560px, 100%); }
+.imp-step { margin-left: 10px; color: var(--faint); font-size: 13px; }
+/* Dòng bước nhận focus khi sang bước 2 chỉ để trình đọc màn hình đọc; không phải chỗ bấm nên không vẽ viền. */
+.imp-step:focus { outline: none; }
+.imp-drop { margin: 0; min-width: 0; display: grid; place-items: center; gap: 8px; padding: 26px 16px; border-radius: var(--r-card); border: 1.5px dashed var(--control); text-align: center; }
+.imp-drop.over { border-color: var(--text); background: var(--surface); }
+.imp-drop > .i { width: 26px; height: 26px; color: var(--muted); }
+.imp-drop-h { font-weight: 500; }
+.imp-drop-sub { color: var(--faint); font-size: 13px; }
+.imp-pick { position: relative; color: var(--text); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.imp-pick:has(input:focus-visible) { outline: 2px solid var(--text); outline-offset: 2px; border-radius: var(--r-chip); }
+.imp-file { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: var(--r-card); background: var(--surface); }
+.imp-file > .i { flex: none; width: 20px; height: 20px; color: var(--muted); }
+.imp-file > span:not(.imp-ok), .imp-who > span:not(.mascot) { flex: 1; min-width: 0; display: grid; }
+.imp-file b, .imp-who b { font-weight: 500; overflow-wrap: anywhere; }
+.imp-file span span, .imp-who span span { color: var(--faint); font-size: 12px; line-height: 16px; }
+.imp-ok { flex: none; display: grid; color: var(--positive); }
+.imp-ok .i { width: 16px; height: 16px; }
+.imp-space label { color: var(--muted); font-size: 13px; font-weight: 400; }
+.imp-space select { height: 40px; border-radius: var(--r-card); }
+.imp-who { display: flex; align-items: center; gap: 12px; }
+.imp-who b { font-weight: 600; }
+.imp-list { padding: 2px 14px; border-radius: var(--r-card); background: var(--surface); display: grid; }
+.imp-row { display: grid; gap: 8px; padding: 12px 0; min-width: 0; }
+.imp-row + .imp-row { border-top: 1px solid var(--rule); }
+.imp-row-h { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.imp-row-h input { flex: none; width: 16px; height: 16px; margin: 0; accent-color: var(--primary); cursor: pointer; }
+.imp-title { flex: 1; font-weight: 500; }
+.imp-sub { min-width: 0; color: var(--faint); font-size: 12px; text-align: right; overflow-wrap: anywhere; }
+.imp-warn { margin-left: 26px; display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: var(--r-control); background: var(--pill-warning-bg); color: var(--pill-warning-ink); font-size: 13px; line-height: 18px; }
+.imp-warn > .i { flex: none; width: 16px; height: 16px; }
+.imp-warn > span { flex: 1; min-width: 0; }
+.imp-warn select { flex: none; max-width: 200px; height: 28px; padding: 0 8px; border: 0; border-radius: var(--r-control); background: var(--surface); color: var(--text); font: inherit; font-size: 13px; }
+.imp-done { display: grid; gap: 6px; padding: 12px 14px; border-radius: var(--r-card); background: var(--pill-warning-bg); color: var(--pill-warning-ink); font-size: 13px; line-height: 18px; }
+.imp-done p { margin: 0; }
+@media (max-width: 640px) {
+  .imp-row-h { flex-wrap: wrap; }
+  .imp-sub { flex-basis: 100%; padding-left: 26px; text-align: left; }
+  .imp-warn { flex-wrap: wrap; margin-left: 0; }
+  .imp-warn select { max-width: 100%; }
+}
+/* Điện thoại: vùng bấm từ 44px. */
+@media (max-width: 767px) {
+  :is(.dup, .del-hard, .bot-export, .imp) :is(.btn-primary, .btn-text, .cmp-btn, .icon-btn), .arc-acts :is(.cmp-btn, .arc-del), .undo-toast .btn-text { min-height: 44px; min-width: 44px; }
+  .dup-name input, .imp-space select, .imp-warn select, .imp-row-h, .dup-row, .bot-export-mem, .del-hard .del-choice label { min-height: 44px; }
+  .undo-toast { padding-block: 4px; }
+  .imp-pick, .del-mem-err button { position: relative; }
+  .imp-pick::after, .del-mem-err button::after { content: ""; position: absolute; inset: -13px -4px; }
+}

@@ -1,0 +1,3 @@
+ALTER TABLE "data_table" ADD COLUMN "template" text;--> statement-breakpoint
+ALTER TABLE "data_table" ADD COLUMN "template_map" jsonb;--> statement-breakpoint
+ALTER TABLE "data_table" ADD CONSTRAINT "data_table_template_chk" CHECK (("data_table"."template" is null and "data_table"."template_map" is null) or ("data_table"."template" is not distinct from 'issues' and "data_table"."template_map" is not null));

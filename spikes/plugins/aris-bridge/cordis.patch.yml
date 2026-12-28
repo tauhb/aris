@@ -1,0 +1,3 @@
+- insert:
+    - id: aris-bridge
+      name: '@aris/bridge'

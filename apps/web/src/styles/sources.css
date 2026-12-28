@@ -1,0 +1,80 @@
+/* Nguồn API (GĐ 5E): menu Thêm nguồn, dòng nguồn, hộp thêm nguồn ba bước, hộp nhập khoá. Chỉ dùng biến sẵn có. */
+.kn-more.src-add { display: block; margin-left: auto; }
+.kn-more.src-more { display: block; }
+.kn-more.src-add .menu { min-width: 200px; }
+/* GĐ 7 P1 điện thoại: nút Thêm nguồn ở hàng nút dưới tên trang, canh trái như nút của Skills; menu mở sang phải. */
+.src-note { margin: 4px 0 0; }
+.src-ask { flex-wrap: wrap; }
+.src-ask .kn-sub { white-space: normal; }
+
+/* .ng.kn-dlg.src-dlg: hơn độ ưu tiên của .kn-dlg (500px) và .ng (520px), không phụ thuộc thứ tự nạp CSS. */
+.ng.kn-dlg.src-dlg { width: min(720px, 100%); }
+.src-dlg .ng-head { gap: 16px; }
+.src-dlg .ng-head h2 { margin-right: auto; }
+.src-dlg .ng-head .icon-btn { margin-left: 0; }
+.src-steps { display: flex; align-items: center; gap: 12px; margin: 0; padding: 0; list-style: none; color: var(--faint); font-size: 13px; }
+.src-steps li { display: inline-flex; align-items: center; gap: 8px; }
+.src-steps li + li::before { content: ""; width: 20px; height: 1px; background: var(--rule); margin-right: 4px; }
+.src-steps li.now, .src-steps li.done { color: var(--text); }
+.src-dot { width: 22px; height: 22px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 12px; font-weight: 600; box-shadow: inset 0 0 0 1px var(--border); }
+.src-steps .now .src-dot, .src-steps .done .src-dot { background: var(--primary); color: var(--primary-ink); box-shadow: none; }
+.src-dot svg.i { width: 13px; height: 13px; }
+
+.src-dlg input, .src-dlg textarea, .src-dlg select { box-sizing: border-box; }
+.src-dlg textarea { width: 100%; resize: vertical; }
+.src-dlg input[aria-invalid="true"], .src-dlg textarea[aria-invalid="true"] { border-color: var(--negative); }
+.src-dlg .field input, .src-dlg .field textarea { width: 100%; }
+.src-dlg .field input.mono, .src-dlg .field textarea.mono { font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; }
+.src-dlg .field textarea.mono { line-height: 20px; }
+.src-err { margin: -8px 0 0; font-size: 13px; display: flex; gap: 6px; align-items: center; }
+.src-err svg.i { flex: none; width: 14px; height: 14px; }
+.src-modes { display: flex; gap: 8px; }
+.src-modes .kn-btn.on { background: var(--active); }
+.src-tags { margin: 0; padding: 0; border: 0; display: grid; gap: 4px; }
+.src-tags legend { padding: 0 0 8px; color: var(--muted); font-size: 13px; }
+.src-name input { width: 100%; max-width: 300px; }
+
+.src-table { padding: 4px 16px; border-radius: var(--r-card); background: var(--surface); max-height: 46vh; overflow: auto; }
+.src-group h3 { margin: 0; padding: 14px 0 8px; font-size: 14px; font-weight: 600; }
+.src-group + .src-group { border-top: 1px solid var(--rule); }
+.src-group ul { margin: 0; padding: 0; list-style: none; }
+.src-op { display: grid; grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1.2fr) auto; align-items: center; gap: 12px; min-height: 44px; border-top: 1px solid var(--rule); }
+.src-op.off { color: var(--faint); }
+.src-m { font-size: 12px; font-weight: 700; letter-spacing: .02em; }
+.src-m.gql { font-weight: 600; letter-spacing: 0; }
+.src-path { font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+.src-op > .bc-switch { grid-column: -2; }
+
+
+.src-auth { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.src-auth select, .src-auth input { height: 40px; padding: 0 12px; border-radius: var(--r-control); border: 1px solid var(--control); background: var(--ground); color: var(--text); font: inherit; font-size: 14px; }
+.src-auth input { flex: 1; min-width: 140px; }
+.src-sel { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding-left: 12px; border-radius: var(--r-control); border: 1px solid var(--control); color: var(--muted); }
+.src-sel select { border: 0; height: 38px; padding-left: 0; background: transparent; }
+.src-sel svg.i { width: 15px; height: 15px; }
+
+@media (max-width: 767px) {
+  .pg-acts > .kn-more.src-add { margin-left: 0; }
+  .pg-acts > .kn-more.src-add .menu { left: 0; right: auto; }
+  /* Điện thoại: tấm toàn màn hình, nội dung cuộn trong tấm, chân nút dính đáy có vạch ngăn và nền che nội dung bên dưới. */
+  .ng-overlay.src-overlay { padding: 0; place-items: stretch; }
+  .ng.kn-dlg.src-dlg { width: 100%; height: 100dvh; max-height: 100dvh; border-radius: 0; box-sizing: border-box; padding: 16px 16px 0; display: flex; flex-direction: column; gap: 16px; overflow: auto; }
+  .src-dlg .kn-form { flex: 1 0 auto; display: flex; flex-direction: column; }
+  .src-dlg .ng-head { flex-wrap: wrap; }
+  .src-dlg .src-steps { order: 3; width: 100%; font-size: 12px; gap: 8px; }
+  .src-dlg .ng-head .icon-btn { order: 2; }
+  .src-table { max-height: none; overflow: visible; }
+  .src-op { grid-template-columns: minmax(0, 1fr) auto; row-gap: 2px; padding: 8px 0; }
+  .src-op .src-op-name { grid-column: 1; }
+  .src-op .src-m, .src-op .src-path { grid-column: 1; font-size: 12px; }
+  .src-op .src-m { display: inline; }
+  .src-op > .bc-switch { grid-column: 2; grid-row: 1 / span 2; }
+  .src-auth > * { flex: 1 1 100%; }
+  /* Vùng bấm từ 44px; công tắc giữ cỡ, chỉ nới lớp bấm trong suốt. */
+  .src-add > button, .src-more > button, .src-dlg :is(button:not(.bc-switch), input:not([type="checkbox"], [type="radio"]), select, textarea, summary), .src-tags label { min-height: 44px; }
+  .src-dlg .icon-btn, .src-more > button { min-width: 44px; }
+  .src-auth select, .src-auth input, .src-dlg .field input { height: 44px; }
+  .src-sel { height: 46px; }
+  .src-dlg .bc-switch::before { content: ""; position: absolute; inset: -12px -5px; }
+  .src-dlg .kn-end { position: sticky; bottom: 0; z-index: 1; margin: auto -16px 0; padding: 12px 16px 16px; background: var(--ground); border-top: 1px solid var(--rule); }
+}

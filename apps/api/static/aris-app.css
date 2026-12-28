@@ -1,0 +1,58 @@
+/* aris-app.css: kiểu cơ bản cho trang App do bot viết (NC8b). Dùng: <link rel="stylesheet" href="…/a-lib/1/aris-app.css">.
+   Chữ hệ thống, không tải font hay tệp ngoài. Lớp: .aris-page, .aris-grid + .col-1…12, .aris-card, .aris-stat, .aris-table, .aris-pill. */
+:root {
+  --aris-bg: #f4f4f2; --aris-surface: #ffffff; --aris-text: #111111; --aris-muted: #555555; --aris-line: #e4e4e0;
+  --aris-accent: #111111; --aris-data: #6cb4ff; --aris-good: #127a3d; --aris-bad: #b42318; --aris-warn: #a15c07;
+  --aris-radius: 12px; --aris-gap: 24px;
+  --aris-font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --aris-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--aris-bg); color: var(--aris-text); font: 15px/22px var(--aris-font); }
+img, svg, canvas { max-width: 100%; height: auto; }
+h1, h2, h3 { margin: 0 0 12px; font-weight: 600; letter-spacing: -0.02em; }
+h1 { font-size: 28px; line-height: 34px; }
+h2 { font-size: 20px; line-height: 28px; }
+h3 { font-size: 16px; line-height: 24px; }
+p { margin: 0 0 12px; }
+a { color: inherit; }
+code, pre { font-family: var(--aris-mono); font-size: 13px; }
+pre { background: var(--aris-bg); padding: 12px; border-radius: 8px; overflow: auto; }
+
+.aris-page { max-width: 1200px; margin: 0 auto; padding: 32px 16px; }
+.aris-muted { color: var(--aris-muted); }
+.aris-num { font-variant-numeric: tabular-nums; }
+
+.aris-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--aris-gap); }
+.col-1 { grid-column: span 1; } .col-2 { grid-column: span 2; } .col-3 { grid-column: span 3; }
+.col-4 { grid-column: span 4; } .col-5 { grid-column: span 5; } .col-6 { grid-column: span 6; }
+.col-7 { grid-column: span 7; } .col-8 { grid-column: span 8; } .col-9 { grid-column: span 9; }
+.col-10 { grid-column: span 10; } .col-11 { grid-column: span 11; } .col-12 { grid-column: span 12; }
+@media (max-width: 720px) { .aris-grid > [class*="col-"] { grid-column: span 12; } }
+
+.aris-card { background: var(--aris-surface); border-radius: var(--aris-radius); padding: 24px; }
+
+.aris-stat { display: flex; flex-direction: column; gap: 4px; }
+.aris-stat .label { color: var(--aris-muted); font-size: 14px; }
+.aris-stat .value { font-size: 28px; line-height: 34px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.aris-stat .delta { font-size: 13px; font-variant-numeric: tabular-nums; }
+.aris-stat .delta.up { color: var(--aris-good); }
+.aris-stat .delta.down { color: var(--aris-bad); }
+
+.aris-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.aris-table th, .aris-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--aris-line); vertical-align: top; }
+.aris-table th { color: var(--aris-muted); font-weight: 500; }
+.aris-table td.num, .aris-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.aris-table tbody tr:last-child td { border-bottom: 0; }
+.aris-scroll { overflow-x: auto; }
+
+.aris-pill { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 999px; background: var(--aris-bg); font-size: 13px; }
+.aris-pill.good { background: #e3f4ea; color: var(--aris-good); }
+.aris-pill.bad { background: #fde8e6; color: var(--aris-bad); }
+.aris-pill.warn { background: #fdf0dc; color: var(--aris-warn); }
+
+.aris-button { display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--aris-accent); color: #fff; font: 600 15px var(--aris-font); cursor: pointer; }
+.aris-chart { position: relative; width: 100%; min-height: 240px; }
+
+@media print { body { background: #fff; } .aris-card { padding: 0; } }

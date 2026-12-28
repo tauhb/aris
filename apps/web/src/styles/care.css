@@ -1,0 +1,107 @@
+/* NC4 Chăm sóc khách (bản vẽ N1–N11). Chỉ dùng token của app: bản tối/sáng đổi theo token, không viết thẳng màu. */
+
+/* ---------- Thẻ "Bot chuyển cho bạn" (N1, N2; 390: N10) ---------- */
+.care-card { align-self: stretch; display: grid; gap: 12px; padding: 16px; border-radius: var(--r-card); background: var(--card-raised); box-shadow: var(--shadow-wait); }
+.care-card > header { display: flex; align-items: center; gap: 10px; }
+.care-card > header b { font-weight: 600; }
+.care-card > header time { margin-left: auto; color: var(--faint); font-size: var(--fs-small); }
+.care-ico { flex: none; width: 28px; height: 28px; border-radius: var(--r-control); display: grid; place-items: center; background: var(--surface); color: var(--warning); }
+.care-ico .i { width: 16px; height: 16px; }
+.care-tags { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.care-reason, .care-row-reason { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-small); line-height: 16px; font-weight: 500; color: var(--warning); white-space: nowrap; }
+.care-reason i, .care-row-reason i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none; }
+.care-chip { display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 8px; border-radius: var(--r-pill); background: var(--pill-neutral-bg); color: var(--pill-neutral-ink); font-size: var(--fs-small); font-weight: 500; }
+.care-chip .i { width: 12px; height: 12px; }
+.care-card p { margin: 0; overflow-wrap: anywhere; }
+.care-card p.care-muted, .care-muted { color: var(--muted); }
+.care-label { color: var(--muted); font-size: var(--fs-small); line-height: 16px; font-weight: 500; }
+.care-suggest { margin: 0; padding: 12px 14px; border-radius: var(--r-card); background: var(--surface); overflow-wrap: anywhere; }
+.care-actions { display: flex; gap: 8px; }
+.care-btn { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 36px; padding: 0 16px; border: 0; border-radius: var(--r-control); background: var(--raised); color: var(--text); font: inherit; font-weight: 500; white-space: nowrap; cursor: pointer; }
+.care-btn:hover { background: var(--active); }
+.care-btn.primary { background: var(--primary); color: var(--primary-ink); }
+.care-btn.primary:hover { opacity: .9; background: var(--primary); }
+.care-fold { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; }
+.care-oneline { min-width: 0; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.care-more { flex: none; display: inline-flex; align-items: center; gap: 4px; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 500; white-space: nowrap; cursor: pointer; justify-self: start; }
+.care-more .i { width: 14px; height: 14px; }
+.care-more[aria-expanded="true"] .i { transform: rotate(180deg); }
+.care-card.collapsed { gap: 8px; padding: 14px 16px; }
+
+/* ---------- Dải "Ngoài giờ làm việc" (N2) ---------- */
+.inbox .ib-after { display: flex; align-items: center; gap: 10px; height: 40px; margin: 0; padding: 0 20px; box-sizing: border-box; background: var(--surface); font-size: 13px; min-width: 0; }
+.inbox .ib-after .i { width: 16px; height: 16px; flex: none; color: var(--warning); }
+.inbox .ib-after b { font-weight: 500; color: var(--warning); white-space: nowrap; }
+.inbox .ib-after span { color: var(--muted); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.inbox .ib-conv:has(> .ib-after) { grid-template-rows: auto auto minmax(0, 1fr) auto; }
+.inbox .ib-conv:has(> .ib-window + .ib-after) { grid-template-rows: auto auto auto minmax(0, 1fr) auto; }
+@media (max-width: 600px) { .inbox .ib-after { padding: 0 16px; } }
+
+/* ---------- Tin thoại (N3) ---------- */
+.msg.care-voice-msg { width: 340px; max-width: 100%; box-sizing: border-box; }
+.care-voice { display: grid; gap: 10px; }
+.care-voice-row { display: flex; align-items: center; gap: 10px; }
+.care-play { flex: none; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; background: var(--primary); color: var(--primary-ink); cursor: pointer; }
+.care-play .i { width: 14px; height: 14px; fill: currentColor; }
+.care-wave { display: flex; align-items: center; gap: 3px; height: 24px; min-width: 0; flex: 1; }
+.care-wave i { width: 3px; flex: none; border-radius: var(--r-pill); background: var(--control); }
+.care-wave i.on { background: var(--text); }
+.care-dur { margin-left: auto; color: var(--muted); font-size: var(--fs-small); font-variant-numeric: tabular-nums; }
+.care-voice-text { display: grid; gap: 4px; }
+.care-voice-text small { color: var(--muted); font-size: var(--fs-small); line-height: 16px; }
+.care-voice-state { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+.care-voice-state.warn { color: var(--warning); }
+.care-voice-state .i { width: 16px; height: 16px; }
+.care-spin { flex: none; width: 14px; height: 14px; border: 2px solid var(--faint); border-top-color: var(--text); border-radius: 50%; animation: care-spin .8s linear infinite; }
+@keyframes care-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .care-spin { animation-duration: 2.4s; } }
+
+/* ---------- Dòng dưới ô soạn ---------- */
+.care-wait { display: flex; align-items: center; gap: 8px; width: 100%; max-width: 720px; margin: 6px auto 0; padding: 0 12px; box-sizing: border-box; color: var(--muted); font-size: var(--fs-small); line-height: 16px; }
+.care-wait .i { width: 14px; height: 14px; flex: none; }
+
+/* ---------- Danh sách: nhãn lý do, "Đã nhắc", chip lọc (N1, N9) ---------- */
+.inbox .care-row-reason { grid-column: 2; grid-row: 2; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.inbox .care-row-reminded { grid-column: 3; grid-row: 2; justify-self: end; color: var(--faint); font-size: var(--fs-small); line-height: 16px; white-space: nowrap; }
+.care-chips { margin: 0; min-width: 0; border-width: 0 0 1px; flex: none; display: flex; gap: 8px; padding: 10px 20px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--border); }
+.care-chips::-webkit-scrollbar { display: none; }
+.care-chips button { flex: none; height: 28px; padding: 0 12px; border: 0; border-radius: var(--r-control); background: var(--raised); color: var(--muted); font: inherit; font-size: 13px; white-space: nowrap; cursor: pointer; }
+.care-chips button:hover { color: var(--text); }
+.care-chips button[aria-pressed="true"] { background: var(--primary); color: var(--primary-ink); font-weight: 500; }
+@media (max-width: 767px) { .care-chips { padding: 10px 16px; } }
+
+/* ---------- Cài đặt → Kênh → chi tiết kênh: nhóm "Chăm sóc khách" (N4, N5, N11) ---------- */
+.care-group { margin: 6px 0 0; padding: 6px 4px 0; color: var(--muted); font-size: 13px; line-height: 18px; font-weight: 400; }
+.care-val { max-width: 60%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.care-pick { position: relative; display: inline-flex; align-items: center; }
+.care-pick select { height: 40px; padding: 0 36px 0 14px; border: 0; border-radius: var(--r-card); box-shadow: inset 0 0 0 1px var(--control); background: var(--ground); color: var(--text); font: inherit; font-weight: 500; appearance: none; cursor: pointer; }
+.care-pick select:disabled { cursor: default; opacity: .7; }
+.care-pick .i { position: absolute; right: 12px; width: 14px; height: 14px; color: var(--muted); pointer-events: none; }
+.care-voice-line { align-items: center; }
+.care-voice-t { display: grid; gap: 2px; min-width: 0; }
+.care-voice-t small { color: var(--muted); font-size: 13px; line-height: 18px; }
+.care-hours-all { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; }
+.care-hours-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.care-note { margin: 0; color: var(--muted); font-size: var(--fs-small); line-height: 16px; }
+
+/* ---------- Admin → Tổng quan: thẻ Tính năng (N6, N7) ---------- */
+.mrv-adm-row.care-feature { grid-template-columns: 36px minmax(0, 1fr) auto; gap: 14px; }
+.care-feature-ico { width: 36px; height: 36px; border-radius: var(--r-control); display: grid; place-items: center; background: var(--sheet-bg); color: var(--text); }
+.care-feature-ico .i { width: 18px; height: 18px; }
+
+/* ---------- Trạng thái "Chăm sóc khách đang tắt" (N8) ---------- */
+.care-off { display: grid; justify-items: center; gap: 8px; padding: 48px 24px; text-align: center; color: var(--muted); }
+.care-off h1, .care-off h3 { margin: 0; color: var(--text); font-size: var(--fs-section); font-weight: 600; }
+.care-off p { margin: 0; max-width: 420px; }
+.care-off-ico { width: 44px; height: 44px; border-radius: var(--r-card); display: grid; place-items: center; background: var(--raised); color: var(--muted); }
+.care-off-ico .i { width: 20px; height: 20px; }
+.inbox .ib-off { grid-column: 1 / -1; grid-row: 1 / -1; min-height: 0; overflow-y: auto; }
+
+/* Điện thoại: vùng bấm từ 44px. */
+@media (max-width: 767px) {
+  .care-btn, .care-more, .care-chips button, .care-pick select { min-height: 44px; }
+  .care-chips button, .care-more { min-width: 44px; }
+  /* Nút nghe giữ cỡ 32px, vùng bấm 44px bằng lớp trong suốt. */
+  .care-play { position: relative; }
+  .care-play::after { content: ""; position: absolute; inset: -6px; }
+}

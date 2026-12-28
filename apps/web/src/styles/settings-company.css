@@ -1,0 +1,38 @@
+/* GĐ 5D Doanh nghiệp (bản vẽ docs/design/doanh-nghiep cd-*): tab Của tôi · Công ty, dòng Quản trị công ty, đề xuất skill, khoá chính sách. */
+.sc-tabs { display: flex; gap: 22px; border-bottom: 1px solid var(--border); }
+.sc-tabs button { height: 36px; padding: 0; border: 0; background: none; color: var(--muted); font: inherit; box-shadow: inset 0 -2px 0 transparent; white-space: nowrap; cursor: pointer; }
+.sc-tabs button:hover { color: var(--text); }
+.sc-tabs button[aria-selected="true"] { color: var(--text); font-weight: 500; box-shadow: inset 0 -2px 0 var(--text); }
+.sc-n { color: var(--faint); font-weight: 400; }
+.sc-body { display: grid; gap: 16px; }
+.sc-body .kn-h { margin: 4px 0 -8px; }
+
+.sc-admin .sc-go { flex: none; color: var(--text); font-size: 14px; font-weight: 500; white-space: nowrap; }
+.sc-admin .kn-link > svg.i:last-child { color: var(--text); }
+
+/* Skills: dòng có nút chữ bên phải; mở nội dung ở dòng riêng */
+.skl-row.sk-row { display: flex; align-items: center; gap: 14px; }
+.sk-row .skl-main { flex: 1; min-width: 0; display: grid; grid-template-columns: 32px minmax(0, 1fr); column-gap: 14px; align-items: center; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.skl-act { flex: none; height: 32px; padding: 0 4px; border: 0; background: transparent; color: var(--text); font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; white-space: nowrap; }
+.skl-act:hover { text-decoration: underline; }
+.skl-act:disabled { opacity: .45; cursor: not-allowed; }
+.skl-s .i, .kn-sub .i { width: 12px; height: 12px; margin-right: 4px; vertical-align: -1px; }
+.skl-p { color: var(--faint); font-size: 12px; line-height: 16px; }
+.skl-p b { font-weight: 500; }
+.skl-p.wait b { color: var(--warning); }
+.skl-p.rej b { color: var(--negative); }
+.sc-skill + .sc-skill { border-top: 1px solid var(--rule); }
+.sc-skill .skl-row + .skl-row { border-top: 0; }
+.sc-skill .sko-body { margin: 0 0 12px 46px; }
+.skl-off { color: var(--faint); font-size: 12px; line-height: 16px; }
+
+/* Kết nối: quy định công ty, app bị khoá */
+.sc-rule > svg.i:last-child, .kn-row.locked > svg.i:last-child { flex: none; color: var(--faint); }
+.sc-rule.off, .kn-row.locked { opacity: .65; }
+.sc-rule.off .kn-name, .kn-row.locked .kn-name { color: var(--muted); }
+.kn-sub b { color: var(--text); font-weight: 500; }
+@media (max-width: 640px) {
+  .skl-row.sk-row { flex-wrap: wrap; }
+  .sk-row .skl-act { margin-left: 46px; }
+  .sc-admin .kn-row { flex-wrap: wrap; }
+}

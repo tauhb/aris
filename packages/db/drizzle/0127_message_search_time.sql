@@ -1,0 +1,1 @@
+CREATE INDEX "message_org_time_idx" ON "message" USING btree ("org_id","created_at","id");

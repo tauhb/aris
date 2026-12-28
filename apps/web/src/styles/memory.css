@@ -1,0 +1,107 @@
+/* GĐ 3A: memory của bot, việc đang làm, memory chung, hộp xoá bot. Bám bản vẽ docs/design/3a (đã duyệt). */
+.block.mem { padding: 0; gap: 0; overflow: clip; }
+.block > .mem-head { display: flex; align-items: center; justify-content: flex-start; gap: 8px; padding: 16px 18px 10px; }
+.mem-head h3 { font-size: var(--fs-section); font-weight: 600; min-width: 0; }
+.mem-head .cmp-toggle { gap: 6px; }
+.mem-meta { color: var(--faint); font-size: var(--fs-small); white-space: nowrap; }
+.mem-tools { margin-left: auto; display: flex; gap: 2px; }
+.mem-tools .icon-btn, .mem-acts .icon-btn { width: 28px; height: 28px; border-radius: var(--r-control); color: var(--faint); }
+.mem-tools .icon-btn:disabled { opacity: .4; cursor: not-allowed; }
+.mem-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: start; padding: 9px 18px; border-top: 1px solid var(--rule); }
+.mem-item p { font-size: 13px; line-height: 20px; overflow-wrap: anywhere; }
+.mem-who { display: block; margin-top: 2px; color: var(--faint); font-size: var(--fs-small); line-height: 16px; }
+.mem-item.is-new { background: color-mix(in oklab, var(--accent) 7%, transparent); }
+.mem-item.is-edit { --faint: var(--muted); grid-template-columns: minmax(0, 1fr); background: var(--active); }
+.mem-acts { display: flex; margin: -4px -6px -4px 0; opacity: 0; transition: opacity var(--t-hover) ease; }
+.mem-item:hover .mem-acts, .mem-item:focus-within .mem-acts, .mem-task:hover .mem-acts, .mem-task:focus-within .mem-acts { opacity: 1; }
+@media (hover: none) { .mem-acts { opacity: 1; } }
+.mem-edit { display: grid; gap: 6px; }
+.mem-edit textarea { width: 100%; min-height: 54px; resize: none; field-sizing: content; padding: 8px 10px; border: 1px solid var(--control); border-radius: var(--r-control); background: var(--ground); color: var(--text); font: inherit; font-size: 13px; line-height: 20px; }
+.mem-edit-acts { display: flex; justify-content: flex-end; gap: 6px; }
+.mem-add { display: flex; gap: 8px; padding: 10px 14px 14px; border-top: 1px solid var(--rule); }
+.mem-add input { flex: 1; min-width: 0; height: 34px; padding: 0 12px; border: 1px solid var(--control); border-radius: var(--r-control); background: var(--ground); color: var(--text); font: inherit; font-size: 13px; }
+.mem-add input::placeholder { color: var(--faint); }
+.mem-empty { padding: 10px 18px 12px; border-top: 1px solid var(--rule); color: var(--faint); font-size: 13px; }
+.mem-pad { padding: 0 18px 12px; }
+.mem-conflict { display: grid; gap: 8px; margin: 0 14px 12px; padding: 12px 14px; border-radius: var(--r-card); background: var(--pill-warning-bg); color: var(--pill-warning-ink); font-size: 13px; line-height: 20px; }
+.mem-conflict b { color: var(--text); font-weight: 500; }
+.mem-conflict-acts { display: flex; flex-wrap: wrap; gap: 6px; }
+.mem-conflict .cmp-btn { color: inherit; }
+.mem-revs { border-top: 1px solid var(--rule); }
+.mem-rev { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 18px; color: var(--muted); font-size: 13px; }
+.mem-rev + .mem-rev { border-top: 1px solid var(--rule); }
+.mem-rev b { color: var(--text); font-weight: 500; }
+.mem-revs .mem-empty { border-top: 0; }
+
+/* việc đang làm */
+.mem-task { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 9px 18px; border-top: 1px solid var(--rule); font-size: 13px; line-height: 20px; }
+.mem-check { display: block; cursor: pointer; }
+.mem-check input:focus-visible + .mem-box { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mem-check input:disabled + .mem-box { cursor: default; }
+.mem-box { display: grid; place-items: center; width: 16px; height: 16px; margin-top: 2px; padding: 0; border: 1.5px solid var(--control); border-radius: var(--r-chip); background: transparent; color: var(--primary-ink); cursor: pointer; }
+.mem-box svg.i { width: 12px; height: 12px; stroke-width: 2; }
+.mem-check:hover input:not(:disabled) + .mem-box { border-color: var(--text); }
+.mem-task.is-done .mem-box { background: var(--positive); border-color: var(--positive); }
+.mem-task.is-done p { color: var(--faint); text-decoration: line-through; }
+.mem-note { display: block; color: var(--faint); font-size: var(--fs-small); }
+.mem-fold { display: flex; align-items: center; gap: 8px; width: 100%; padding: 10px 18px; border: 0; border-top: 1px solid var(--rule); background: none; color: var(--muted); font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
+.mem-fold:hover { color: var(--text); }
+.mem-fold svg.i { color: var(--faint); transition: transform .15s; }
+.mem-fold[aria-expanded="true"] svg.i { transform: rotate(90deg); }
+@media (prefers-reduced-motion: reduce) { .mem-fold svg.i { transition: none; } }
+
+/* Bảng ghi chú (trang Memory) */
+/* clip (không phải hidden): hidden biến bảng thành vùng cuộn, lưới .pg-body cao cố định ép hàng của nó tới 0 và cắt mất ghi chú (NC7). */
+.mem-table { border: 0; border-radius: var(--r-card); background: var(--surface); overflow: clip; }
+.mem-table table, .mem-table thead, .mem-table tbody { display: block; width: 100%; }
+.mem-table th, .mem-table td { padding: 0; font-weight: 400; text-align: left; min-width: 0; }
+.mem-tr { display: grid; grid-template-columns: minmax(0, 1fr) 190px 64px; gap: 16px; align-items: center; min-height: 44px; box-sizing: border-box; padding: 12px 20px; }
+.mem-tr + .mem-tr { border-top: 1px solid var(--rule); }
+.mem-tr > :first-child { overflow-wrap: anywhere; }
+.mem-table tbody .mem-tr { border-top: 1px solid var(--rule); }
+.mem-th { padding-bottom: 6px; color: var(--faint); font-size: var(--fs-small); }
+.mem-tr .mem-acts { opacity: 1; }
+.mem-by { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
+.mem-table .mem-add, .mem-table .mem-empty { border-top: 1px solid var(--rule); }
+.mem-space { max-width: 320px; }
+
+/* hộp xoá bot */
+.del-bot { width: min(480px, 100%); padding: 24px; border-radius: var(--r-block); background: var(--surface); box-shadow: var(--shadow-dialog); display: grid; gap: 16px; }
+.del-bot h2 { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 600; }
+.del-bot .muted { color: var(--muted); }
+.del-choice { display: grid; gap: 8px; }
+.del-choice label { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; padding: 12px 14px; border: 1px solid var(--rule); border-radius: var(--r-card); cursor: pointer; }
+.del-choice label:hover { --muted: var(--text); background: var(--active); }
+.del-choice label:has(input:checked) { border-color: var(--control); background: var(--active); }
+.del-choice input { margin-top: 3px; accent-color: var(--text); }
+.del-choice b { display: block; font-weight: 500; }
+.del-choice span span { display: block; color: var(--muted); font-size: 13px; }
+.del-end { display: flex; justify-content: flex-end; gap: 8px; }
+
+/* GĐ 7 P1: trang Memory (bản vẽ Memory, DtMemory). Bảng dùng .mem-table; hộp Lịch sử dùng khuôn .ng của 7A. */
+.mem-page { max-width: 920px; }
+.mem-status { padding: 8px 12px; font-size: 13px; line-height: 20px; }
+.mem-status:not(.form-error) { color: var(--muted); }
+.mem-page > .sum { color: var(--muted); font-size: 13px; line-height: 20px; }
+.mem-page > .mrv-row { margin: 0; padding: 14px 20px; border-radius: var(--r-card); background: var(--surface); }
+.mem-hist { width: min(560px, 100%); }
+
+/* ngăn bot trên điện thoại: phủ toàn màn dưới thanh trên (768–899 nổi ở frame.css; ≥ 900 nằm cạnh chat) */
+@media (max-width: 767px) {
+  .app[data-panel-open] .work > .panel { display: grid; position: fixed; top: var(--topbar); right: 0; bottom: 0; z-index: 12; width: 100%; border-left: 0; background: var(--sheet-bg); }
+}
+@media (max-width: 760px) {
+  .mem-acts { opacity: 1; }
+  .mem-tr { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; }
+  .mem-th { display: none; }
+  .mem-tr > :nth-child(2) { grid-column: 1; grid-row: 2; }
+  .mem-tr > :nth-child(3) { grid-column: 2; grid-row: 1 / 3; }
+}
+@media (max-width: 767px) {
+  :is(.mem-page, .block.mem) :is(button, a.ghost, select, textarea, input:not([type="checkbox"], [type="radio"])), .del-bot button, .del-choice label { min-height: 44px; }
+  :is(.mem-page, .block.mem) .icon-btn { min-width: 44px; min-height: 44px; }
+  .mem-task { min-height: 44px; }
+  .mem-check { position: relative; }
+  .mem-check::after { content: ""; position: absolute; inset: -13px -10px; }
+  .mem-page .switch::before, .block.mem .switch::before { content: ""; position: absolute; inset: -12px -5px; }
+}

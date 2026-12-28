@@ -1,0 +1,61 @@
+import { act, fireEvent, render, screen } from '@testing-library/react'
+import { afterEach, expect, test, vi } from 'vitest'
+import { HoldToTalk } from '../src/shell/HoldToTalk.tsx'
+import { installFakeRecognition, uninstallSpeech } from './speech-fakes.ts'
+
+afterEach(() => { uninstallSpeech(); vi.useRealTimers() })
+const props = () => ({ onBegin: vi.fn(), onText: vi.fn(), onDone: vi.fn(), onListening: vi.fn() })
+
+test('không có API thì không hiện nút', () => {
+  render(<HoldToTalk {...props()} />)
+  expect(screen.queryByRole('button', { name: 'Giữ để nói' })).toBeNull()
+})
+test('giữ → nghe (aria-pressed), chữ tạm và chữ chốt đi ra onText, thả → onDone', () => {
+  vi.useFakeTimers()
+  const r = installFakeRecognition(); const p = props()
+  render(<HoldToTalk {...p} />)
+  const btn = screen.getByRole('button', { name: 'Giữ để nói' })
+  fireEvent.pointerDown(btn, { button: 0, pointerId: 1 })
+  expect(p.onBegin).toHaveBeenCalled()
+  expect(btn.getAttribute('aria-pressed')).toBe('true')
+  expect(p.onListening).toHaveBeenLastCalledWith(true)
+  act(() => r.last().say([['xin chào', false]]))
+  expect(p.onText).toHaveBeenLastCalledWith('xin chào')
+  vi.advanceTimersByTime(1000)
+  act(() => { r.last().say([['xin chào', true]]); fireEvent.pointerUp(btn, { pointerId: 1 }) })
+  expect(p.onText).toHaveBeenLastCalledWith('xin chào')
+  expect(p.onDone).toHaveBeenCalled()
+  expect(p.onListening).toHaveBeenLastCalledWith(false)
+  expect(btn.getAttribute('aria-pressed')).toBe('false')
+})
+test('giữ dưới 0,3 giây: huỷ, trả chữ rỗng, hiện "Giữ nút để nói"', () => {
+  vi.useFakeTimers()
+  installFakeRecognition(); const p = props()
+  render(<HoldToTalk {...p} />)
+  const btn = screen.getByRole('button', { name: 'Giữ để nói' })
+  fireEvent.pointerDown(btn, { button: 0, pointerId: 1 })
+  vi.advanceTimersByTime(100)
+  act(() => { fireEvent.pointerUp(btn, { pointerId: 1 }) })
+  expect(p.onText).toHaveBeenLastCalledWith('')
+  expect(screen.getByRole('status').textContent).toBe('Giữ nút để nói')
+})
+test('bị chặn mic thì hiện dòng hướng dẫn', () => {
+  vi.useFakeTimers()
+  const r = installFakeRecognition(); const p = props()
+  render(<HoldToTalk {...p} />)
+  const btn = screen.getByRole('button', { name: 'Giữ để nói' })
+  fireEvent.pointerDown(btn, { button: 0, pointerId: 1 })
+  act(() => { r.last().fail('not-allowed'); r.last().stop() })
+  expect(screen.getByRole('status').textContent).toBe('Trình duyệt đang chặn mic của aris. Mở cài đặt trang để bật lại.')
+})
+test('Space giữ trên nút cũng nghe, nhả thì dừng', () => {
+  vi.useFakeTimers()
+  const r = installFakeRecognition(); const p = props()
+  render(<HoldToTalk {...p} />)
+  const btn = screen.getByRole('button', { name: 'Giữ để nói' })
+  fireEvent.keyDown(btn, { key: ' ', code: 'Space' })
+  expect(r.last().started).toBe(true)
+  vi.advanceTimersByTime(800)
+  act(() => { r.last().say([['ừ', true]]); fireEvent.keyUp(btn, { key: ' ', code: 'Space' }) })
+  expect(p.onDone).toHaveBeenCalled()
+})

@@ -1,0 +1,25 @@
+{
+  "name": "@aris/desktop",
+  "productName": "aris",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json && tsc -p tsconfig.preload.json && node scripts/build-preload.mjs",
+    "dev": "pnpm build && electron .",
+    "dist": "node scripts/dist.mjs",
+    "dist:dev": "node scripts/dist.mjs --dev",
+    "icons": "electron scripts/make-icons.mjs",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "electron": "45.3.2",
+    "electron-builder": "26.18.0",
+    "vitest": "3.2.4"
+  },
+  "dependencies": {
+    "electron-updater": "6.8.11"
+  }
+}

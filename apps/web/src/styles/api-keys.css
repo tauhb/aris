@@ -1,0 +1,53 @@
+/* NC11: Cài đặt → Khoá API. Chỉ dùng token sẵn có. */
+.ak { display: flex; flex-direction: column; gap: 20px; }
+.ak-head { display: flex; align-items: flex-end; gap: 16px; padding-right: 44px; }
+.ak-head h2 { margin: 0; }
+.ak-head .sum { max-width: 600px; }
+.ak-head > .btn-primary { margin-left: auto; flex: none; }
+.ak-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ak-tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: var(--r-control); background: var(--surface); align-self: flex-start; }
+.ak-tabs button { height: 30px; padding: 0 14px; border: 0; border-radius: var(--r-control); background: transparent; color: var(--muted); font: inherit; font-size: 13px; cursor: pointer; }
+.ak-tabs button[aria-selected="true"] { background: var(--raised); color: var(--text); }
+.ak-table-wrap { overflow-x: auto; border-radius: var(--r-card); background: var(--surface); }
+.ak-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.ak-table th { padding: 12px 16px; text-align: left; font-weight: 400; font-size: var(--fs-small); color: var(--faint); white-space: nowrap; }
+.ak-table td { padding: 12px 16px; border-top: 1px solid var(--rule); vertical-align: middle; }
+.ak-table td:first-child b, .ak-table td b { display: block; font-weight: 500; color: var(--text); }
+.ak-table code { display: block; margin-top: 2px; font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--faint); }
+.ak-table tr.ak-off td { color: var(--faint); }
+.ak-table tr.ak-off td b { color: var(--muted); text-decoration: line-through; }
+.ak-level { display: inline-block; padding: 2px 10px; border-radius: var(--r-pill); background: var(--raised); color: var(--text); font-size: var(--fs-small); white-space: nowrap; }
+.ak-level.ak-run { color: var(--accent); }
+.ak-level.ak-manage { color: var(--warning); }
+.ak-off .ak-level { --faint: var(--muted); color: var(--faint); }
+.ak-empty { display: grid; justify-items: start; gap: 10px; padding: 28px 24px; border-radius: var(--r-card); background: var(--surface); }
+.ak-empty h3 { font-size: 16px; font-weight: 600; }
+.ak-cli { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 16px; padding: 16px 20px; border-radius: var(--r-card); background: var(--surface); }
+.ak-cli > span { flex: 1 1 280px; display: grid; gap: 2px; min-width: 0; }
+.ak-cli small { color: var(--muted); font-size: 13px; }
+.ak-cli code, .ak-dlg code { font: 12.5px ui-monospace, SFMono-Regular, Menlo, monospace; }
+.ak-cli a.cmp-btn { text-decoration: none; }
+.ak-doc { color: var(--muted); font-size: 13px; }
+.ak-dlg { width: min(560px, 100%); }
+.ak-form { display: grid; gap: 14px; }
+.ak-levels { display: grid; gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.ak-levels legend { padding: 0; margin-bottom: 8px; font-weight: 500; }
+.ak-levels label { display: flex; align-items: flex-start; gap: 10px; padding: 10px 14px; border: 1px solid var(--control); border-radius: var(--r-card); cursor: pointer; }
+.ak-levels label.on { --faint: var(--muted); border-color: var(--accent); background: var(--active); }
+.ak-levels input { margin-top: 3px; }
+.ak-levels span { display: grid; gap: 2px; }
+.ak-levels small { color: var(--muted); font-size: 13px; }
+.ak-note { color: var(--faint); font-size: var(--fs-small); }
+.ak-warn { padding: 10px 14px; border-radius: var(--r-card); background: var(--active); color: var(--warning); font-size: 13px; }
+.ak-copy { display: flex; gap: 8px; }
+.ak-copy input { flex: 1; min-width: 0; }
+.field input.mono { font: 12.5px ui-monospace, SFMono-Regular, Menlo, monospace; }
+.ak-snip { display: grid; gap: 8px; min-width: 0; }
+.ak-pre { margin: 0; padding: 12px 14px; max-height: 220px; overflow: auto; border-radius: var(--r-card); background: var(--surface); font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre; }
+.ak-end { display: flex; justify-content: flex-end; gap: 8px; }
+.ak-dlg .cmp-btn.danger { background: var(--negative); color: var(--on-negative); }
+
+@media (max-width: 760px) {
+  .ak-head { flex-direction: column; align-items: stretch; padding-right: 0; }
+  .ak-head > .btn-primary { margin-left: 0; justify-content: center; }
+}

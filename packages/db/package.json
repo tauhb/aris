@@ -1,0 +1,12 @@
+{
+  "name": "@aris/db",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": { "test": "vitest run", "generate": "drizzle-kit generate" },
+  "dependencies": { "@aris/contracts": "workspace:*", "cron-parser": "5.10.2", "drizzle-orm": "0.45.4", "pg": "8.23.1" },
+  "devDependencies": {
+    "@aris/testkit": "workspace:*", "@types/node": "24.10.1", "@types/pg": "8.23.1",
+    "drizzle-kit": "0.31.11", "vitest": "3.2.4"
+  }
+}

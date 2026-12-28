@@ -1,0 +1,23 @@
+{
+  "name": "@aris/stack",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "dev": "tsx src/dev.ts"
+  },
+  "dependencies": {
+    "@aris/db": "workspace:*",
+    "@aris/testkit": "workspace:*",
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "@types/pg": "8.23.1",
+    "tsx": "4.20.6",
+    "vitest": "3.2.4"
+  }
+}

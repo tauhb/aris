@@ -1,0 +1,177 @@
+{
+ "steps": [
+  {
+   "id": "s_trigger1",
+   "kind": "trigger.call",
+   "name": "Được gọi",
+   "config": {
+    "fields": [
+     {
+      "key": "ten",
+      "name": "Tên"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s_form0001",
+   "kind": "trigger.form",
+   "name": "Biểu mẫu",
+   "config": {
+    "fields": [
+     {
+      "key": "phan_tu",
+      "name": "Phần tử"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s_table001",
+   "kind": "table.read",
+   "name": "Đọc",
+   "config": {}
+  },
+  {
+   "id": "s_switch01",
+   "kind": "logic.switch",
+   "name": "Loại",
+   "config": {
+    "cases": [
+     {
+      "key": "loi",
+      "label": "Lỗi"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s_if000001",
+   "kind": "logic.if",
+   "name": "Nếu",
+   "config": {}
+  },
+  {
+   "id": "s_class001",
+   "kind": "ai.classify",
+   "name": "Phân loại",
+   "config": {}
+  },
+  {
+   "id": "s_para0001",
+   "kind": "flow.parallel",
+   "name": "Song song",
+   "config": {}
+  },
+  {
+   "id": "s_approve1",
+   "kind": "wait.approval",
+   "name": "Duyệt",
+   "config": {
+    "choices": [
+     {
+      "key": "approve",
+      "label": "Duyệt"
+     },
+     {
+      "key": "reject",
+      "label": "Từ chối"
+     },
+     {
+      "key": "choice_3",
+      "label": "Khác"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s_send0001",
+   "kind": "send.message",
+   "name": "Gửi",
+   "config": {
+    "link": "{{run.resume_link}} {{Lần chạy.id}}",
+    "child": "{{s_trigger1.item.ten}} {{s_trigger1.index}}",
+    "form": "{{s_form0001.phan_tu}}",
+    "code": "INTERRUPTED",
+    "formula": "NẾU({{Gửi.error_code}}=\"INTERRUPTED\";1;0)"
+   }
+  }
+ ],
+ "edges": [
+  {
+   "from": "s_trigger1",
+   "port": "next",
+   "to": "s_table001"
+  },
+  {
+   "from": "s_table001",
+   "port": "found",
+   "to": "s_switch01"
+  },
+  {
+   "from": "s_table001",
+   "port": "not_found",
+   "to": "s_send0001"
+  },
+  {
+   "from": "s_table001",
+   "port": "error",
+   "to": "s_send0001"
+  },
+  {
+   "from": "s_switch01",
+   "port": "loi",
+   "to": "s_if000001"
+  },
+  {
+   "from": "s_switch01",
+   "port": "other",
+   "to": "s_class001"
+  },
+  {
+   "from": "s_if000001",
+   "port": "true",
+   "to": "s_class001"
+  },
+  {
+   "from": "s_if000001",
+   "port": "false",
+   "to": "s_send0001"
+  },
+  {
+   "from": "s_class001",
+   "port": "other",
+   "to": "s_para0001"
+  },
+  {
+   "from": "s_class001",
+   "port": "unsure",
+   "to": "s_send0001"
+  },
+  {
+   "from": "s_para0001",
+   "port": "error",
+   "to": "s_send0001"
+  },
+  {
+   "from": "s_approve1",
+   "port": "approve",
+   "to": "s_send0001"
+  },
+  {
+   "from": "s_approve1",
+   "port": "reject",
+   "to": "s_send0001"
+  },
+  {
+   "from": "s_approve1",
+   "port": "choice_3",
+   "to": "s_send0001"
+  },
+  {
+   "from": "s_send0001",
+   "port": "done",
+   "to": "s_approve1"
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+/* Cài đặt → Space và các hộp quản lý space (bản vẽ thread riêng màn 1–6, Phone.dc.html màn space). */
+.settings-body .sp { gap: 16px; }
+.sp-card { padding: 2px 16px; border-radius: var(--r-card); background: var(--surface); display: grid; }
+.sp-row { width: 100%; display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 0; border: 0; background: transparent; color: var(--text); font: inherit; text-align: left; }
+.sp-row + .sp-row { border-top: 1px solid var(--rule); }
+button.sp-row { cursor: pointer; }
+.sp-row > .i { flex: none; width: 20px; height: 20px; color: var(--muted); }
+.sp-row > .i:last-child { width: 16px; height: 16px; color: var(--faint); }
+.sp-text { flex: 1; min-width: 0; display: grid; }
+.sp-name { font-weight: 500; }
+.sp-sub { color: var(--faint); font-size: 12px; line-height: 16px; }
+.sp-role { flex: none; padding: 0 10px; color: var(--faint); font-size: 13px; }
+.sp-row > .sp-role:last-child { padding-right: 0; }
+
+/* Chi tiết space: nút quay lại cạnh tên, ô tên 420px, khối người có nút Thêm người bên phải tiêu đề. */
+.sp-top { display: flex; align-items: center; gap: 6px; padding-right: 40px; }
+.sp-top .icon-btn { margin-left: -8px; }
+.settings-body .sp-top h2 { margin: 0; }
+.sp-field { max-width: 420px; }
+.sp-field label { color: var(--muted); font-size: 13px; font-weight: 400; }
+.sp-people { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "head add" "list list"; align-items: end; gap: 12px; }
+.sp-people-head { grid-area: head; display: grid; gap: 2px; }
+.sp-h { color: var(--muted); font-size: 13px; font-weight: 500; }
+.sp-add { grid-area: add; height: 34px; padding: 0 14px; }
+.sp-list { grid-area: list; }
+.sp-person { min-height: 58px; }
+.sp-acts { flex: none; display: flex; align-items: center; gap: 4px; }
+.sp-select { height: 32px; padding: 0 8px; border: 1px solid var(--control); border-radius: var(--r-control); background: var(--ground); color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
+.sp-select:disabled { color: var(--faint); cursor: default; }
+.sp-del { height: 32px; padding: 0 10px; border: 0; border-radius: var(--r-control); background: transparent; color: var(--negative); font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; }
+.sp-del:hover { background: var(--raised); }
+.sp-note { margin: 0; color: var(--faint); font-size: 12px; line-height: 18px; }
+
+/* Hộp Thêm người, Gỡ người, Space mới: khung .ng của Nhóm mới. */
+.sp-dialog { width: min(480px, 100%); gap: 16px; }
+.sp-confirm { width: min(460px, 100%); }
+.sp-confirm h2 { font-size: 18px; font-weight: 600; }
+.sp-body { margin: 0; color: var(--muted); line-height: 20px; }
+.sp-search { height: 40px; padding: 0 14px; border-radius: var(--r-control); border: 1px solid var(--control); background: var(--ground); color: var(--text); font: inherit; }
+.sp-pick { height: auto; min-height: 52px; }
+.sp-grow { flex: 1; min-width: 0; }
+.sp-roles { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.sp-roles > span { color: var(--muted); font-size: 13px; }
+.sp-roles label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.sp-roles input { width: 16px; height: 16px; margin: 0; accent-color: var(--primary); cursor: pointer; }
+
+/* Vạch chia trước "Space mới" trong menu +. */
+.menu .menu-sep { height: 1px; margin: 6px 4px; border: 0; background: var(--rule); }
+
+/* Điện thoại 390: vai trò và Gỡ xuống dòng dưới tên; Thêm người thành nút rộng dưới danh sách. */
+@media (max-width: 640px) {
+  .sp-person { flex-wrap: wrap; row-gap: 10px; padding: 14px 0; }
+  .sp-person > .sp-acts { flex-basis: 100%; padding-left: 40px; }
+  .sp-person > .sp-acts .sp-select { height: 34px; padding: 0 12px; font-size: 14px; }
+  .sp-person > .sp-acts .sp-del { height: 34px; font-size: 14px; }
+  .sp-people { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "list" "add"; }
+  .sp-add { height: 44px; justify-content: center; }
+  .sp-field input { height: 44px; }
+}

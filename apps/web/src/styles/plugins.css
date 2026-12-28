@@ -1,0 +1,70 @@
+/* Plugin (GĐ 5E): khối Plugin đã cài, hộp Cài plugin, chi tiết plugin. Chỉ dùng biến sẵn có. */
+.plg-block { display: grid; gap: 12px; }
+.plg-row { cursor: pointer; }
+.plg-row:hover { --faint: var(--muted); background: var(--active); }
+.plg-sub b { color: var(--text); font-weight: 500; }
+
+/* .ng.kn-dlg.plg-dlg: hơn .kn-dlg (500px) và .ng, không phụ thuộc thứ tự nạp CSS. */
+.ng.kn-dlg.plg-dlg { width: min(860px, 100%); }
+.plg-dlg .ng-head h2 { margin-right: auto; }
+.plg-url { display: flex; gap: 8px; align-items: center; }
+.plg-url .field { flex: 1; min-width: 0; }
+.plg-url .field input { width: 100%; box-sizing: border-box; font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; }
+.plg-url .field input[aria-invalid="true"] { border-color: var(--negative); }
+.plg-url .kn-btn { height: 40px; padding: 0 16px; font-size: 14px; }
+.plg-pick { display: grid; gap: 4px; }
+.plg-pick-row { display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px; border-radius: var(--r-card); background: var(--surface); cursor: pointer; }
+.plg-pick-row.off { opacity: .55; cursor: not-allowed; }
+.plg-pick-row input { margin-top: 3px; }
+.plg-pick-t { display: grid; gap: 2px; min-width: 0; }
+.plg-pick-t b { font-weight: 600; font-size: 14px; }
+.plg-pick-t span { color: var(--faint); font-size: 12px; line-height: 17px; }
+
+.plg-head { display: flex; gap: 12px; align-items: center; padding: 12px 16px; border-radius: var(--r-card); background: var(--surface); }
+.plg-head .kn-ic { flex: none; }
+.plg-head b { font-weight: 600; font-size: 14px; overflow-wrap: anywhere; }
+.plg-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.plg-col { display: grid; gap: 8px; min-width: 0; }
+.plg-col h3 { margin: 0; color: var(--muted); font-size: 13px; font-weight: 500; }
+.plg-col .kn-card .kn-row { min-height: 0; padding: 12px 0; }
+.plg-name { font: 14px ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+.plg-det { color: var(--text); font-size: 12px; line-height: 17px; }
+.plg-desc { color: var(--faint); font-size: 12px; line-height: 17px; overflow-wrap: anywhere; }
+.plg-none { margin: 0; padding: 12px 0; color: var(--faint); font-size: 13px; }
+
+/* Chi tiết */
+.plg-detail { display: grid; gap: 16px; }
+.plg-back { justify-self: start; padding: 0; border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 13px; cursor: pointer; }
+.plg-back:hover { color: var(--text); }
+.plg-top { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.plg-top h2 { margin: 0; font-size: 20px; font-weight: 600; overflow-wrap: anywhere; }
+.plg-top .plg-ver { flex-basis: 100%; margin: -4px 0 0; color: var(--muted); font-size: 13px; }
+.plg-acts { margin-left: auto; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.plg-info { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; padding: 14px 16px; border-radius: var(--r-card); background: var(--surface); margin: 0; }
+.plg-info div { display: grid; gap: 4px; min-width: 0; }
+.plg-info dt { color: var(--faint); font-size: 12px; }
+.plg-info dd { margin: 0; font-size: 13px; overflow-wrap: anywhere; }
+.plg-new { display: flex; gap: 12px; align-items: center; padding: 14px 16px; border-radius: var(--r-card); background: var(--surface); }
+.plg-new > svg.i { flex: none; color: var(--muted); }
+.plg-new-t { display: grid; gap: 2px; margin-right: auto; }
+.plg-new-t b { font-size: 14px; font-weight: 600; }
+.plg-new-t span { color: var(--muted); font-size: 13px; }
+.plg-ok { margin: 0; color: var(--muted); font-size: 13px; }
+.plg-skip { display: grid; gap: 8px; }
+.plg-skip > button { justify-self: start; padding: 0; border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 13px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
+.plg-skip > button:hover { color: var(--text); }
+.plg-hl { margin: 4px 0 0; color: var(--muted); font-size: 13px; font-weight: 500; }
+
+@media (max-width: 767px) {
+  .ng-overlay.plg-overlay { padding: 0; place-items: stretch; }
+  .ng.kn-dlg.plg-dlg { width: 100%; height: 100dvh; max-height: 100dvh; border-radius: 0; box-sizing: border-box; padding: 16px 16px 0; display: flex; flex-direction: column; gap: 16px; overflow: auto; }
+  .plg-dlg > * { flex: none; }
+  .plg-dlg > .kn-end { position: sticky; bottom: 0; z-index: 1; margin: auto -16px 0; padding: 12px 16px 16px; background: var(--ground); border-top: 1px solid var(--rule); }
+  .plg-dlg > :last-child:not(.kn-end) { margin-bottom: 16px; }
+  .plg-cols { grid-template-columns: minmax(0, 1fr); }
+  .plg-info { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .plg-acts { margin-left: 0; flex-basis: 100%; }
+  .plg-url { flex-wrap: wrap; }
+  .plg-url .field { flex-basis: 100%; }
+  .plg-url .kn-btn { width: 100%; height: 44px; }
+}

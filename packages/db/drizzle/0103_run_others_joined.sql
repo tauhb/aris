@@ -1,0 +1,1 @@
+ALTER TABLE "run" ADD COLUMN "others_joined" boolean DEFAULT false NOT NULL;

@@ -1,0 +1,35 @@
+name: ci
+on:
+  push: { branches: [main] }
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { version: 10.33.0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: pnpm }
+      - uses: actions/setup-go@v5
+        with: { go-version: '1.26.3', cache-dependency-path: machines/hand/go.sum }
+      - run: pnpm install --frozen-lockfile
+      - run: cd machines/hand && go vet ./... && go test ./...
+      - run: pnpm hand:build
+      - run: pnpm lint
+      - run: pnpm test:ids && pnpm check:ids
+      - run: pnpm typecheck
+      # Testkit tự dựng Postgres bằng Docker (có sẵn trên ubuntu-latest).
+      - run: pnpm test
+        env: { ARIS_DOCKER_TESTS: '1', ARIS_EVAL_REPORT: '${{ github.workspace }}/eval-report.json' }
+      # e2e chạy bằng Google Chrome có sẵn trên runner (channel: 'chrome').
+      - run: pnpm --filter @aris/e2e test
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-traces
+          path: |
+            e2e/test-results
+            eval-report.json
+          retention-days: 7

@@ -1,0 +1,14 @@
+/* GĐ 5F: thẻ "Bot tự nhớ" ở Tổng quan. */
+.mrv-adm-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, max-content); gap: 14px; align-items: center; padding: 10px 0; }
+.mrv-adm-row + .mrv-adm-row { border-top: 1px solid var(--rule); }
+.mrv-card select { width: 220px; max-width: 100%; text-overflow: ellipsis; height: 36px; padding: 0 12px; border: 1px solid var(--control); border-radius: var(--r-control); background: var(--surface); color: var(--text); font: inherit; }
+.mrv-card select:disabled { opacity: .6; }
+.mrv-card label.adm-faint { color: var(--muted); }
+/* Điện thoại: dòng có ô chọn xếp chồng để chữ không bị bóp. */
+@media (max-width: 640px) {
+  .mrv-adm-row:has(> select) { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .mrv-adm-row:has(> select) select { width: 100%; }
+}
+
+/* NC23a: công tắc gợi ý bước tiếp, dưới ô chọn Model phụ */
+.mrv-suggest { margin-top: 8px; }

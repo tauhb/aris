@@ -1,0 +1,12 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>chen</title></head><body>
+<p>Trang chèn khung liên tục</p>
+<script>
+let n = 0
+setInterval(() => {
+  const f = document.createElement('iframe')
+  f.src = '{{B}}/frame-form.html?n=' + (n++)
+  f.style.cssText = 'width:20px;height:20px'
+  document.body.appendChild(f)
+}, 15)
+</script>
+</body></html>

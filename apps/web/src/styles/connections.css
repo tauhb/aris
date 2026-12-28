@@ -1,0 +1,188 @@
+/* GĐ 5A Kết nối (bản vẽ docs/design/ket-noi): trang Kết nối, Kết nối của công ty, hộp thêm máy chủ MCP, thẻ Nối, ngăn bot → Kết nối, Models. */
+.settings-body .kn { gap: 14px; }
+.kn-h { margin: 4px 0 0; color: var(--muted); font-size: 13px; font-weight: 500; }
+.kn-empty { margin: 0; color: var(--faint); font-size: 13px; }
+
+.kn-card { padding: 2px 16px; border-radius: var(--r-card); background: var(--surface); display: grid; }
+.kn-row { width: 100%; display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 0; border: 0; background: transparent; color: var(--text); font: inherit; text-align: left; }
+.kn-row + .kn-row, .kn-card > * + * { border-top: 1px solid var(--rule); }
+button.kn-link { cursor: pointer; }
+.kn-link > svg.i:last-child { color: var(--faint); }
+.kn-ic { flex: none; width: 32px; height: 32px; border-radius: var(--r-control); background: var(--raised); color: var(--muted); display: grid; place-items: center; }
+.kn-ic svg.i { width: 17px; height: 17px; }
+.kn-text { flex: 1; min-width: 0; display: grid; }
+.kn-name { font-weight: 500; }
+.kn-sub { color: var(--faint); font-size: 12px; line-height: 17px; overflow-wrap: anywhere; }
+.kn-sub.warn { color: var(--warning); }
+.kn-sub.narrow { display: none; }
+
+.kn-acts { flex: none; display: inline-flex; align-items: center; gap: 4px; }
+.kn-act { height: 32px; padding: 0 10px; border: 0; border-radius: var(--r-control); background: transparent; color: var(--muted); font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; white-space: nowrap; }
+.kn-act:hover { background: var(--active); color: var(--text); }
+.kn-act.neg { color: var(--negative); }
+.kn-act:disabled { opacity: .45; cursor: not-allowed; }
+.kn-warn { display: inline-flex; align-items: center; gap: 6px; margin-right: 6px; color: var(--warning); font-size: 13px; white-space: nowrap; }
+.kn-warn svg.i { width: 15px; height: 15px; }
+.kn-more { display: none; position: relative; }
+.kn-more .menu { right: 0; left: auto; top: 100%; min-width: 160px; }
+
+.kn-btn { flex: none; height: 32px; padding: 0 14px; border: 0; border-radius: var(--r-control); background: transparent; box-shadow: inset 0 0 0 1px var(--control); color: var(--text); font: inherit; font-size: 13px; font-weight: 500; display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; cursor: pointer; }
+.kn-btn:hover { background: var(--active); }
+.kn-btn.primary { background: var(--primary); color: var(--primary-ink); box-shadow: none; }
+/* Nút khoá giữ mờ cả khi chuột còn nằm trên (vd. vừa bấm Tiếp thì bị khoá): hover không đè opacity của :disabled. */
+.kn-btn.primary:hover:not(:disabled) { opacity: .9; }
+.kn-btn.plain { box-shadow: none; }
+.kn-btn.lg { height: 36px; padding: 0 16px; font-size: 14px; }
+.kn-btn.sm { height: 30px; padding: 0 12px; }
+.kn-btn:disabled { opacity: .45; cursor: not-allowed; }
+
+.kn-addhead { display: flex; align-items: center; gap: 12px; margin-top: 6px; }
+.kn-addhead .kn-h { margin: 0; }
+.kn-addhead > .kn-btn { margin-left: auto; }
+.kn-search { margin-left: auto; width: 280px; height: 34px; padding: 0 12px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; border: 1px solid var(--control); border-radius: var(--r-control); background: var(--ground); color: var(--faint); }
+.kn-search svg.i { width: 15px; height: 15px; }
+.kn-search input { flex: 1; min-width: 0; height: 100%; border: 0; background: transparent; color: var(--text); font: inherit; font-size: 13px; outline: none; }
+.kn-search input::placeholder { color: var(--faint); }
+.kn-search:focus-within { border-color: var(--accent); box-shadow: var(--focus-ring); }
+.kn-search input:focus-visible, .oc-input input:focus-visible { box-shadow: none; }
+.oc-input:focus-within { border-color: var(--accent); box-shadow: var(--focus-ring); }
+.kn-note { margin: 0; display: flex; gap: 10px; align-items: flex-start; padding: 12px 16px; border-radius: var(--r-card); background: var(--surface); color: var(--muted); font-size: 13px; }
+.kn-note > svg.i { flex: none; margin-top: 2px; color: var(--faint); }
+.kn-mcp { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.kn-hint { margin: 0; color: var(--faint); font-size: 12px; line-height: 18px; }
+
+/* Hộp thêm máy chủ MCP (K2). */
+.kn-dlg { width: min(500px, 100%); gap: 16px; }
+.kn-form { display: grid; gap: 16px; }
+.kn-form .field label { color: var(--muted); font-size: 13px; font-weight: 400; }
+.kn-form .field input { width: 100%; box-sizing: border-box; }
+.kn-form input.mono { font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; }
+.kn-probe { margin: 0; display: flex; gap: 10px; padding: 12px 14px; border-radius: var(--r-card); background: var(--surface); }
+.kn-probe > svg.i { width: 18px; height: 18px; margin-top: 1px; color: var(--positive); }
+.kn-probe.warn > svg.i { color: var(--warning); }
+.kn-probe.bad > svg.i { color: var(--negative); }
+.kn-probe .kn-sub { color: var(--muted); font-size: 13px; }
+.kn-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.kn-end { display: flex; justify-content: flex-end; gap: 8px; }
+.kn-end .kn-btn { height: 36px; padding: 0 16px; font-size: 14px; }
+
+/* Kết nối của công ty (K3). */
+.oc-top { display: flex; align-items: flex-start; gap: 6px; padding-right: 40px; }
+.oc-top .icon-btn { margin-left: -8px; flex: none; }
+.settings-body .oc-top h2 { margin: 0 0 2px; }
+.oc-top .sum { margin: 0; }
+.oc-row { display: grid; grid-template-columns: 150px minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 50px; }
+.oc-row.tall { padding: 12px 0; }
+.oc-row.edit { grid-template-columns: 150px minmax(0, 1fr); align-items: start; padding: 12px 0; }
+.oc-label { color: var(--muted); font-size: 13px; }
+.oc-row.edit .oc-label { line-height: 40px; }
+.oc-value { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.oc-row.tall .oc-value { display: grid; gap: 2px; white-space: normal; }
+.oc-value.mono { font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; }
+.oc-value.faint, .oc-value .faint { color: var(--faint); }
+.oc-edit { display: grid; gap: 8px; min-width: 0; }
+.oc-inputs { display: flex; align-items: center; gap: 8px; }
+.oc-input { flex: 1; min-width: 0; height: 40px; padding: 0 6px 0 14px; box-sizing: border-box; display: flex; align-items: center; border: 1px solid var(--control); border-radius: var(--r-control); background: var(--ground); }
+.oc-input.bad { border-color: var(--negative); }
+.oc-input input { flex: 1; min-width: 0; height: 100%; border: 0; background: transparent; color: var(--text); font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; outline: none; }
+.oc-input input[type="password"] { letter-spacing: .12em; }
+.oc-show { flex: none; height: 30px; padding: 0 8px; border: 0; border-radius: var(--r-control); background: transparent; color: var(--muted); font: inherit; font-size: 13px; cursor: pointer; }
+.oc-inputs .kn-btn { height: 36px; }
+.oc-err { margin: 0; display: inline-flex; align-items: center; gap: 6px; color: var(--negative); font-size: 13px; }
+.oc-err svg.i { width: 15px; height: 15px; }
+.kn-switch { gap: 14px; }
+
+/* Thẻ "Nối …" (K5). */
+.kn-what { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: var(--r-card); background: var(--surface); }
+.kn-what .kn-ic { width: 34px; height: 34px; }
+.kn-what .kn-sub { font-size: 13px; }
+.kn-ask > p.muted { margin: 0; }
+.kn-ask .apv-acts .apv-hint { margin-left: 6px; font-size: 13px; }
+.apv-what { color: var(--text); font-weight: 500; }
+.apv-always-op { margin: 0; color: var(--muted); font-size: 13px; }
+.apv-always-op b { color: var(--text); font-weight: 500; }
+
+/* Ngăn bot → Kết nối (K4). */
+.bkn { display: grid; gap: 10px; }
+.bkn-note { margin: 0; color: var(--faint); font-size: 12px; line-height: 17px; }
+.bkn .kn-card { padding: 2px 14px; border-radius: var(--r-card); }
+.bkn .kn-ic { width: 30px; height: 30px; border-radius: var(--r-control); }
+.bkn .kn-ic svg.i { width: 16px; height: 16px; }
+.bkn .kn-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bkn .kn-sub.wrap { white-space: normal; overflow: visible; }
+.bkn-shared { margin-top: 8px; display: grid; gap: 4px; }
+.bkn-h { color: var(--muted); font-size: 13px; font-weight: 500; }
+.bkn-pick { position: relative; justify-self: start; }
+.bkn-pick .kn-btn { height: 34px; font-size: 14px; }
+.bkn-pick .menu { left: 0; right: auto; top: 100%; min-width: 240px; }
+
+/* Models: kết quả thử gọi công cụ (K6, NC1: Dùng được công cụ / Chỉ trò chuyện). */
+.models-table .id .tools-ok, .models-table .id .tools-bad { display: flex; align-items: center; gap: 6px; margin-top: 3px; font-weight: 400; font-size: 12px; }
+.models-table .id .tools-ok { color: var(--positive); }
+.models-table .id .tools-bad { color: var(--warning); }
+.models-table .id svg.i { width: 14px; height: 14px; }
+.models-table th:nth-child(1) { width: 42%; }
+.mm-col { min-width: 0; display: grid; text-align: left; }
+.mm-locked { color: var(--warning); font-size: 11px; line-height: 15px; white-space: normal; }
+.menu button[aria-disabled="true"] { cursor: not-allowed; opacity: .7; }
+
+@media (max-width: 760px) {
+  .kn-acts.wide, .kn-warn.wide, .kn-sub.wide { display: none; }
+  .kn-sub.narrow { display: block; }
+  .kn-more { display: block; }
+  .kn-addhead { flex-wrap: wrap; }
+  .kn-search { width: 100%; margin-left: 0; height: 40px; }
+  .kn-mcp > .kn-btn { width: 100%; height: 44px; }
+  .kn-mcp > .kn-hint { display: none; }
+  .oc-row, .oc-row.edit { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; min-height: 0; padding: 10px 0; }
+  .oc-row .oc-label { grid-column: 1 / -1; }
+  .oc-row.edit .oc-label { line-height: 20px; }
+  .oc-row.edit .oc-edit { grid-column: 1 / -1; }
+  .oc-inputs { flex-wrap: wrap; }
+  .oc-input { flex-basis: 100%; }
+  .kn-two { grid-template-columns: 1fr; }
+  .kn-ask .apv-acts .apv-hint { margin-left: 0; flex-basis: 100%; }
+}
+.menu button:has(.mm-locked) { height: auto; min-height: 34px; padding-top: 6px; padding-bottom: 6px; }
+/* Bản vẽ K5: thẻ Nối và thẻ duyệt kết nối có dòng chờ ở bên phải tiêu đề. */
+.apv.kn-ask .apv-title, .apv.apv-use .apv-title { flex: 1 1 12em; }
+
+/* GĐ 5B Kết nối của công ty → Tìm kiếm web (bản vẽ docs/design/tim-kiem-bieu-do B1): dòng nguồn có nút lên/xuống, số thứ tự, trạng thái, công tắc. */
+.ws { display: grid; gap: 10px; margin-top: 6px; container: ws / inline-size; }
+.ws-head { display: grid; gap: 4px; }
+.ws-sum { margin: 0; color: var(--faint); font-size: 13px; line-height: 19px; }
+.ws-row { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto auto; grid-template-areas: "arr num text acts sw" ". . edit edit edit"; align-items: center; gap: 0 12px; padding: 12px 0; }
+.ws-arrows { grid-area: arr; display: grid; }
+.ws-arrow { width: 28px; height: 20px; padding: 0; border: 0; border-radius: var(--r-chip); background: transparent; color: var(--muted); display: grid; place-items: center; cursor: pointer; }
+.ws-arrow:hover:not(:disabled) { background: var(--active); color: var(--text); }
+.ws-arrow:disabled { color: var(--faint); opacity: .45; cursor: default; }
+.ws-arrow svg.i { width: 15px; height: 15px; }
+.ws-arrow.up svg.i { transform: rotate(180deg); }
+.ws-num { grid-area: num; width: 28px; height: 28px; border-radius: var(--r-control); background: var(--raised); color: var(--muted); font-size: 13px; font-weight: 500; display: grid; place-items: center; }
+.ws-text { grid-area: text; min-width: 0; display: grid; gap: 1px; }
+.ws-name { font-weight: 500; }
+.ws-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; }
+.ws-st { display: inline-flex; align-items: flex-start; gap: 6px; font-size: 13px; line-height: 19px; }
+.ws-st svg.i { flex: none; width: 14px; height: 14px; margin-top: 2.5px; }
+.ws-st.ok { color: var(--positive); }
+.ws-st.warn { color: var(--warning); }
+.ws-st.faint { color: var(--faint); }
+.ws-acts { grid-area: acts; justify-self: end; }
+.ws-sw { grid-area: sw; }
+.ws-sw:disabled { opacity: .45; cursor: not-allowed; }
+.ws-edit { grid-area: edit; margin-top: 10px; }
+
+@container ws (max-width: 520px) {
+  /* Nút và mũi tên nằm ở hàng dưới, không chung cột với chữ nên chữ luôn có gần hết bề rộng thẻ. */
+  .ws-row { grid-template-columns: auto auto minmax(0, 1fr) auto; grid-template-areas: "num text text sw" ". edit edit edit" ". arr acts acts"; align-items: start; gap: 0 12px; }
+  .ws-num { margin-top: 1px; }
+  .ws-sw { margin-top: 2px; justify-self: end; }
+  .ws-arrows { display: flex; gap: 8px; margin-top: 12px; }
+  .ws-arrow { width: 44px; height: 44px; border-radius: var(--r-control); box-shadow: inset 0 0 0 1px var(--control); }
+  .ws-acts { margin-top: 12px; align-self: center; justify-self: start; }
+  .ws-acts .kn-btn { height: 36px; padding: 0 16px; font-size: 14px; }
+}
+.oc-err.soft { color: var(--warning); }
+/* Gợi ý chỉ ngắt giữa chữ khi một chữ (vd. tên miền) dài hơn cả dòng. */
+.ws-text .kn-sub { overflow-wrap: break-word; }
+.ws-load { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }

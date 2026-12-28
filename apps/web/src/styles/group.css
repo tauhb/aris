@@ -1,0 +1,204 @@
+/* Luồng tin nhóm: cụm tác giả, tin người khác, nháp nhiều bot, thẻ chuyển việc và thẻ đã tạo nhóm. */
+/* Bong bóng tin của mình pha từ --bot; nhóm không có một bot nên dùng màu nhấn (bản vẽ: #182f49 tối, #d8e9fb sáng). */
+.group-chat { --bot: var(--accent); }
+.msg-head { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 14px; }
+.msg-head time { color: var(--faint); font-size: 12px; }
+.msg-head .avatar { width: 22px; height: 22px; font-size: 11px; }
+.msg-who { display: inline-flex; align-items: center; gap: 8px; padding: 0; border: 0; background: none; color: var(--text); font: inherit; }
+button.msg-who { cursor: pointer; }
+.msg-author { font-weight: 500; }
+/* Bot đã rời nhóm: tròn xám như ô người khác nhưng không chữ, không màu bot. */
+.gone-mark { display: inline-block; flex: none; box-sizing: border-box; border-radius: 50%; border: 1px solid var(--border); background: var(--raised); }
+.group-lane .msg-row.bot .msg.bot { max-width: calc(100% - 30px); margin-left: 30px; }
+.group-lane .msg-row.bot .reactions, .group-lane .msg-row.bot .reply-quote, .group-lane .msg-row.bot .msg-note { margin-left: 30px; }
+.msg-row.person { justify-items: start; }
+.msg-row.person > :not(.msg-head, .msg-actions) { margin-left: 30px; }
+/* Bản vẽ: các mục cách nhau 12px, dòng tên cách mục trước thêm 8px và cách tin của nó 12px. */
+.group-lane { gap: 12px; }
+.group-lane .msg-row { gap: 8px; }
+.group-lane .msg-row > .msg-head + * { margin-top: 4px; }
+.msg.person { justify-self: start; background: var(--surface); }
+.msg .mention { color: var(--mention); font-weight: 500; }
+/* Dòng nhỏ dưới tin: đang chọn bot, không bot nào trả lời, vì sao bot này trả lời. */
+.msg-note { margin: 2px 0 0; color: var(--faint); font-size: 12px; line-height: 18px; }
+.sys-line { justify-self: center; margin: 0; padding: 4px 0; color: var(--faint); font-size: 12px; text-align: center; }
+.g-working { display: flex; align-items: center; gap: 8px; margin: 8px 0 0; padding: 0; color: var(--muted); font-size: 14px; }
+.g-error { display: flex; align-items: center; gap: 8px; margin: 8px 0 0; padding: 10px 12px; border-radius: var(--r-card); background: var(--pill-negative-bg); color: var(--negative); }
+.handoff { contain: inline-size; display: flex; align-items: center; gap: 8px; min-width: 0; margin: 4px 0 0 30px; padding: 10px 12px; border-radius: var(--r-card); background: var(--surface); font-size: 13px; }
+.handoff-who { display: inline-flex; align-items: center; gap: 8px; flex: none; }
+.handoff-who b { font-weight: 500; }
+.handoff-who .i { width: 14px; height: 14px; color: var(--faint); }
+.handoff-sum { min-width: 0; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.handoff time { margin-left: auto; flex: none; color: var(--faint); font-size: 12px; }
+/* Thẻ đứng đầu cụm nằm trong .msg-row (cột auto, justify-items: start): bề rộng nhỏ nhất của dải flex tính cả tóm tắt không xuống dòng,
+   nên hàng nở theo chữ và cột chat cuộn ngang. contain: inline-size bỏ bề rộng nội dung (như .apv-done), khung bọc kéo giãn hết hàng. */
+.msg-row > :has(> .handoff) { justify-self: stretch; }
+.mascot-stack { display: inline-flex; flex: none; }
+.mascot-stack .mascot + .mascot { margin-left: -8px; }
+.group-made { display: flex; align-items: center; gap: 12px; width: 560px; max-width: 92%; padding: 14px 16px; box-sizing: border-box; border-radius: var(--r-card); background: var(--surface); }
+.group-made-text { flex: 1; min-width: 0; display: grid; }
+.group-made-text b { font-weight: 500; }
+.group-made-text small { color: var(--faint); font-size: 12px; }
+.btn-soft { flex: none; height: 36px; padding: 0 16px; border: 0; border-radius: var(--r-control); background: var(--raised); color: var(--text); font: inherit; font-weight: 500; cursor: pointer; }
+.btn-soft:hover { background: var(--active); }
+@media (max-width: 760px) { .group-made { max-width: 100%; } }
+
+/* Khung nhắn nhóm: gợi ý @, thẻ đếm bot, dải Đang làm (đều nằm trên khung nhắn). */
+.g-above { position: relative; max-width: 720px; margin: 0 auto; }
+.g-mentions { position: absolute; left: 0; bottom: 8px; z-index: 5; width: 320px; max-width: 100%; max-height: 280px; overflow-y: auto; padding: 6px; box-sizing: border-box; border-radius: var(--r-card); background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-float); }
+.g-opt { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 10px; border-radius: var(--r-control); color: var(--text); cursor: pointer; }
+.g-opt.on { --faint: var(--muted); background: var(--active); }
+.g-opt.off { color: var(--faint); cursor: default; }
+.g-opt.off .mascot { opacity: .45; }
+.g-opt-icon { display: grid; place-items: center; width: 22px; height: 22px; color: var(--muted); }
+.g-opt-name { font-weight: 500; }
+.g-opt small { margin-left: auto; color: var(--faint); font-size: 12px; }
+.g-confirm { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; padding: 10px 10px 10px 16px; border-radius: var(--r-card); background: var(--surface); }
+.g-confirm .mascot-stack .mascot + .mascot { margin-left: -4px; }
+.g-confirm-text { flex: 1; min-width: 0; }
+.btn-text { flex: none; height: 36px; padding: 0 14px; border: 0; border-radius: var(--r-control); background: transparent; color: var(--text); font: inherit; font-weight: 500; cursor: pointer; }
+.btn-text:hover { background: var(--raised); }
+.g-running { display: flex; align-items: center; gap: 6px; min-height: 40px; margin-bottom: 8px; padding: 0 6px 0 14px; border-radius: var(--r-card); background: var(--surface); font-size: 13px; overflow-x: auto; }
+.g-running-label { flex: none; margin-right: 6px; color: var(--faint); }
+.g-running-bot { display: inline-flex; flex: none; align-items: center; gap: 6px; padding-right: 4px; }
+.g-running-bot b { font-weight: 500; }
+.g-running-bot button { height: 28px; padding: 0 8px; border: 0; border-radius: var(--r-control); background: transparent; color: var(--muted); font: inherit; font-size: 13px; cursor: pointer; }
+.g-running-bot button:hover { background: var(--raised); color: var(--text); }
+@media (max-width: 640px) { .g-confirm { flex-wrap: wrap; } .g-confirm-text { flex-basis: calc(100% - 80px); } }
+
+/* Sidebar và thanh trên của trang nhóm: chồng linh vật 3 thành viên đầu trong ô 30px. */
+.g-stack { position: relative; flex: none; width: 30px; height: 30px; }
+.g-stack .mascot { position: absolute; }
+.g-stack .mascot:nth-child(1) { left: 0; top: 0; }
+.g-stack .mascot:nth-child(2) { right: 0; top: 4px; }
+.g-stack .mascot:nth-child(3) { left: 5px; bottom: 0; }
+/* GĐ 7A: linh vật chồng có viền 2px màu tấm để hai linh vật không dính nhau. */
+.g-stack .mascot:not(:first-child) svg { filter: drop-shadow(2px 0 0 var(--sheet-bg)) drop-shadow(-2px 0 0 var(--sheet-bg)) drop-shadow(0 2px 0 var(--sheet-bg)) drop-shadow(0 -2px 0 var(--sheet-bg)); }
+.group-row .g-stack { grid-row: 1 / 3; }
+.group-row .name { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gtop-head { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.gtop-text { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+.gtop-text h1 { min-width: 0; font-size: var(--fs-section); font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gtop-text .scope { flex: none; color: var(--faint); font-size: 13px; }
+.topbar .gtop-head + span + .top-actions { padding-right: 16px; }
+@media (max-width: 899px) {
+  .gtop-text { display: grid; gap: 0; }
+  .gtop-text .scope { font-size: 12px; line-height: 16px; }
+  .gtop-space { display: none; }
+}
+
+/* Nút + ở đầu sidebar: menu nhỏ Bot mới, Nhóm mới. */
+.plus-menu { position: relative; }
+.plus-menu .menu { top: 38px; right: 0; left: auto; width: 200px; }
+.plus-menu .menu button { height: 36px; font-size: var(--fs-body); }
+.plus-menu .menu button > .i { width: 18px; height: 18px; color: var(--muted); }
+
+/* Hộp Nhóm mới (màn 6). */
+.ng-overlay { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 16px; background: var(--scrim-strong); }
+.ng { width: min(520px, 100%); max-height: 100%; overflow: auto; padding: 24px; border-radius: var(--r-block); background: var(--ground); box-shadow: var(--shadow-dialog); display: grid; gap: 18px; }
+.ng-head { display: flex; align-items: center; }
+.ng-head h2 { font-size: 18px; font-weight: 600; }
+.ng-head .icon-btn { margin-left: auto; }
+.ng-fields { display: grid; gap: 12px; }
+.ng-fields.two { grid-template-columns: 160px minmax(0, 1fr); }
+.ng-fields .field label { color: var(--muted); font-size: 13px; font-weight: 400; }
+.ng-bots { margin: 0; padding: 0; border: 0; display: grid; gap: 8px; min-width: 0; }
+.ng-bots legend { padding: 0 0 8px; color: var(--muted); font-size: 13px; }
+.ng-bots legend span { color: var(--faint); }
+.ng-list { padding: 2px 14px; border-radius: var(--r-card); background: var(--surface); }
+.ng-pick { display: flex; align-items: center; gap: 12px; height: 48px; cursor: pointer; }
+.ng-pick + .ng-pick { border-top: 1px solid var(--rule); }
+.ng-pick input { width: 18px; height: 18px; margin: 0; flex: none; accent-color: var(--primary); cursor: pointer; }
+.ng-pick input:disabled { cursor: default; }
+.ng-pick input:disabled ~ * { opacity: .45; }
+.ng-name { font-weight: 500; }
+.ng-tag { color: var(--faint); font-size: 12px; }
+.ng-note, .ng-empty { margin: 0; color: var(--faint); font-size: 12px; line-height: 18px; }
+.ng-foot { display: flex; justify-content: flex-end; gap: 8px; }
+.ng-foot .btn-primary:disabled { background: var(--raised); color: var(--faint); cursor: default; }
+@media (max-width: 640px) { .ng { padding: 20px 16px; } .ng-fields.two { grid-template-columns: minmax(0, 1fr); } }
+
+/* Cột Cài đặt nhóm (màn 5): 380px, tên nhóm, thành viên trên nền surface, lưu trữ ở đáy. */
+.app:has(.work > .group-settings) { --panel-width: var(--panel-float-width); }
+.panel.group-settings { padding: 0; align-content: stretch; }
+.gs { display: flex; flex-direction: column; gap: 20px; min-height: 100%; padding: 20px 22px; box-sizing: border-box; }
+.gs-head { display: flex; align-items: center; }
+.gs-head h2 { font-size: 16px; font-weight: 600; }
+.gs-head .icon-btn { margin-left: auto; }
+.gs-field { display: grid; gap: 8px; }
+.gs-field label { color: var(--muted); font-size: 13px; }
+.gs-field input { height: 40px; padding: 0 14px; border-radius: var(--r-control); background: var(--surface); border: 1px solid var(--control); color: var(--text); font: inherit; min-width: 0; }
+.gs-field input:focus-visible { outline: 0; border-color: var(--control); }
+.gs-members { display: grid; gap: 8px; }
+.gs-label { display: flex; align-items: baseline; color: var(--muted); font-size: 13px; }
+.gs-label span { margin-left: 6px; color: var(--faint); }
+.gs-label .gs-col { margin-left: auto; margin-right: 48px; font-size: 12px; }
+.gs-list { list-style: none; margin: 0; padding: 2px 6px 2px 14px; border-radius: var(--r-card); background: var(--surface); }
+.gs-member + .gs-member { border-top: 1px solid var(--rule); }
+.gs-row { display: flex; align-items: center; gap: 10px; height: 48px; }
+.gs-mascot { display: inline-flex; flex: none; }
+.gs-mascot.off { opacity: .45; }
+.gs-name { min-width: 0; padding: 0; border: 0; background: none; color: var(--text); font: inherit; font-weight: 500; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gs-name:hover { text-decoration: underline; text-underline-offset: 3px; }
+.gs-tag { flex: none; color: var(--faint); font-size: 12px; }
+.gs-row .bc-switch { margin-left: auto; }
+.gs-menu-wrap { position: relative; }
+.gs-menu { position: absolute; right: 0; top: 36px; z-index: 4; width: 200px; padding: 6px; box-sizing: border-box; border-radius: var(--r-card); background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-float); display: grid; gap: 1px; }
+.gs-menu button { display: flex; align-items: center; width: 100%; height: 36px; padding: 0 10px; border: 0; border-radius: var(--r-control); background: transparent; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.gs-menu button:hover, .gs-menu button:focus-visible { background: var(--raised); outline: 0; }
+.gs-menu button.danger { color: var(--negative); }
+.gs-menu button[aria-disabled="true"] { color: var(--faint); cursor: default; background: transparent; }
+.gs-menu-note { margin: 0; padding: 2px 10px 6px; color: var(--faint); font-size: 12px; }
+.gs-confirm { display: grid; gap: 10px; margin: 0 8px 12px 36px; font-size: 13px; line-height: 18px; }
+.gs-confirm-acts { display: flex; gap: 8px; }
+.gs-confirm-acts .btn-text, .gs-confirm-acts .btn-soft { height: 32px; font-size: 13px; }
+.gs-neg { height: 32px; padding: 0 14px; border: 0; border-radius: var(--r-control); background: var(--negative); color: var(--on-negative); font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; }
+.gs-neg:disabled, .btn-soft:disabled { opacity: .5; cursor: default; }
+.gs-err { margin: 0 8px 10px 36px; font-size: 13px; }
+.gs-field .gs-err, .gs-members > .gs-err, .gs-foot .gs-err { margin: 0; }
+.gs-add { display: grid; gap: 10px; }
+.gs-add-btn { justify-self: start; display: inline-flex; align-items: center; gap: 6px; padding: 0 14px 0 10px; }
+.gs-add-btn .i { width: 16px; height: 16px; }
+.gs-note { margin: 0; color: var(--faint); font-size: 12px; line-height: 18px; }
+.gs-foot { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--border); display: grid; gap: 8px; }
+.gs-ask { font-size: 13px; line-height: 18px; }
+.gs-archive { justify-self: start; height: 32px; padding: 0; border: 0; background: transparent; color: var(--negative); font: inherit; font-weight: 500; cursor: pointer; }
+
+/* Trang nhóm đang tải hoặc lỗi tải: một dòng giữa khung chat. */
+.group-wait { display: grid; place-items: center; }
+.group-loading { margin: 0; color: var(--faint); font-size: 13px; }
+
+/* Thẻ duyệt tạo và sửa nhóm: danh sách trong ô nền ground (bản vẽ 4C màn 7, 8). */
+.gap-list { list-style: none; margin: 0; padding: 2px 14px; display: grid; gap: 2px; border-radius: var(--r-card); background: var(--ground); }
+.gap-list li { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; min-height: 40px; }
+.gap-list li + li { border-top: 1px solid var(--rule); }
+.gap-name { font-weight: 500; }
+.gap-tag { color: var(--faint); font-size: 12px; }
+.gap-label { flex: none; width: 76px; color: var(--faint); font-size: 13px; }
+.gap-one { display: inline-flex; align-items: center; gap: 8px; margin-right: 6px; }
+.gap-list li > svg { color: var(--faint); }
+.gap-meta { margin: 0; color: var(--faint); font-size: 12px; }
+
+/* Hộp Bot mới: khung .ng của Nhóm mới, hẹp hơn (480px); chữ "Linh vật" như nhãn ô. Điện thoại: tấm toàn màn, nút quay lại đầu hàng tiêu đề. */
+.ng.nb { width: min(480px, 100%); }
+.nb .field > span { color: var(--muted); font-size: 13px; }
+@media (max-width: 767px) {
+  .ng-overlay.nb-overlay { padding: 0; place-items: stretch; }
+  .ng.nb { width: 100%; height: 100dvh; max-height: 100dvh; border-radius: 0; box-sizing: border-box; padding: 16px; align-content: start; }
+  .nb .ng-head { gap: 8px; }
+  .nb .ng-head .icon-btn { margin-left: -8px; }
+}
+
+/* Điện thoại: vùng bấm trong luồng nhóm, Cài đặt nhóm và hộp Nhóm mới từ 44px. */
+@media (max-width: 767px) {
+  .btn-soft, .btn-text, .gs-neg, .gs-name, .gs-archive, .gs-field input, .gs-menu button, .g-opt, .plus-menu .menu button { min-height: 44px; }
+  .g-confirm .btn-primary, .ng .field input, .ng .field select, .ng-foot button { min-height: 44px; }
+  .gs .icon-btn, .ng .icon-btn, .g-running-bot button { min-width: 44px; min-height: 44px; }
+  /* Nhiều bot đang làm thì xuống hàng, không cuộn ngang. */
+  .g-running { flex-wrap: wrap; overflow: visible; }
+  .gs-menu { top: 48px; }
+  .gs-label .gs-col { margin-right: 60px; }
+  /* Công tắc và tên tác giả giữ cỡ, chỉ nới vùng bấm. */
+  .gs-row .bc-switch::before, button.msg-who::after { content: ""; position: absolute; inset: -12px -5px; }
+  button.msg-who { position: relative; }
+}

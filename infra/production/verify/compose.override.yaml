@@ -1,0 +1,15 @@
+# Chỉ để kiểm bản cài trên máy thử (run.sh): model giả chạy cùng mạng với api. Không dùng cho khách.
+services:
+  api:
+    environment:
+      ARIS_DEV_MODEL_ANY_PORT_HOSTS: 127.0.0.1
+    volumes: ["./verify:/app/apps/api/verify:ro"]
+  model:
+    image: aris-app:${ARIS_VERSION:-dev}
+    network_mode: service:api
+    working_dir: /app/apps/api
+    command: ["node", "--import", "tsx", "verify/model.ts"]
+    volumes:
+      - ./verify:/app/apps/api/verify:ro
+      - ../../packages/testkit/src/mock-model.ts:/app/apps/api/verify-testkit/mock-model.ts:ro
+    depends_on: [api]

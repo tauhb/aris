@@ -1,0 +1,204 @@
+/* GĐ 6D1: Cài đặt → Kênh, Nối Telegram, Chi tiết kênh. Khuôn: .block, .voice-key, .voice-status, .switch-row. */
+.ch-row { cursor: pointer; }
+.ch-row:last-of-type { border-bottom: 0; }
+.ch-sub { margin: 20px 4px 0; font-size: var(--fs-small); color: var(--faint); font-weight: 500; }
+.ch-head { display: flex; align-items: center; gap: 10px; }
+.ch-head h2 { margin: 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ch-head .voice-status { flex: none; white-space: nowrap; }
+.ch-title { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.ch-meta { display: flex; align-items: center; gap: 10px; flex: none; }
+/* Điện thoại, kênh có nhãn loại: tên đủ (tối đa hai dòng mới cắt), dòng dưới "Zalo OA · Đã nối" chữ nhỏ xám. */
+@media (max-width: 600px) {
+  .ch-title.has-kind { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .ch-title.has-kind h2 { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow-wrap: anywhere; line-height: 1.25; }
+  .ch-title.has-kind .ch-meta { gap: 0; color: var(--muted); font-size: 13px; }
+  .ch-title.has-kind .ch-kind, .ch-title.has-kind .voice-status { font-size: inherit; }
+  .ch-title.has-kind .ch-kind::after { content: " · "; white-space: pre; }
+  .ch-title.has-kind .voice-status::before { display: none; }
+}
+/* Trang chi tiết không giãn theo tiêu đề dài: tiêu đề cắt bằng dấu ba chấm. */
+.ch-page, .ch-head { min-width: 0; }
+/* Điện thoại: nút đóng cài đặt nằm đè góc phải thân trang, chừa chỗ cho nó. */
+@media (max-width: 767px) { .ch-head { padding-right: 36px; } }
+.ch-head .kn-btn { margin-left: auto; }
+.ch-block { padding: 0 18px; gap: 0; }
+.ch-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; border: 0; border-bottom: 1px solid var(--rule); width: 100%; box-sizing: border-box; background: none; color: var(--text); font: inherit; text-align: left; padding: 0; }
+.switch-row.ch-line { display: flex; }
+.ch-line:last-child { border-bottom: 0; }
+button.ch-line { cursor: pointer; }
+button.ch-line:disabled { cursor: default; }
+.ch-line .v { margin-left: auto; color: var(--text); }
+.ch-link svg { color: var(--faint); flex: none; }
+.ch-danger { color: var(--negative); font-weight: 500; }
+.ch-del { color: var(--negative); }
+.ch-bot-select { display: flex; align-items: center; gap: 8px; min-width: 220px; border: 1px solid var(--control); border-radius: var(--r-control); background: var(--ground); padding: 0 10px; }
+.ch-bot-select select { border: 0; background: none; color: var(--text); font: inherit; flex: 1; height: 36px; min-width: 0; }
+.ch-avatars { display: flex; align-items: center; gap: 6px; }
+.ch-ava { position: relative; display: inline-flex; }
+.ch-ava-x { display: none; position: absolute; inset: -6px -6px auto auto; place-items: center; width: 16px; height: 16px; padding: 0; border: 0; border-radius: 50%; background: var(--raised); color: var(--text); cursor: pointer; }
+.ch-ava-x svg { width: 10px; height: 10px; }
+.ch-ava:hover .ch-ava-x, .ch-ava:focus-within .ch-ava-x { display: grid; }
+.ch-ava-add { display: inline-grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 1px solid var(--border); border-radius: 50%; background: none; color: var(--muted); cursor: pointer; }
+.ch-pick { width: 100%; box-sizing: border-box; background: none; border-top: 0; border-left: 0; border-right: 0; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.ch-connect .ng-head { gap: 10px; }
+.ch-connect .ng-head h2 { margin-right: auto; }
+@media (max-width: 600px) { .ch-bot-select { min-width: 0; flex: 1; } .ch-line { min-height: 52px; } }
+/* GĐ 6D2: menu Nối kênh, chấm Bị đăng xuất, hộp Nối Zalo cá nhân (bản vẽ zalo-*, dt-zalo-qr-*). */
+/* Trang chi tiết đang tải: chỉ một dòng chữ. */
+.ch-page > .kn-empty { padding: 4px; }
+.ch-page .voice-status.warn::before { background: var(--warning); }
+.ch-add .menu { left: 0; right: auto; top: calc(100% + 6px); min-width: 200px; }
+.ch-add .menu .ch-logo { flex: none; background: var(--surface); }
+/* "Người nhắn là": nhãn và hai nút một dòng; điện thoại thì nút xuống dòng dưới nhãn, mỗi nút giữ một dòng chữ. */
+.ch-line .l { white-space: nowrap; }
+.ch-line .seg button { white-space: nowrap; }
+@media (max-width: 600px) { .ch-line:has(> .seg) { flex-wrap: wrap; row-gap: 8px; padding: 10px 0; } .ch-line > .seg { margin-left: 0; } }
+.ch-rescan { height: 30px; }
+.ch-zalo { gap: 0; }
+.ch-zalo .ng-head { padding-bottom: 16px; border-bottom: 1px solid var(--rule); }
+.chz-body { min-height: 276px; display: grid; place-items: center; align-content: center; gap: 14px; padding: 20px 0; }
+.chz-qr { width: 220px; height: 220px; display: grid; place-items: center; border-radius: var(--r-card); background: var(--screen-paper); /* mã QR luôn nền trắng (cả theme tối) để điện thoại quét được */ }
+.chz-qr .chz-spin { border-color: var(--screen-rule); border-top-color: var(--screen-ink); }
+.chz-hint { font-weight: 600; }
+.chz-who { display: grid; justify-items: center; gap: 10px; text-align: center; }
+.chz-ava { width: 72px; height: 72px; display: grid; place-items: center; border-radius: 50%; background: var(--active); font-size: 28px; font-weight: 600; }
+.chz-who b { font-size: var(--fs-title); font-weight: 600; }
+.chz-wait { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); }
+.chz-msg { color: var(--muted); }
+.chz-spin { width: 14px; height: 14px; border: 2px solid var(--faint); border-top-color: var(--text); border-radius: 50%; animation: chz-spin .8s linear infinite; }
+@keyframes chz-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .chz-spin { animation-duration: 2.4s; } }
+.chz-warn { display: flex; align-items: flex-start; gap: 8px; margin: 0; padding-top: 14px; border-top: 1px solid var(--rule); color: var(--muted); font-size: var(--fs-small); }
+.chz-warn .i, .chz-warn svg { flex: none; width: 16px; height: 16px; color: var(--warning); }
+@media (max-width: 600px) {
+  /* Tấm trượt từ dưới lên, khuôn .voice-sheet. */
+  .ch-sheet { place-items: end stretch; padding: 0; }
+  .ch-sheet .ng { width: 100%; max-height: 92%; border-radius: var(--r-card) var(--r-card) 0 0; padding-bottom: 28px; }
+  .ch-sheet .ng::before { content: ""; justify-self: center; width: 36px; height: 4px; margin: -8px 0 8px; border-radius: var(--r-chip); background: var(--faint); }
+}
+
+/* GĐ 6D2: tên kênh một dòng; điện thoại: nút "Quét lại" xuống dòng riêng dưới tên để tên và trạng thái không bị bóp. */
+.ch-row .who b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 600px) {
+  .ch-row:has(.ch-rescan) { flex-wrap: wrap; row-gap: 8px; }
+  .ch-row:has(.ch-rescan) .who { flex: 1 1 0; }
+  .ch-row .ch-rescan { order: 10; margin-left: 40px; }
+}
+
+/* GĐ 6E1: hộp nối Zalo Bot/Slack/Lark, "Người nhắn là", dòng "Đã gắn" (bản vẽ e1-*). */
+.ch-manifest { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; font-size: var(--fs-small); color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+.ch-manifest svg { width: 14px; height: 14px; color: var(--muted); }
+.ch-domain { align-self: flex-start; }
+.ch-link-row { justify-content: flex-start; }
+.ch-link-row .who { display: grid; min-width: 0; flex: 1; }
+.ch-link-row .who small { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ch-link-row .icon-btn { margin-left: auto; }
+
+/* Nhãn "qua Slack" dưới bong bóng người dùng (thẳng mép phải) và dòng "Đã gửi nút duyệt sang Slack" bên phải hàng nút của thẻ duyệt. */
+.msg-via, .apv-sent { display: inline-flex; align-items: center; gap: 6px; margin: 0; font-size: var(--fs-small); color: var(--muted); }
+.msg-via { font-size: 12px; }
+.apv-sent { margin-left: auto; font-size: 13px; }
+.apv-sent .ch-logo, .msg-via .ch-logo { flex: none; }
+
+/* Nhãn "qua Slack" dưới bong bóng người dùng (thẳng mép phải) và dòng "Đã gửi nút duyệt sang Slack" bên phải hàng nút của thẻ duyệt. */
+.msg-via, .apv-sent { display: inline-flex; align-items: center; gap: 6px; margin: 0; color: var(--muted); }
+.msg-via { font-size: 12px; }
+.apv-sent { margin-left: auto; font-size: 13px; }
+
+/* GĐ 6E2: menu Nối kênh (mục chưa cấu hình), hộp nối bằng đăng nhập, dòng hạn mã Zalo */
+.menu .ch-menu-off { color: var(--faint); cursor: default }
+.menu .ch-menu-off:hover { background: none }
+.ch-menu-note { margin-left: auto; padding-left: 12px; color: var(--faint); font-size: 12px }
+/* .block có gap 12px giữa các con: danh sách Page liền nhau, chỉ có đường kẻ giữa hai Page. */
+.block.co-pages { padding: 4px 16px; gap: 0; }
+.co-page + .co-page { border-top: 1px solid var(--border); }
+.co-pick { display: flex; align-items: center; gap: 12px; min-height: 52px; font-size: 14px; font-weight: 500; cursor: pointer; }
+/* Dòng con Instagram. Lớp riêng co-sub: lớp .sub chung (activity.css) là display: grid. */
+.co-pick.co-sub { min-height: 44px; padding-left: 30px; margin-top: -6px; font-weight: 400; }
+.co-pick input { width: 18px; height: 18px; margin: 0; accent-color: var(--text); }
+.co-pick.done { color: var(--muted); cursor: default; }
+.co-pick .n { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.co-done { margin-left: auto; color: var(--muted); font-size: 13px; font-weight: 400; }
+.co-pick.done-ok .voice-status { margin-left: auto; }
+.ch-oauth-note { flex-direction: column; gap: 2px; text-wrap: pretty; }
+.ch-kind { flex: none; color: var(--muted); font-size: 13px; white-space: nowrap; }
+.ch-token { gap: 10px; justify-content: flex-start; }
+.ch-token > svg { color: var(--warning); flex: none; width: 16px; height: 16px; }
+.ch-token .l { font-weight: 500; color: var(--text); }
+.ch-token .kn-btn { margin-left: auto; }
+
+/* GĐ 6E3: nhóm của kênh Thành viên — dòng nhóm có nhãn "Phòng" + công tắc; nhóm bật Phòng mở dòng thụt vào ngay dưới (bản vẽ e3-nhom-thanh-vien-*). */
+.ch-group { flex: 1; font-weight: 600; }
+.ch-room-l { color: var(--muted); }
+.ch-indent { padding-left: 16px; }
+.ch-room-dlg { width: min(440px, calc(100vw - 32px)); display: flex; flex-direction: column; gap: 10px; }
+@media (max-width: 600px) { .ch-indent { padding-left: 12px; } .ch-indent .seg button { padding: 0 10px; } }
+
+/* GĐ 6E3 (chủ phòng tự nhận): nhãn "Chờ nhận" khuôn nhãn "Chờ duyệt" (chấm nhạt, chữ xám 12px, không pill); khối nhận khuôn khối cạnh bên. */
+.ch-wait { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; font-size: 12px; font-weight: 500; color: var(--muted); white-space: nowrap; }
+.ch-wait::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: .5; }
+.ch-line .ch-wait + .ch-bot-select { margin-left: 0; }
+.ch-invite { display: grid; gap: 14px; padding: 20px; }
+.ch-invite .kn-note { padding: 12px 14px; background: var(--ground); color: var(--text); }
+.ch-invite-t { margin: 0; font-size: 15px; font-weight: 600; color: var(--text); text-wrap: balance; }
+.ch-invite-end { display: flex; justify-content: flex-end; gap: 8px; }
+.ch-invite-end .kn-btn { height: 36px; border-radius: var(--r-control); padding: 0 16px; font-size: 14px; }
+@media (max-width: 600px) { .ch-invite-end .kn-btn { flex: 1; height: 40px; } }
+
+/* NC8a: kênh Website (bản vẽ màn 4): ba khối cài đặt bên trái, Xem trước bên phải. */
+.ch-logo .i { width: 100%; height: 100%; }
+.wg-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; align-items: start; }
+.wg-main { display: grid; gap: 14px; min-width: 0; }
+.wg-bar { display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
+.wg-bar .form-error { margin: 0 auto 0 0; }
+.wg-block { padding: 16px 18px; display: grid; gap: 14px; }
+.wg-block h3 { margin: 0; font-size: var(--fs-body); }
+.wg-label { font-weight: 500; }
+.wg-replies { display: grid; gap: 8px; justify-items: start; }
+.wg-reply { display: flex; gap: 6px; align-items: center; width: 100%; }
+.wg-reply input { flex: 1; min-width: 0; }
+.wg-row { display: flex; gap: 28px; flex-wrap: wrap; }
+.wg-accent { display: inline-flex; align-items: center; gap: 10px; }
+.wg-accent input[type="color"] { width: 40px; height: 32px; padding: 0; border: 1px solid var(--control); border-radius: var(--r-control); background: none; }
+.wg-seg { flex-wrap: wrap; justify-self: start; }
+.wg-checks { display: flex; gap: 18px; flex-wrap: wrap; }
+.wg-checks label { display: inline-flex; align-items: center; gap: 8px; }
+.wg-origins textarea { font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; }
+.wg-embed { display: grid; gap: 10px; }
+.wg-code { display: block; padding: 12px 14px; border-radius: var(--r-card); background: var(--surface); font: 12.5px ui-monospace, SFMono-Regular, Menlo, monospace; word-break: break-all; user-select: all; }
+.wg-embed-acts { display: flex; gap: 8px; }
+.wg-more { margin: 0; }
+.wg-preview { position: sticky; top: 12px; display: grid; gap: 10px; }
+.wg-preview h3 { margin: 0; font-size: var(--fs-small); color: var(--muted); font-weight: 500; }
+.wg-preview iframe { width: 100%; height: 520px; border: 1px solid var(--rule); border-radius: var(--r-card); background: var(--raised); }
+@media (max-width: 900px) { .wg-grid { grid-template-columns: minmax(0, 1fr); } .wg-preview { position: static; } }
+
+/* NC4 Email: hộp "Nối Email" (bản vẽ E2, E3, E8), ba dòng đầu chi tiết kênh (E4, E10), hộp Chữ ký và Địa chỉ khác. */
+.em-intro { margin: 0; color: var(--muted); font-size: 13.5px; }
+.em-lab { color: var(--muted); font-size: 13px; }
+.em-seg { align-self: flex-start; }
+.em-seg button { white-space: nowrap; }
+.em-field .em-host { margin: 0; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) 84px 112px; gap: 8px; padding: 0; border: 0; border-radius: var(--r-card); }
+.em-field .em-host input, .em-field .em-host select { width: 100%; min-width: 0; box-sizing: border-box; }
+/* Khối máy chủ hỏng viền đỏ cả ba ô (IMAP hay SMTP), câu lỗi nằm ngay dưới khối. */
+.em-host.bad input, .em-host.bad select, .field input.bad { border-color: var(--negative); box-shadow: 0 0 0 1px var(--negative); }
+.em-err { display: flex; align-items: flex-start; gap: 6px; margin: 0; font-size: 12.5px; }
+.em-err svg { flex: none; width: 14px; height: 14px; margin-top: 2px; }
+.em-help { align-self: flex-start; }
+.em-help:hover { color: var(--accent); }
+@media (max-width: 600px) {
+  .em-field .em-host { grid-template-columns: minmax(0, 1fr) 72px 104px; }
+  .em-connect { overflow-y: auto; }
+  .em-connect .kn-end .kn-btn { width: 100%; height: 42px; }
+}
+.em-detail .ch-line .l { white-space: normal; min-width: 0; flex: 1; }
+.em-detail .ch-line .l b { display: block; font-weight: 500; }
+.em-detail .ch-line .l small { display: block; color: var(--muted); font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.em-detail button.ch-line:hover:not(:disabled) { background: var(--surface); }
+.em-warn { align-items: flex-start; padding: 10px 0; color: var(--muted); font-size: 13px; }
+.em-warn > svg { flex: none; width: 16px; height: 16px; margin-top: 2px; color: var(--warning); }
+.em-aliases { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.em-aliases li { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 4px 4px 12px; border-radius: var(--r-card); background: var(--surface); overflow-wrap: anywhere; }
+.em-aliases li:hover { background: var(--raised); }
+.em-add { display: flex; gap: 8px; }
+.em-add input { flex: 1; min-width: 0; }

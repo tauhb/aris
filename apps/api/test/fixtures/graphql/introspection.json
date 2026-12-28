@@ -1,0 +1,38 @@
+{ "data": { "__schema": {
+  "queryType": { "name": "Query" }, "mutationType": { "name": "Mutation" },
+  "types": [
+    { "kind": "OBJECT", "name": "Query", "fields": [
+      { "name": "rate", "description": "Tỷ giá của một mã tiền", "args": [{ "name": "code", "type": { "kind": "NON_NULL", "name": null, "ofType": { "kind": "SCALAR", "name": "String", "ofType": null } } }], "type": { "kind": "OBJECT", "name": "Rate", "ofType": null } },
+      { "name": "currencies", "description": null, "args": [], "type": { "kind": "NON_NULL", "name": null, "ofType": { "kind": "LIST", "name": null, "ofType": { "kind": "OBJECT", "name": "Currency", "ofType": null } } } },
+      { "name": "now", "description": "Giờ máy chủ", "args": [], "type": { "kind": "SCALAR", "name": "String", "ofType": null } }
+    ] },
+    { "kind": "OBJECT", "name": "Mutation", "fields": [
+      { "name": "setAlert", "description": "Đặt cảnh báo tỷ giá", "args": [
+        { "name": "code", "type": { "kind": "NON_NULL", "name": null, "ofType": { "kind": "SCALAR", "name": "String", "ofType": null } } },
+        { "name": "above", "type": { "kind": "NON_NULL", "name": null, "ofType": { "kind": "SCALAR", "name": "Float", "ofType": null } } },
+        { "name": "channels", "type": { "kind": "LIST", "name": null, "ofType": { "kind": "ENUM", "name": "Channel", "ofType": null } } }
+      ], "type": { "kind": "OBJECT", "name": "Alert", "ofType": null } }
+    ] },
+    { "kind": "OBJECT", "name": "Rate", "fields": [
+      { "name": "code", "args": [], "type": { "kind": "SCALAR", "name": "String", "ofType": null } },
+      { "name": "value", "args": [], "type": { "kind": "SCALAR", "name": "Float", "ofType": null } },
+      { "name": "updatedAt", "args": [], "type": { "kind": "SCALAR", "name": "String", "ofType": null } },
+      { "name": "history", "args": [{ "name": "days", "type": { "kind": "NON_NULL", "name": null, "ofType": { "kind": "SCALAR", "name": "Int", "ofType": null } } }], "type": { "kind": "LIST", "name": null, "ofType": { "kind": "SCALAR", "name": "Float", "ofType": null } } },
+      { "name": "source", "args": [], "type": { "kind": "OBJECT", "name": "Source", "ofType": null } }
+    ] },
+    { "kind": "OBJECT", "name": "Source", "fields": [
+      { "name": "name", "args": [], "type": { "kind": "SCALAR", "name": "String", "ofType": null } },
+      { "name": "url", "args": [], "type": { "kind": "SCALAR", "name": "String", "ofType": null } },
+      { "name": "owner", "args": [], "type": { "kind": "OBJECT", "name": "Owner", "ofType": null } }
+    ] },
+    { "kind": "OBJECT", "name": "Owner", "fields": [{ "name": "name", "args": [], "type": { "kind": "SCALAR", "name": "String", "ofType": null } }] },
+    { "kind": "OBJECT", "name": "Currency", "fields": [
+      { "name": "code", "args": [], "type": { "kind": "NON_NULL", "name": null, "ofType": { "kind": "SCALAR", "name": "ID", "ofType": null } } },
+      { "name": "name", "args": [], "type": { "kind": "SCALAR", "name": "String", "ofType": null } }
+    ] },
+    { "kind": "OBJECT", "name": "Alert", "fields": [{ "name": "id", "args": [], "type": { "kind": "SCALAR", "name": "ID", "ofType": null } }] },
+    { "kind": "ENUM", "name": "Channel", "fields": null },
+    { "kind": "SCALAR", "name": "String", "fields": null }, { "kind": "SCALAR", "name": "Float", "fields": null },
+    { "kind": "SCALAR", "name": "ID", "fields": null }, { "kind": "SCALAR", "name": "Int", "fields": null }
+  ]
+} } }

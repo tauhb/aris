@@ -1,0 +1,186 @@
+/* Token của hệ "Vịnh" (spec 2026-12-24 mục 2). Đây là tệp duy nhất được viết mã màu và số bo góc;
+   sáng/tối theo `data-theme`, mức hiệu ứng theo `data-motion` trên <html> (lib/theme.ts, lib/motion.ts). */
+
+/* Inter (OFL-1.1, public/fonts/inter/LICENSE) tự lưu; bản tự cài không gọi ra ngoài. */
+@font-face { font-family: "Inter"; font-style: normal; font-display: swap; font-weight: 100 900; src: url("/fonts/inter/inter-vietnamese-wght-normal.woff2") format("woff2-variations"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "Inter"; font-style: normal; font-display: swap; font-weight: 100 900; src: url("/fonts/inter/inter-latin-ext-wght-normal.woff2") format("woff2-variations"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Inter"; font-style: normal; font-display: swap; font-weight: 100 900; src: url("/fonts/inter/inter-latin-wght-normal.woff2") format("woff2-variations"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+/* ---------- bản tối (gốc) ---------- */
+:root {
+  color-scheme: dark;
+  /* khối: khung nền < khối phụ < khối làm việc */
+  --frame: #080d0c;
+  --panel-bg: #121918;
+  --sheet-bg: #1a2221;
+  --ground: #1a2221;
+  --surface: #121918;
+  --card-in: #121918;
+  --card-raised: #1a2221;
+  --bubble-bot: #121918;
+  --bubble-user: var(--active);
+  --raised: #25302e;
+  --active: #213230;
+  /* mục đang trỏ trong menu nền --raised: --active ở bản tối gần trùng --raised nên không dùng được */
+  --menu-hover: color-mix(in oklab, var(--text) 10%, var(--raised));
+  --border: #25302e;
+  --rule: #25302e;
+  --control: #6d827e;
+  /* chữ */
+  --text: #eef4f3;
+  --muted: #a9b8b5;
+  --faint: #93a29f;
+  --nav-idle: #a9b8b5;
+  --accent: #5fd0c3;
+  --mention: #5fd0c3;
+  --on-accent: #080d0c;
+  /* nút chính mang màu chữ, không phải màu nhấn */
+  --primary: #eef4f3;
+  --primary-ink: #080d0c;
+  --primary-hover: #d2e3e0;
+  /* trạng thái: luôn đi kèm chữ hoặc dấu */
+  --positive: #4fc98a;
+  --negative: #ff9a8d;
+  --on-negative: #080d0c;
+  --warning: #e5a93b;
+  --pill-positive-bg: #163026; --pill-positive-ink: #6fd9a3;
+  --pill-negative-bg: #3a1f1c; --pill-negative-ink: #ffb0a6;
+  --pill-warning-bg: #332a14; --pill-warning-ink: #edbd62;
+  --pill-neutral-bg: var(--raised); --pill-neutral-ink: var(--text);
+  --tip-bg: #2c3a37;
+  --tip-ink: #eef4f3;
+
+  /* lớp tối sau ngăn nổi và hộp thoại */
+  --scrim: rgba(16, 32, 31, .24);
+  --scrim-strong: rgba(0, 0, 0, .55);
+  /* chi tiết nhỏ: chữ trên linh vật chữ, núm công tắc, phím trên nút chính */
+  --avatar-ink: #0b0c0e;
+  --knob: #ffffff;
+  --key-on-primary: #5b5d63;
+  /* ô máy tính thu nhỏ: ảnh chụp trang trắng, không đổi theo sáng tối */
+  --screen-paper: #ffffff; --screen-bg: #f4f5f7; --screen-ink: #16181c; --screen-muted: #4a4d55; --screen-head: #6b6e76;
+  --screen-bar: #dfe1e6; --screen-strong: #b8bbc2; --screen-rule: #e3e5ea; --screen-late: #b42335;
+  /* chuỗi biểu đồ (5 và 6 chỉ dùng khi hơn bốn chuỗi): đạt 3 trên nền thẻ --surface */
+  --plot-1: #5fd0c3; --plot-2: #e5a93b; --plot-3: #6cb4ff; --plot-4: #93a29f; --plot-5: #ff9a8d; --plot-6: #b79cff;
+  --plot-grid: var(--border); --plot-axis: var(--control);
+  /* nhãn chọn của Bảng: tám cặp nền/chữ người dùng tự đặt cho lựa chọn */
+  --tb-blue-bg: #16263a; --tb-blue-fg: #9ccbff; --tb-purple-bg: #2a1f3d; --tb-purple-fg: #c9b3ff;
+  --tb-orange-bg: #3b2a12; --tb-orange-fg: #ffc879; --tb-green-bg: #173a2a; --tb-green-fg: #8be0b4;
+  --tb-red-bg: #3a1c1c; --tb-red-fg: #ff9b9b; --tb-gray-bg: #34423f; --tb-gray-fg: #dbe4e2;
+  --tb-yellow-bg: #36300f; --tb-yellow-fg: #f2dc7a; --tb-pink-bg: #3a1a2c; --tb-pink-fg: #f5a3cf;
+  /* nhóm bước của Quy trình: chỉ dùng cho biểu tượng và chấm nối, đạt 4,5 trên nền thẻ bước */
+  --wf-trigger: #b79cff; --wf-ai: #5fd0c3; --wf-branch: #e5a93b; --wf-wait: #6cb4ff; --wf-data: #ff9ab5; --wf-connect: #5cc3e6; --wf-flow: #a9b8b5;
+  /* khung màn hình máy của bot: luôn tối như một màn hình */
+  --stage: #080d0c; --stage-ink: #eef4f3; --stage-muted: #a9b8b5;
+  /* tô màu cú pháp ở bản sáng (bản tối dùng màu sẵn của highlight.js) */
+  --code-ink: #24292f; --code-keyword: #cf222e; --code-title: #8250df; --code-attr: #0550ae; --code-string: #0a3069; --code-builtin: #953800; --code-comment: #57606a; --code-tag: #116329;
+  /* nút đánh giá đã bấm */
+  --rate-up-bg: #16263a; --rate-up-ink: #6cb4ff; --rate-down-bg: #3a2418; --rate-down-ink: #f0a46b;
+
+  /* bo góc: khối 22 · nút thanh icon 14 · thẻ 12 · ô nhập, nút 10 · nhãn 6. */
+  --r-block: 22px;
+  --r-rail: 14px;
+  --r-card: 12px;
+  --r-control: 10px;
+  --r-chip: 6px;
+  --r-pill: 999px;
+
+  /* bóng chỉ cho thứ nổi: menu, hộp thoại. Ô nhắn và thẻ chờ chỉ có viền đậm (tương phản từ 3). */
+  --shadow-float: 0 12px 32px rgba(0, 0, 0, .50);
+  --shadow-dialog: 0 24px 64px rgba(0, 0, 0, .60);
+  --shadow-composer: 0 0 0 1px var(--control);
+  --shadow-composer-focus: 0 0 0 2px var(--accent);
+  --shadow-card: 0 0 0 1px var(--border);
+  --shadow-wait: 0 0 0 1px var(--control);
+  --focus-ring: 0 0 0 3px color-mix(in oklab, var(--accent) 22%, transparent);
+
+  /* chuyển động: mặc định là mức "Vừa phải" (mờ hiện 150ms, phản hồi khi bấm) */
+  --t-fast: 120ms;
+  --t-base: 150ms;
+  --t-panel: 150ms;
+  --t-hover: var(--t-fast);
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+  --ease-in: cubic-bezier(.4, 0, 1, 1);
+  --move: 0px;
+  --move-panel: 0px;
+  --move-sheet: 0px;
+  --scale-in: 1;
+  --press: .97;
+
+  /* số đo */
+  --rail-w: 64px;
+  --sidebar-width: 264px;
+  --panel-width: 280px;
+  --panel-float-width: 368px;
+  --gap-block: 8px;
+  --topbar: 64px;
+  --tabbar: 56px;
+  --gap: 14px;
+  --control-height: 36px;
+  --fs-title: 20px;
+  --fs-section: 15px;
+  --fs-body: 14px;
+  --fs-small: 12px;
+  --font: "Inter", system-ui, sans-serif;
+}
+
+/* ---------- bản sáng ---------- */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --frame: #d9e8e5;
+  --panel-bg: #f3f8f7;
+  --sheet-bg: #ffffff;
+  --ground: #ffffff;
+  --surface: #f3f8f7;
+  --card-in: #f3f8f7;
+  --card-raised: #ffffff;
+  --bubble-bot: #f3f8f7;
+  --raised: #e7f0ee;
+  --active: #d2e3e0;
+  --border: #dfe8e6;
+  --rule: #dfe8e6;
+  --control: #788b88;
+  --text: #10201f;
+  --muted: #4d5f5d;
+  --faint: #5c6d6b;
+  --nav-idle: #4d5f5d;
+  --accent: #0b6468;
+  --mention: #0b6468;
+  --on-accent: #ffffff;
+  --primary: #10201f;
+  --primary-ink: #ffffff;
+  --primary-hover: #26403d;
+  --positive: #17693f;
+  --negative: #a3261d;
+  --on-negative: #ffffff;
+  --warning: #855000;
+  --pill-positive-bg: #d6efe1; --pill-positive-ink: #0f4a2b;
+  --pill-negative-bg: #fbe4e1; --pill-negative-ink: #7d1c16;
+  --pill-warning-bg: #fbefd5; --pill-warning-ink: #6e4200;
+  --rate-up-bg: #e3f0ff; --rate-up-ink: #0b5cb8; --rate-down-bg: #fdeadd; --rate-down-ink: #9a4a0a;
+  --plot-1: #0b6468; --plot-2: #a86404; --plot-3: #1f6fd1; --plot-4: #788b88; --plot-5: #c4242a; --plot-6: #6d4fc2;
+  --tb-blue-bg: #dbeafe; --tb-blue-fg: #1d4f91; --tb-purple-bg: #ece4fb; --tb-purple-fg: #5b3aa6;
+  --tb-orange-bg: #fde8cc; --tb-orange-fg: #8a4b00; --tb-green-bg: #d8f1e2; --tb-green-fg: #17623b;
+  --tb-red-bg: #fbdcdc; --tb-red-fg: #a52a2a; --tb-gray-bg: #d5dddb; --tb-gray-fg: #2f3f3d;
+  --tb-yellow-bg: #f7efc4; --tb-yellow-fg: #6b5a00; --tb-pink-bg: #fadbea; --tb-pink-fg: #9c2a63;
+  --wf-trigger: #6d4fc2; --wf-ai: #0b6468; --wf-branch: #8f5400; --wf-wait: #1b62b8; --wf-data: #b02c55; --wf-connect: #0f6685; --wf-flow: #4d5f5d;
+  --tip-bg: #10201f;
+  --tip-ink: #ffffff;
+  --shadow-float: 0 1px 2px rgba(16, 32, 31, .06), 0 8px 24px rgba(16, 32, 31, .12);
+  --shadow-dialog: 0 2px 6px rgba(16, 32, 31, .06), 0 24px 56px rgba(16, 32, 31, .18);
+}
+
+@media (max-width: 767px) { :root { --topbar: 60px; } }
+
+/* Chữ mờ chỉ đạt 4,3 trên khung và 4,1 trên nền đang chọn ở bản sáng: hai chỗ đó dùng chữ phụ. */
+.rail, .desktop-update, :is(.bot-row, .group-row, .ib-row, .pg-row, .settings-nav button, .adm-side a)[aria-current="page"] { --faint: var(--muted); }
+
+/* ---------- ba mức hiệu ứng ---------- */
+:root[data-motion="full"] { --t-fast: 120ms; --t-base: 180ms; --t-panel: 240ms; --move: 4px; --move-panel: 16px; --move-sheet: 24px; --scale-in: .98; }
+:root[data-motion="off"] { --move: 0px; --move-panel: 0px; --move-sheet: 0px; --scale-in: 1; --press: 1; --t-fast: 0ms; --t-base: 0ms; --t-panel: 0ms; }
+:root[data-motion="off"] *, :root[data-motion="off"] *::before, :root[data-motion="off"] *::after { animation: none !important; transition: none !important; }
+/* Lưới an toàn khi script chưa đặt data-motion. */
+@media (prefers-reduced-motion: reduce) {
+  :root:root { --move: 0px; --move-panel: 0px; --move-sheet: 0px; --scale-in: 1; --press: 1; --t-fast: 0ms; --t-base: 0ms; --t-panel: 0ms; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

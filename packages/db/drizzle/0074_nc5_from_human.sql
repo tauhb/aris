@@ -1,0 +1,1 @@
+ALTER TABLE "bot_message" ADD COLUMN "from_human" boolean DEFAULT false NOT NULL;

@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# iptables giả: giữ luật trong /tmp/rules để thử "-C trước khi -I".
+echo "iptables $*" >> /tmp/calls
+[ "$1" = -w ] && shift
+op=$1; shift
+case "$op" in
+  -N) exit 0 ;;
+  -S) sed 's/^/-A /' /tmp/rules 2>/dev/null; exit 0 ;;
+  -I) echo "$*" >> /tmp/rules ;;
+  -C) [ "$*" != 'FORWARD -j DOCKER-USER' ] || exit "${FAKE_NO_JUMP:-0}"; grep -qxF -- "$*" /tmp/rules 2>/dev/null ;;
+esac

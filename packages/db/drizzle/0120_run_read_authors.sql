@@ -1,0 +1,1 @@
+ALTER TABLE "run" ADD COLUMN "read_authors" text[] DEFAULT '{}'::text[] NOT NULL;

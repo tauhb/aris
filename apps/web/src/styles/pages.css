@@ -1,0 +1,45 @@
+/* GĐ 7 P1: trang riêng Lịch việc, Memory, Skills và Kết nối trong tấm (bản vẽ Main, Memory, Skills; khuôn như Quản trị 7A). */
+.pg { display: contents; }
+.pg > .pg-col { grid-column: 1; grid-row: 1 / -1; display: flex; flex-direction: column; min-height: 0; overflow-y: auto; }
+.pg > .pg-main { grid-column: 2; grid-row: 1 / -1; display: grid; grid-template-rows: var(--topbar) minmax(0, 1fr); min-width: 0; min-height: 0; }
+.pg-group { display: grid; gap: 2px; padding: 0 8px; }
+.pg-group .space-head { margin: 14px 4px 6px; }
+.pg-row { display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 0 12px; border-radius: var(--r-control); color: var(--text); text-decoration: none; cursor: pointer; transition: background-color var(--t-fast) var(--ease-out); }
+.pg-row.two { padding: 9px 12px; }
+.pg-row:hover { --faint: var(--muted); background: var(--active); }
+.pg-row[aria-current="page"] { background: var(--active); font-weight: 500; }
+.pg-row:focus-visible { outline-offset: -2px; }
+.pg-row > .i { width: 18px; height: 18px; flex: none; color: var(--muted); }
+.pg-row-t { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.pg-row .name { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.pg-row .sub { display: block; width: auto; color: var(--faint); font-size: var(--fs-small); font-weight: 400; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.pg-row .n { color: var(--faint); font-size: var(--fs-small); font-weight: 400; }
+.pg-row > .pg-row-go { display: none; }
+.pg-top { padding: 0 20px 0 28px; }
+.pg-head { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; }
+.pg-head h1 { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: var(--fs-section); font-weight: 600; letter-spacing: -0.01em; }
+.pg-head .scope { flex: 0 4 auto; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--muted); font-size: 13px; }
+.pg-acts { display: flex; align-items: center; gap: 8px; }
+/* max-content: con tự cuộn ngang (hàng tab) không bị khung cao cố định ép hàng về 0. */
+.pg-body { min-height: 0; overflow-y: auto; padding: 24px 28px 48px; display: grid; grid-template-columns: minmax(0, 1fr); grid-auto-rows: max-content; gap: 16px; align-content: start; }
+.pg-empty { display: grid; place-content: center; justify-items: center; gap: 16px; padding: 24px; color: var(--muted); text-align: center; }
+@media (max-width: 767px) {
+  .pg > .pg-col, .pg > .pg-main { grid-column: 1; }
+  .pg > .pg-col { padding-bottom: calc(56px + env(safe-area-inset-bottom)); }
+  .app:not([data-phone-list]) .pg > .pg-col { display: none; }
+  .pg > .pg-main { grid-template-rows: auto minmax(0, 1fr); }
+  .pg-top { min-height: 56px; padding: 8px 8px 0; flex-wrap: wrap; align-content: flex-start; }
+  .pg-top:not(:has(.top-back)) .pg-head { min-height: 40px; padding-left: 8px; }
+  .pg-top .scope { display: none; }
+  .pg-acts { order: 3; width: 100%; padding: 0 8px 12px; }
+  .pg-body { padding: 16px 16px calc(56px + env(safe-area-inset-bottom) + 16px); }
+  .pg-row { min-height: 52px; }
+  .pg-row > .pg-row-go { display: block; flex: none; color: var(--faint); }
+  .pg-row-go .i { display: block; width: 18px; height: 18px; }
+  .pg-row > .space-ic { width: 32px; height: 32px; border-radius: var(--r-control); font-size: 13px; }
+}
+/* Vịnh: vùng bấm 44px của thanh trên, cột và màn trống; phần thân trang do tệp của từng trang lo. */
+@media (max-width: 767px) {
+  .pg-top :is(button, a.ghost, a.btn-primary, a.btn-secondary, select), .pg-empty :is(button, a), .pg-col .list-none-wrap .text-act { min-height: 44px; }
+  .pg-top .icon-btn, .pg-col .col-head .icon-btn { min-width: 44px; min-height: 44px; }
+}

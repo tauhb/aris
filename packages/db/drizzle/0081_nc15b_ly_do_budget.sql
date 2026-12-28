@@ -1,0 +1,3 @@
+ALTER TABLE "channel_handoff" DROP CONSTRAINT "channel_handoff_chk";--> statement-breakpoint
+ALTER TABLE "channel_handoff" ADD CONSTRAINT "channel_handoff_chk" CHECK ("channel_handoff"."source" in ('bot','system') and "channel_handoff"."brief_state" in ('ready','pending','none')
+    and "channel_handoff"."reason" in ('buying','angry','cant_do','sensitive','unknown','asked','keyword','error','stale','window','left','room_cap','after_hours','budget'));

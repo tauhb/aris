@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# curl giả: curl … -o <tệp> <địa chỉ>; lấy từ /tmp/kho.
+echo "curl $*" >> /tmp/calls
+while [ $# -gt 1 ]; do [ "$1" != -o ] || out=$2; shift; done
+path=${1#https://phat-hanh.test/}; path=${path/latest\/download/latest}; path=${path/download\/v/}
+cp "/tmp/kho/$path" "$out"

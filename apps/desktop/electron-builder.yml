@@ -1,0 +1,25 @@
+appId: vn.aris.desktop
+productName: aris
+artifactName: aris-${version}-${arch}.${ext}
+directories: { buildResources: build, output: release }
+# build/ (buildResources) không tự vào gói: thêm rõ ảnh khay, chấm số Windows và biểu tượng dùng lúc chạy.
+files: [dist/**, static/**, package.json, build/tray-Template.png, build/tray-Template@2x.png, build/badge.png, build/icon.png, build/icon.ico]
+extraMetadata: { main: dist/main.js }
+protocols: [{ name: aris, schemes: [aris] }]
+# Fuses (khoá theo app-builder-lib 26.18.0 FuseOptionsV1). Chưa ký Mac: lật fuse làm hỏng chữ ký ad-hoc → ký ad-hoc lại.
+electronFuses:
+  runAsNode: false
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  enableEmbeddedAsarIntegrityValidation: true
+  onlyLoadAppFromAsar: true
+  enableCookieEncryption: true
+  resetAdHocDarwinSignature: true
+publish: [{ provider: generic, url: "${env.ARIS_DESKTOP_SERVER}/api/desktop/dl/" }]
+mac:
+  target: [{ target: dmg, arch: [arm64, x64] }, { target: zip, arch: [arm64, x64] }]
+  identity: null
+  category: public.app-category.productivity
+win:
+  target: [{ target: nsis, arch: [x64] }]
+nsis: { oneClick: true, perMachine: false }

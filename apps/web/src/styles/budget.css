@@ -1,0 +1,60 @@
+.bg-view .adm-head, .pr-view .adm-head { gap: 16px; }
+.bg-money { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.bg-rate { display: flex; align-items: center; gap: 6px; }
+.bg-faint { color: var(--faint); font-size: 12px; line-height: 16px; }
+.bg-in { height: 36px; box-sizing: border-box; padding: 0 10px; border: 1px solid var(--control); border-radius: var(--r-control); background: var(--ground); color: inherit; font: inherit; width: 140px; text-align: right; }
+.bg-nudge { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: var(--r-card); background: var(--pill-warning-bg); color: var(--pill-warning-ink); }
+.bg-nudge span { flex: 1; }
+.bg-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.bg-card { background: var(--card-in); border-radius: var(--r-card); padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+.bg-big { font-size: 26px; line-height: 32px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.bg-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.bg-tools { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.bg-check { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
+.bg-table { width: 100%; border-collapse: collapse; border: 1px solid var(--border); border-radius: var(--r-card); overflow: hidden; }
+.bg-in[type="search"] { width: 220px; text-align: left; }
+.bg-none { color: var(--muted); text-align: center; padding: 28px 14px !important; }
+.bg-table th, .bg-table td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+.bg-table th { color: var(--faint); font-size: 12px; font-weight: 500; }
+.bg-share { display: flex; align-items: center; gap: 8px; } .ug-bar.sm { width: 120px; height: 6px; }
+.pr-in { width: 84px; height: 34px; box-sizing: border-box; padding: 0 8px; border: 1px solid var(--control); border-radius: var(--r-control); background: var(--ground); color: inherit; font: inherit; font-size: 13px; text-align: right; }
+.pr-missing { background: color-mix(in oklab, var(--warning) 8%, transparent); }
+.pr-add { border: 1px solid var(--border); border-radius: var(--r-card); padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; background: var(--card-in); }
+.pr-add-row { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; } .pr-add-row label { display: flex; flex-direction: column; gap: 4px; }
+/* Usage theo người: bốn ô. */
+.adm-strip4 { grid-template-columns: 1.3fr repeat(3, 1fr); }
+/* Tổng quan: thêm ô Chi phí tháng, dải thành sáu cột. */
+.adm-strip.has-cost { grid-template-columns: 1.3fr repeat(5, 1fr); }
+@media (max-width: 767px) {
+  .adm-strip4, .adm-strip.has-cost { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bg-cards { grid-template-columns: minmax(0, 1fr); }
+  .bg-table thead { display: none; } .bg-table, .bg-table tbody, .bg-table tr, .bg-table td { display: block; border: 0; }
+  .bg-table tr { background: var(--card-in); border-radius: var(--r-card); padding: 14px 16px; margin-bottom: 10px; }
+  .bg-table td { padding: 4px 0; }
+  .bg-table td[data-label]::before { content: attr(data-label); display: block; color: var(--faint); font-size: 12px; line-height: 16px; } .bg-in { width: 100%; height: 44px; }
+}
+
+/* NC15b: thẻ Đã chạm trần và dòng chi phí lượt trong chat */
+.bs-card { display: flex; gap: 12px; max-width: 640px; padding: 14px 16px; border-radius: var(--r-card); background: var(--pill-negative-bg); color: var(--negative); }
+.bs-main { flex: 1; display: flex; flex-direction: column; gap: 6px; color: var(--text, inherit); }
+.bs-main > span { font-size: 13px; line-height: 18px; opacity: .85; }
+.bs-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 4px; }
+.bs-acts > span { flex-basis: 100%; }
+.rc-line { margin: 4px 0 0; color: var(--faint); font-size: 12px; line-height: 16px; }
+.bm-cost { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+.bm-cost > label { font-size: 13px; }
+.bm-cost input { height: 36px; width: 100%; min-width: 0; box-sizing: border-box; padding: 0 12px; border: 1px solid var(--control); border-radius: var(--r-control); background: var(--ground); color: var(--text); font: inherit; }
+.bg-table tr.is-focus { background: var(--pill-warning-bg); }
+@media (max-width: 767px) {
+  .bs-acts > :is(button, a) { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; }
+  .bm-cost :is(input, select) { min-height: 44px; }
+  .pr-in, .bg-check { min-height: 44px; }
+}
+
+/* Màn vừa: bảng giá đủ cột, dải số liệu 6 ô thành hai hàng. */
+@media (min-width: 768px) and (max-width: 1100px) {
+  .bg-table th, .bg-table td { padding: 10px 6px; }
+  .pr-in { width: 64px; }
+  .adm-strip.has-cost { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 8px; }
+  .adm-strip.has-cost .adm-stat:nth-child(3n + 1) { border-left: 0; }
+}

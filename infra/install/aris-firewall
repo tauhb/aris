@@ -1,0 +1,11 @@
+#!/bin/sh
+# Chặn container của Aris tới địa chỉ link-local 169.254.0.0/16 (metadata của cloud). Chạy lại không thêm trùng.
+# Chừa cổng 53: máy chủ DNS của Google Cloud chính là 169.254.169.254.
+set -eu
+net=$(sed -n 's/^ARIS_SUBNET_PREFIX=//p' /opt/aris/.env 2>/dev/null | head -1)
+# Lúc khởi động máy, Docker chưa tạo chuỗi: tạo trước, Docker giữ nguyên luật trong đó.
+iptables -w -N DOCKER-USER 2>/dev/null || true
+for proto in tcp udp; do
+  set -- DOCKER-USER -s "${net:-10.213.17}.0/24" -d 169.254.0.0/16 -p "$proto" ! --dport 53 -j DROP
+  iptables -w -C "$@" 2>/dev/null || iptables -w -I "$@"
+done

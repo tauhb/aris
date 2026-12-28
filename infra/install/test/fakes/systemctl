@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+echo "systemctl $*" >> /tmp/calls
+[ "$1" != restart ] || /usr/local/sbin/aris-firewall

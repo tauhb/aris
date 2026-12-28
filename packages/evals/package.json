@@ -1,0 +1,9 @@
+{
+  "name": "@aris/evals",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts", "./scenarios": "./scenarios/index.ts" },
+  "scripts": { "test": "vitest run" },
+  "dependencies": { "@aris/contracts": "workspace:*", "@aris/testkit": "workspace:*" },
+  "devDependencies": { "@types/node": "24.10.1", "vitest": "3.2.4" }
+}

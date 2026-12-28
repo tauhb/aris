@@ -1,0 +1,2 @@
+ALTER TABLE "usage_record" ADD COLUMN "cache_write_tokens" integer DEFAULT 0 NOT NULL;--> statement-breakpoint
+CREATE INDEX "usage_record_org_time_idx" ON "usage_record" USING btree ("org_id","created_at");

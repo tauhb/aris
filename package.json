@@ -1,0 +1,38 @@
+{
+  "name": "aris",
+  "private": true,
+  "packageManager": "pnpm@10.33.0",
+  "engines": {
+    "node": ">=24.9.0"
+  },
+  "scripts": {
+    "test:spike": "pnpm --filter @aris/spikes test",
+    "test": "pnpm -r --workspace-concurrency=1 --filter './packages/*' --filter './apps/*' --filter './tools/*' test",
+    "dev": "pnpm --filter @aris/stack dev",
+    "lint": "biome lint .",
+    "check:ids": "node scripts/check-identifiers/check.mjs",
+    "test:ids": "node --test scripts/check-identifiers/check.test.mjs",
+    "eval": "node scripts/eval.mjs",
+    "eval:live": "node scripts/eval-live.mjs",
+    "typecheck": "for p in packages/* apps/* tools/* e2e; do [ -f \"$p/tsconfig.json\" ] || continue; echo \"== $p\"; tsc --noEmit -p \"$p\" || exit 1; done",
+    "aris": "node apps/cli/dist/aris.mjs",
+    "cli:build": "node apps/cli/build.mjs",
+    "hand:build": "bash scripts/build-hand.sh",
+    "images:build": "bash scripts/build-images.sh",
+    "computer:build": "docker build -f infra/computer/Dockerfile -t aris-computer:dev . && docker build -f infra/egress/Dockerfile -t aris-egress:dev ."
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "electron",
+      "esbuild",
+      "koffi",
+      "node-pty",
+      "protobufjs",
+      "@deepseek-ai/dsh-subprocess-local"
+    ]
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.5.15",
+    "typescript": "5.9.3"
+  }
+}

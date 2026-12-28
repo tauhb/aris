@@ -1,0 +1,12 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>khung shadow</title></head><body>
+<xac-nhan></xac-nhan>
+<script>
+customElements.define('xac-nhan', class extends HTMLElement {
+  connectedCallback() {
+    const r = this.attachShadow({ mode: 'open' })
+    r.innerHTML = '<p>Xác nhận đơn</p><button>Xác nhận</button>'
+    r.querySelector('button').onclick = () => top.postMessage('da xac nhan', '*')
+  }
+})
+</script>
+</body></html>

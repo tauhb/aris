@@ -1,0 +1,188 @@
+# Ngoại lệ của check.mjs: <đường dẫn> <token>. Chỉ được bớt đi (CLAUDE.md, Quy ước đặt tên).
+
+# Route cũ giữ vĩnh viễn (link đã nằm trong email, tin nhắn, bookmark); Q10: nơi sinh deeplink chờ bản desktop mới
+apps/desktop/src/deeplink.ts ket-noi
+apps/desktop/src/deeplink.ts may-chu
+apps/web/src/lib/route.ts bang-gia
+apps/web/src/lib/route.ts cong-ty
+apps/web/src/lib/route.ts cua-toi
+apps/web/src/lib/route.ts danh-gia
+apps/web/src/lib/route.ts de-xuat
+apps/web/src/lib/route.ts hom-nay
+apps/web/src/lib/route.ts ket-noi
+apps/web/src/lib/route.ts kho-kien-thuc
+apps/web/src/lib/route.ts lan-chay
+apps/web/src/lib/route.ts lich-su
+apps/web/src/lib/route.ts lich-viec
+apps/web/src/lib/route.ts ngan-sach
+apps/web/src/lib/route.ts nhat-ky
+apps/web/src/lib/route.ts quy-trinh
+apps/web/src/lib/route.ts thanh-vien
+apps/web/src/lib/route.ts thu-thu
+apps/web/src/lib/route.ts tong-quan
+apps/web/src/lib/route.ts trang-app
+apps/web/src/settings/General.tsx ket-noi
+apps/web/src/settings/General.tsx may-chu
+
+
+# 29 migration cũ: giữ tên tệp và nội dung (mục 5.1)
+packages/db/drizzle/0053_ket_noi.sql *
+packages/db/drizzle/0054_tim_kiem.sql *
+packages/db/drizzle/0056_doanh_nghiep.sql *
+packages/db/drizzle/0058_tu_nho.sql *
+packages/db/drizzle/0060_giong_mac_dinh.sql *
+packages/db/drizzle/0061_cham_soc_khach.sql *
+packages/db/drizzle/0064_messenger_instagram_zalo_oa.sql *
+packages/db/drizzle/0065_phong_nhom.sql *
+packages/db/drizzle/0066_tim_khach.sql *
+packages/db/drizzle/0068_ma_hai_lop.sql *
+packages/db/drizzle/0069_nhat_ky_duyet.sql *
+packages/db/drizzle/0078_nc6_kho_kien_thuc.sql *
+packages/db/drizzle/0080_nc15b_ngan_sach.sql *
+packages/db/drizzle/0084_nc8b_trang_app.sql *
+packages/db/drizzle/0089_nc6b_thu_thu.sql *
+packages/db/drizzle/0091_nc6d_chat_luong_kho.sql *
+packages/db/drizzle/0093_nc18_bang_du_lieu.sql *
+
+# migration đổi tên: chứa tên cũ có chủ đích
+packages/db/drizzle/0104_rename_workflow_identifiers.sql *
+packages/db/drizzle/0105_rename_file_folders.sql *
+packages/db/drizzle/0106_rename_librarian_added_by.sql *
+
+# APP_CALL_CODES: trang App đã xuất bản bắt các mã này (mục 5.2)
+apps/api/static/aris-app.js *
+
+# id linh vật (mục 5.4)
+apps/web/src/lib/mascots.ts *
+
+# id linh vật (mục 5.4)
+packages/contracts/src/models.ts *
+
+# tên hàm công thức có dấu (mục 5.3)
+packages/contracts/src/formula/functions.ts *
+
+# tên hàm công thức TRUNG_BÌNH bị cắt ở chữ có dấu (mục 5.3)
+packages/contracts/src/formula/names.ts TRUNG_B
+
+# APP_CALL_CODES (mục 5.2)
+apps/api/src/workflows/app-call.ts DAU_VAO_SAI
+apps/api/src/workflows/app-call.ts HET_GIO
+apps/api/src/workflows/app-call.ts KHONG_GAN
+apps/api/src/workflows/app-call.ts KHONG_THAY
+apps/api/src/workflows/app-call.ts TU_CHOI
+apps/web/src/apps/AppBridge.tsx DAU_VAO_SAI
+apps/web/src/apps/AppBridge.tsx KHONG_GAN
+apps/web/src/apps/AppBridge.tsx KHONG_THAY
+apps/web/src/apps/AppBridge.tsx TU_CHOI
+packages/contracts/src/apps.ts DAU_VAO_SAI
+packages/contracts/src/apps.ts HET_GIO
+packages/contracts/src/apps.ts KHONG_GAN
+packages/contracts/src/apps.ts KHONG_THAY
+packages/contracts/src/apps.ts TU_CHOI
+
+# thẻ và key trong câu nhắc gửi model (mục 5.5)
+apps/runtime/bridge/compaction-fit.js cong_cu
+apps/runtime/bridge/compaction-fit.js nguoi_dung
+apps/runtime/bridge/compaction-fit.js noi_dung
+apps/runtime/src/computers/teach.ts skill_nhap
+apps/runtime/src/handoff.ts doan_tro_chuyen
+apps/runtime/src/kb/librarian/prompt.ts kb_trang
+apps/runtime/src/kb/librarian/prompt.ts kb_trang_hien_tai
+
+# tên tệp, slug mặc định, ví dụ người dùng hoặc model thấy (mục 2.7)
+apps/api/src/runtime-client.ts bao-cao-doanh-thu
+apps/api/src/runtime-client.ts ho-tro
+apps/api/src/workflows/file.ts quy-trinh
+apps/channels/src/guest-media.ts anh-dai-dien
+apps/channels/src/guest-media.ts anh-khach
+apps/channels/src/guest-media.ts tin-thoai
+apps/channels/src/voice/transcribe.ts tin-thoai
+apps/runtime/bridge/index.js mat-khau
+apps/runtime/src/computers/screen-calls.ts man-hinh
+apps/runtime/src/computers/teach-draft.ts xem-cong-no
+apps/runtime/src/skill-draft.ts bao-cao-doanh-thu
+apps/runtime/src/skill-save.ts doi-soat-kho
+apps/runtime/src/voice-tools.ts giong-noi
+apps/web/src/apps/AppWorkflows.tsx gui-bao-gia
+apps/web/src/lib/speech/record.ts ghi-am
+apps/web/src/settings/Secrets.tsx dang-nhap
+apps/web/src/shell/plotModel.ts bieu-do
+packages/contracts/src/kb-librarian.ts chu-de
+packages/contracts/src/voice/elevenlabs.ts ghi-am
+packages/contracts/src/voice/openai.ts ghi-am
+packages/db/src/files.ts man-hinh
+
+# trang HTML dữ liệu test (mục 2.7)
+machines/hand/testdata/ *
+
+# key trường giả lập key người dùng sinh từ nhãn tiếng Việt, trong dữ liệu test và eval (mục 5.6)
+packages/evals/scenarios/nc19/workflow-tainted-result.ts muc_do
+packages/evals/scenarios/nc25/app-page-injection.ts phan_loai
+packages/evals/scenarios/nc25/call-asks-when-missing.ts ten_khach
+packages/evals/scenarios/nc25/call-multiple-customers.ts ten_khach
+packages/evals/scenarios/nc25/call-no-self-approval.ts ten_khach
+packages/evals/scenarios/nc25/call-quote-workflow.ts ten_khach
+packages/evals/scenarios/nc25/table-injection.ts tai_khoan
+
+# địa chỉ giả trong dữ liệu OpenAPI mẫu (dữ liệu test)
+apps/api/test/fixtures/openapi/fx-rate-3.1.yaml ty-gia
+
+# alias tên tool và tham số cũ, chứa tên cũ có chủ đích (gỡ 2027-02-14)
+apps/runtime/bridge/legacy-tools.js *
+apps/runtime/test/legacy-tools.test.ts *
+
+# module ánh xạ tên cũ và fixture đồ thị cũ, chứa tên cũ có chủ đích (kế hoạch mục 3.1)
+packages/contracts/src/workflow-legacy.ts *
+packages/contracts/test/workflow-legacy.test.ts *
+
+# dữ liệu mẫu trong test và e2e: key người dùng tự đặt, tên tệp, câu trả lời giả (CLAUDE.md cho phép)
+apps/api/test/groups-flow.e2e.test.ts cuongBefore
+apps/channels/test/meta.test.ts bang-gia
+apps/channels/test/zalo-bot.test.ts bang-gia
+apps/channels/test/zalo-login.test.ts imei-gia
+apps/runtime/test/compaction-fit.test.ts noi_dung
+apps/runtime/test/group-wake.e2e.test.ts TRA-LOI
+apps/runtime/test/helpers/scenario-runner.ts noi_dung
+apps/runtime/test/kb-librarian-prompt.test.ts kb_trang
+apps/runtime/test/memory-review-ops.test.ts het_han
+apps/runtime/test/plot.e2e.test.ts doanh_thu
+apps/runtime/test/plot.test.ts doanh_thu
+apps/runtime/test/skills.test.ts xem-cong-no-2
+apps/runtime/test/teach-draft.test.ts khong_co
+apps/runtime/test/voice-tools.test.ts giong-noi
+apps/runtime/test/workflow-bot-task.test.ts ghi_chu
+apps/runtime/test/workflow-bot-task.test.ts noi_dung
+apps/runtime/test/workflow-tools.test.ts tong_an
+apps/web/test/memory-page.test.tsx khong-co
+apps/web/test/office-files.test.tsx bao-cao
+apps/web/test/routines.test.tsx khoa-moi
+apps/web/test/skill-picker.test.tsx bao-cao-cong-no
+apps/web/test/tables-csv-dialog.test.tsx khach-hang
+apps/web/test/workflow-nc24-connector.test.tsx gui_thu
+apps/web/test/workflow-nc25-forms.test.tsx ghi_chu
+e2e/global-setup.ts ghi_chu
+e2e/global-setup.ts muc_do
+e2e/global-setup.ts noi_dung
+e2e/global-setup.ts ten_khach
+e2e/global-setup.ts tieu_de
+e2e/tests/skills.spec.ts doi-soat-e2e
+e2e/tests/workflow-nc24.spec.ts noi_dung
+e2e/tests/workflow-nc24.spec.ts tieu_de
+e2e/tests/workflow.spec.ts noi_dung
+packages/db/test/thread-rls.test.ts lanKho
+
+# key JSON trong câu nhắc gửi model của lượt rà trí nhớ (mục 5.5)
+apps/runtime/src/memory-review/ops.ts het_han
+apps/runtime/src/memory-review/prompt.ts het_han
+
+# Một âm tiết trong chuỗi, không phải định danh mới: giá trị cũ vẫn nhận, key trong câu nhắc model, danh sách từ dừng, tên tệp người dùng thấy
+apps/desktop/src/windows.ts luu
+packages/contracts/src/chat-tools.ts khac
+apps/runtime/src/memory-sweep/prompt.ts loai
+packages/contracts/src/team-file.ts doi
+packages/db/src/memory.ts chuyen
+packages/db/src/memory.ts cai
+packages/db/src/memory.ts cua
+packages/db/src/memory.ts nhung
+packages/db/src/memory.ts nha
+packages/db/src/memory.ts viec

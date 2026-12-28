@@ -1,0 +1,177 @@
+{
+ "steps": [
+  {
+   "id": "s_trigger1",
+   "kind": "trigger.call",
+   "name": "Được gọi",
+   "config": {
+    "fields": [
+     {
+      "key": "ten",
+      "name": "Tên"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s_form0001",
+   "kind": "trigger.form",
+   "name": "Biểu mẫu",
+   "config": {
+    "fields": [
+     {
+      "key": "phan_tu",
+      "name": "Phần tử"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s_table001",
+   "kind": "table.read",
+   "name": "Đọc",
+   "config": {}
+  },
+  {
+   "id": "s_switch01",
+   "kind": "logic.switch",
+   "name": "Loại",
+   "config": {
+    "cases": [
+     {
+      "key": "loi",
+      "label": "Lỗi"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s_if000001",
+   "kind": "logic.if",
+   "name": "Nếu",
+   "config": {}
+  },
+  {
+   "id": "s_class001",
+   "kind": "ai.classify",
+   "name": "Phân loại",
+   "config": {}
+  },
+  {
+   "id": "s_para0001",
+   "kind": "flow.parallel",
+   "name": "Song song",
+   "config": {}
+  },
+  {
+   "id": "s_approve1",
+   "kind": "wait.approval",
+   "name": "Duyệt",
+   "config": {
+    "choices": [
+     {
+      "key": "duyet",
+      "label": "Duyệt"
+     },
+     {
+      "key": "tu_choi",
+      "label": "Từ chối"
+     },
+     {
+      "key": "lua_chon_3",
+      "label": "Khác"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s_send0001",
+   "kind": "send.message",
+   "name": "Gửi",
+   "config": {
+    "link": "{{run.link_tiep_tuc}} {{Lần chạy.ma}}",
+    "child": "{{s_trigger1.phan_tu.ten}} {{s_trigger1.thu_tu}}",
+    "form": "{{s_form0001.phan_tu}}",
+    "code": "GIAN_DOAN",
+    "formula": "NẾU({{Gửi.error_code}}=\"GIAN_DOAN\";1;0)"
+   }
+  }
+ ],
+ "edges": [
+  {
+   "from": "s_trigger1",
+   "port": "tiep",
+   "to": "s_table001"
+  },
+  {
+   "from": "s_table001",
+   "port": "thay",
+   "to": "s_switch01"
+  },
+  {
+   "from": "s_table001",
+   "port": "khong_thay",
+   "to": "s_send0001"
+  },
+  {
+   "from": "s_table001",
+   "port": "loi",
+   "to": "s_send0001"
+  },
+  {
+   "from": "s_switch01",
+   "port": "loi",
+   "to": "s_if000001"
+  },
+  {
+   "from": "s_switch01",
+   "port": "khac",
+   "to": "s_class001"
+  },
+  {
+   "from": "s_if000001",
+   "port": "dung",
+   "to": "s_class001"
+  },
+  {
+   "from": "s_if000001",
+   "port": "sai",
+   "to": "s_send0001"
+  },
+  {
+   "from": "s_class001",
+   "port": "khac",
+   "to": "s_para0001"
+  },
+  {
+   "from": "s_class001",
+   "port": "khong_chac",
+   "to": "s_send0001"
+  },
+  {
+   "from": "s_para0001",
+   "port": "loi",
+   "to": "s_send0001"
+  },
+  {
+   "from": "s_approve1",
+   "port": "duyet",
+   "to": "s_send0001"
+  },
+  {
+   "from": "s_approve1",
+   "port": "tu_choi",
+   "to": "s_send0001"
+  },
+  {
+   "from": "s_approve1",
+   "port": "lua_chon_3",
+   "to": "s_send0001"
+  },
+  {
+   "from": "s_send0001",
+   "port": "xong",
+   "to": "s_approve1"
+  }
+ ]
+}

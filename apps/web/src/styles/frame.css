@@ -1,0 +1,142 @@
+/* Khung Vịnh (spec 2026-12-24 mục 2.2, 2.3): các khối rời bo 22px, khe 8px, trên nền khung.
+   DOM: .app > .rail + .shell-sheet > (cột danh sách) + .topbar + .work(contents) > .chat + .panel.
+   >= 1280 bốn khối; 1024–1279 chi tiết trượt đè; 768–1023 danh sách trượt ra; < 768 một khối tràn màn. */
+.app { position: relative; overflow: clip; display: grid; grid-template-columns: var(--rail-w) minmax(0, 1fr); gap: var(--gap-block); height: 100svh; padding: var(--gap-block); background: var(--frame); }
+.shell-sheet { --list-w: var(--sidebar-width); position: relative; display: grid; grid-template-columns: var(--list-w) minmax(0, 1fr); grid-template-rows: var(--topbar) auto minmax(0, 1fr); column-gap: var(--gap-block); min-width: 0; min-height: 0; }
+.app[data-panel-open]:not([data-panel-float]) .shell-sheet { grid-template-columns: var(--list-w) minmax(0, 1fr) var(--panel-width); }
+.shell-sheet > .sidebar { grid-column: 1; grid-row: 1 / -1; }
+.shell-sheet > .topbar { grid-column: 2; grid-row: 1; }
+.shell-sheet > .work { display: contents; }
+.shell-sheet > .work > .nt-banner { grid-column: 2; grid-row: 2; margin: 0; border-radius: 0; }
+.shell-sheet > .work > .chat { grid-column: 2; grid-row: 3; }
+.shell-sheet > .work > .panel { grid-column: 3; grid-row: 1 / -1; min-width: 0; min-height: 0; }
+/* Quản trị (.adm), Hội thoại khách và trang riêng là display: contents, vẽ thẳng vào lưới; câu chặn của Quản trị phủ cả lưới. */
+.shell-sheet > .adm-blocked { grid-column: 1 / -1; grid-row: 1 / -1; min-height: 0; height: auto; }
+
+/* ---------- khối phụ (danh sách, chi tiết) ---------- */
+/* Trong khối phụ thẻ sáng hơn nền: đổi bậc cho các luật cũ dùng --surface, --ground. */
+.app .rail, .shell-sheet > .sidebar, .shell-sheet > .work > .panel, .shell-sheet .pg > .pg-col, .shell-sheet .adm > .adm-side, .shell-sheet .inbox > .ib-list, .shell-sheet .inbox .ib-side { --ground: var(--panel-bg); --surface: var(--sheet-bg); --card-in: var(--sheet-bg); border: 0; border-radius: var(--r-block); background: var(--panel-bg); }
+/* ---------- khối làm việc ---------- */
+.shell-sheet > .topbar { border-radius: var(--r-block) var(--r-block) 0 0; background: var(--sheet-bg); }
+.shell-sheet > .work > .chat { border-radius: 0 0 var(--r-block) var(--r-block); background: var(--sheet-bg); }
+.shell-sheet .pg > .pg-main, .shell-sheet .adm > .adm-main, .shell-sheet > .adm-blocked, .shell-sheet .inbox .ib-conv, .shell-sheet .inbox .ib-empty, .shell-sheet .inbox > .ib-off { border-radius: var(--r-block); background: var(--sheet-bg); }
+
+/* ---------- dải icon ---------- */
+.rail { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 0 6px; min-height: 0; }
+.rail-items { display: flex; flex-direction: column; align-items: center; gap: 4px; flex: 1; align-self: stretch; min-height: 0; overflow-y: auto; scrollbar-width: none; }
+.rail-home { display: grid; justify-items: center; gap: 2px; margin-bottom: 10px; border-radius: var(--r-control); color: var(--text); font-size: 11px; font-weight: 600; line-height: 14px; }
+.rail-btn { position: relative; display: grid; place-items: center; flex: none; width: 40px; height: 40px; padding: 0; border: 0; border-radius: var(--r-rail); background: transparent; color: var(--faint); cursor: pointer; transition: background-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out); }
+.rail-btn:hover { color: var(--text); background: var(--raised); }
+.rail-btn:active { transform: scale(var(--press)); }
+.rail-btn[aria-current="page"] { color: var(--text); background: var(--active); }
+.rail svg.i, .tabbar svg.i { width: 20px; height: 20px; }
+/* Nút mở cột danh sách chỉ có ở 768–1023, và chỉ ở trang có cột danh sách. */
+.rail-btn.rail-list { display: none; }
+.rail-badge { position: absolute; top: 3px; right: 3px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: var(--r-pill); background: var(--text); color: var(--sheet-bg); font-size: 10px; font-weight: 700; line-height: 16px; text-align: center; }
+.rail .account-wrap { margin: 6px 0 4px; }
+.rail .account { width: 32px; height: 32px; }
+.rail .acct-menu { left: calc(100% + 8px); right: auto; bottom: 0; }
+.acct-who { display: grid; gap: 2px; }
+.acct-who b { font-size: 14px; font-weight: 600; }
+.acct-who small { color: var(--faint); font-size: 12px; font-weight: 400; }
+
+/* ---------- tooltip (TipLayer) ---------- */
+.tip { position: fixed; z-index: 40; transform: translateY(-50%); padding: 6px 10px; border-radius: var(--r-control); background: var(--tip-bg); color: var(--tip-ink); box-shadow: var(--shadow-float); font-size: 13px; font-weight: 500; line-height: 18px; white-space: nowrap; pointer-events: none; animation: tip-in var(--t-fast) var(--ease-out); }
+@keyframes tip-in { from { opacity: 0; } }
+
+/* ---------- đầu cột: ô tìm + nút ---------- */
+.col-head { display: flex; align-items: center; gap: 6px; height: 56px; padding: 0 10px 0 16px; flex: none; }
+.list-search { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 8px 0 10px; border-radius: var(--r-control); background: var(--raised); color: var(--faint); transition: box-shadow var(--t-fast) var(--ease-out); }
+.list-search:focus-within { box-shadow: var(--focus-ring); }
+.list-search input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; background: transparent; color: var(--text); font: inherit; font-size: 13px; outline: none; }
+.list-search input::placeholder { color: var(--faint); }
+.list-search input::-webkit-search-cancel-button { display: none; }
+.list-search kbd { flex: none; padding: 0 5px; border: 1px solid var(--border); border-radius: var(--r-chip); background: var(--sheet-bg); color: var(--faint); font: 500 11px/16px var(--font); }
+.list-search-mini { width: 36px; height: 36px; border-radius: var(--r-control); background: var(--raised); }
+.col-head .plus-menu { display: flex; }
+.list-none-wrap { display: grid; justify-items: start; gap: 4px; padding: 12px 8px; }
+.list-none { margin: 0; color: var(--muted); font-size: 13px; }
+.list-title { display: none; }
+
+/* ---------- chân cột: chip space ---------- */
+.sidebar-foot { flex: none; display: flex; align-items: center; gap: 8px; height: 56px; padding: 0 10px 0 16px; border-top: 1px solid var(--border); }
+.space-chip { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 6px; border: 0; border-radius: var(--r-control); background: transparent; color: var(--muted); font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
+.space-chip:hover { background: var(--active); color: var(--text); }
+.space-chip > span:last-child { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.space-ic { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: var(--r-chip); background: var(--raised); color: var(--text); font-size: 11px; font-weight: 700; }
+
+/* ---------- GĐ 7 P1: mật độ Gọn của cột Bot (Cài đặt › Chung; bản vẽ DanhSachGon) ---------- */
+.sidebar[data-density="compact"] :is(.bot-row, .group-row) { grid-template-columns: 20px minmax(0, 1fr) auto; grid-template-rows: 34px; height: 34px; padding: 0 12px; border-radius: var(--r-control); }
+.sidebar[data-density="compact"] .bot-row .mascot { grid-row: 1; width: 20px; height: 20px; }
+.sidebar[data-density="compact"] :is(.bot-row, .group-row) :is(.wait-dot, .unread, .review-dot) { grid-row: 1; }
+.sidebar[data-density="compact"] .bot-row .pin { top: 4px; }
+.sidebar[data-density="compact"] .group-row .g-stack { grid-row: 1; width: 20px; height: 20px; }
+.sidebar[data-density="compact"] .g-stack .mascot { width: 13px !important; height: 13px !important; }
+.sidebar[data-density="compact"] .g-stack .mascot:nth-child(2) { top: 7px; }
+.sidebar[data-density="compact"] .g-stack .mascot:nth-child(3) { display: none; }
+
+/* ---------- ngăn chi tiết: trượt vào; 768–1279 nổi trên nội dung ---------- */
+@keyframes panel-in { from { opacity: 0; transform: translateX(var(--move-panel)); } }
+.app[data-panel-open] .work > .panel { animation: panel-in var(--t-panel) var(--ease-out); }
+.app[data-panel-float] .shell-sheet > .work > .panel { position: fixed; top: var(--gap-block); right: var(--gap-block); bottom: var(--gap-block); z-index: 16; width: min(var(--panel-float-width), calc(100vw - 16px)); box-shadow: var(--shadow-dialog); }
+.panel-scrim, .list-scrim { position: fixed; inset: 0; z-index: 15; padding: 0; border: 0; background: var(--scrim); }
+
+/* ---------- 768–1023: thanh icon và khối làm việc, danh sách trượt ra ---------- */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .shell-sheet, .app[data-panel-open]:not([data-panel-float]) .shell-sheet { grid-template-columns: minmax(0, 1fr); }
+  .list-scrim { left: calc(var(--rail-w) + var(--gap-block)); }
+  .shell-sheet > .topbar, .shell-sheet > .work > :is(.nt-banner, .chat), .shell-sheet .pg > .pg-main, .shell-sheet .adm > .adm-main, .shell-sheet .inbox > .ib-main { grid-column: 1; }
+  .shell-sheet > .sidebar, .shell-sheet .pg > .pg-col, .shell-sheet .adm > .adm-side, .shell-sheet .inbox > .ib-list { position: fixed; top: var(--gap-block); bottom: var(--gap-block); left: calc(var(--rail-w) + 2 * var(--gap-block)); z-index: 16; width: var(--sidebar-width); visibility: hidden; opacity: 0; transform: translateX(calc(-1 * var(--move-panel))); transition: opacity var(--t-panel) var(--ease-in), transform var(--t-panel) var(--ease-in), visibility 0s linear var(--t-panel); }
+  .app[data-list-drawer] .shell-sheet > .sidebar, .app[data-list-drawer] .shell-sheet .pg > .pg-col, .app[data-list-drawer] .shell-sheet .adm > .adm-side, .app[data-list-drawer] .shell-sheet .inbox > .ib-list { visibility: visible; opacity: 1; transform: none; box-shadow: var(--shadow-dialog); transition: opacity var(--t-panel) var(--ease-out), transform var(--t-panel) var(--ease-out); }
+  .app:has(.shell-sheet :is(.sidebar, .pg-col, .adm-side, .ib-list)) .rail-btn.rail-list { display: grid; }
+}
+
+/* ---------- mức "Đầy đủ": khối trượt vào khi đổi màn, danh sách vào lần lượt ---------- */
+@keyframes block-in { from { opacity: 0; transform: translateY(8px); } }
+:root[data-motion="full"] .shell-sheet :is(.pg-main, .adm-main, .ib-conv, .chat) { animation: block-in var(--t-panel) var(--ease-out); }
+:root[data-motion="full"] .shell-sheet :is(.roster > *, .pg-group > .pg-row, .ib-rows > *):nth-child(-n + 8) { animation: block-in var(--t-panel) var(--ease-out) backwards; }
+:root[data-motion="full"] .shell-sheet :is(.roster > *, .pg-group > .pg-row, .ib-rows > *):nth-child(2) { animation-delay: 20ms; }
+:root[data-motion="full"] .shell-sheet :is(.roster > *, .pg-group > .pg-row, .ib-rows > *):nth-child(3) { animation-delay: 40ms; }
+:root[data-motion="full"] .shell-sheet :is(.roster > *, .pg-group > .pg-row, .ib-rows > *):nth-child(4) { animation-delay: 60ms; }
+:root[data-motion="full"] .shell-sheet :is(.roster > *, .pg-group > .pg-row, .ib-rows > *):nth-child(5) { animation-delay: 80ms; }
+:root[data-motion="full"] .shell-sheet :is(.roster > *, .pg-group > .pg-row, .ib-rows > *):nth-child(n + 6):nth-child(-n + 8) { animation-delay: 100ms; }
+
+/* ---------- điện thoại (< 768): không khung, thanh dưới ---------- */
+.top-back { display: none; }
+.tab-btn { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 0 0; border: 0; background: transparent; color: var(--faint); font: inherit; font-size: 11px; font-weight: 500; cursor: pointer; }
+.tab-btn[aria-current="page"] { color: var(--text); }
+.tab-btn .rail-badge { top: 2px; left: 50%; right: auto; margin-left: 4px; }
+.tabbar .acct-menu { left: auto; right: 8px; bottom: calc(100% + 8px); }
+.sheet-scrim { position: fixed; inset: 0; z-index: 30; padding: 0; border: 0; background: var(--scrim); }
+.more-sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 31; display: grid; gap: 2px; max-height: calc(100svh - var(--gap-block)); overflow-y: auto; padding: 8px 8px calc(16px + env(safe-area-inset-bottom)); border-radius: var(--r-block) var(--r-block) 0 0; background: var(--sheet-bg); box-shadow: var(--shadow-dialog); animation: sheet-up var(--t-panel) var(--ease-out); }
+.more-sheet button { position: relative; display: flex; align-items: center; gap: 14px; height: 52px; padding: 0 16px; border: 0; border-radius: var(--r-control); background: transparent; color: var(--text); font: inherit; font-size: 15px; text-align: left; cursor: pointer; }
+.more-sheet button:hover { background: var(--active); }
+.more-sheet .i { width: 20px; height: 20px; color: var(--muted); }
+@keyframes sheet-up { from { opacity: 0; transform: translateY(var(--move-sheet)); } }
+@media (max-width: 767px) {
+  .app { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0; background: var(--sheet-bg); }
+  .shell-sheet { --list-w: 100%; grid-template-columns: minmax(0, 1fr); column-gap: 0; }
+  .app[data-panel-open]:not([data-panel-float]) .shell-sheet { grid-template-columns: minmax(0, 1fr); }
+  .shell-sheet > .sidebar, .shell-sheet .pg > .pg-col, .shell-sheet .adm > .adm-side, .shell-sheet .inbox > .ib-list, .shell-sheet > .topbar, .shell-sheet > .work > .chat, .shell-sheet .pg > .pg-main, .shell-sheet .adm > .adm-main, .shell-sheet > .adm-blocked, .shell-sheet .inbox .ib-conv, .shell-sheet .inbox .ib-side, .shell-sheet > .work > .panel { border-radius: 0; }
+  .shell-sheet > .sidebar, .shell-sheet .pg > .pg-col, .shell-sheet .adm > .adm-side, .shell-sheet .inbox > .ib-list, .shell-sheet > .work > .panel { --ground: var(--sheet-bg); --surface: var(--panel-bg); --card-in: var(--panel-bg); background: var(--sheet-bg); }
+  .shell-sheet > .sidebar { padding-bottom: calc(var(--tabbar) + env(safe-area-inset-bottom)); }
+  .shell-sheet > .topbar, .shell-sheet > .work > :is(.nt-banner, .chat) { grid-column: 1; }
+  .app[data-phone-list] .shell-sheet > :is(.topbar, .work) { display: none; }
+  .app:not([data-phone-list]) .shell-sheet > .sidebar { display: none; }
+  .top-back { display: inline-grid; }
+  /* Chạm được: nút thanh trên, thanh dưới và tấm Thêm từ 44px. */
+  .topbar .icon-btn, .topbar .top-actions button { min-width: 44px; min-height: 44px; }
+  /* Thanh trên chỉ rộng bằng màn: tên bot co lại; Hỏi ngang đã có nút cạnh ô nhắn. */
+  .shell-sheet > .topbar { gap: 0; padding: 0 4px; }
+  .topbar .top-actions { gap: 0; }
+  .topbar .bot-pill { min-width: 0; min-height: 44px; gap: 6px; padding: 0 4px; }
+  .topbar .bot-pill h1 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .topbar .top-side { display: none; }
+  .tab-btn { min-width: 44px; min-height: 44px; }
+  .list-title { display: block; padding: 12px 16px 0; font-size: 24px; font-weight: 700; letter-spacing: -.01em; line-height: 32px; }
+  .col-head { height: auto; padding: 8px 16px 4px; }
+  .list-search { height: 44px; border-radius: var(--r-card); }
+  .list-search input { font-size: 15px; }
+  .list-search kbd, .sidebar-foot { display: none; }
+  .tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 12; display: flex; height: calc(var(--tabbar) + env(safe-area-inset-bottom)); padding: 0 4px env(safe-area-inset-bottom); border-top: 1px solid var(--border); background: var(--sheet-bg); }
+}

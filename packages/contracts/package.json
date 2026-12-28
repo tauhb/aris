@@ -1,0 +1,45 @@
+{
+  "name": "@aris/contracts",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./models": "./src/models.ts",
+    "./model-egress": "./src/model-egress.ts",
+    "./source-egress": "./src/source-egress.ts",
+    "./internal-host": "./src/internal-host.ts",
+    "./automation-paused": "./src/automation-paused.ts",
+    "./speech-text": "./src/speech-text.ts",
+    "./voice": "./src/voice/index.ts",
+    "./modules": "./src/modules.ts",
+    "./channels": "./src/channels.ts",
+    "./public-api": "./src/public-api.ts",
+    "./widget": "./src/widget.ts",
+    "./apps": "./src/apps.ts",
+    "./tables": "./src/tables.ts",
+    "./issues": "./src/issues.ts",
+    "./workflows": "./src/workflows.ts",
+    "./formula": "./src/formula/index.ts",
+    "./vn-values": "./src/vn-values.ts",
+    "./workflow-diff": "./src/workflow-diff.ts",
+    "./workflow-layout": "./src/workflow-layout.ts",
+    "./workflow-file": "./src/workflow-file.ts",
+    "./mail-auto": "./src/mail-auto.ts",
+    "./workflow-chain": "./src/workflow-chain.ts",
+    "./workflow-templates": "./src/workflow-templates/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@dagrejs/dagre": "1.1.8",
+    "@orpc/contract": "1.16.1",
+    "undici": "7.16.0",
+    "yaml": "2.9.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "vitest": "3.2.4"
+  }
+}

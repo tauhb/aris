@@ -1,0 +1,135 @@
+{
+  "format": "aris-workflow",
+  "version": 1,
+  "name": "Nhắc khách lâu chưa liên hệ",
+  "description": "Mỗi ngày làm việc, tìm khách quá 14 ngày chưa liên hệ và báo cho người phụ trách.",
+  "graph": {
+    "steps": [
+      {
+        "id": "s_sch00001",
+        "kind": "trigger.schedule",
+        "name": "Mỗi sáng",
+        "config": {
+          "schedule": {
+            "kind": "schedule",
+            "every": "weekday",
+            "at": "09:00"
+          },
+          "timezone": "Asia/Ho_Chi_Minh"
+        },
+        "pos": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "id": "s_fnd00001",
+        "kind": "table.read",
+        "name": "Tìm khách",
+        "config": {
+          "tableId": "",
+          "match": "all",
+          "filters": [
+            {
+              "column": "Lần liên hệ cuối",
+              "op": "before",
+              "value": "today-14"
+            }
+          ],
+          "sort": [
+            {
+              "column": "Lần liên hệ cuối",
+              "dir": "asc"
+            }
+          ],
+          "limit": 20,
+          "columns": []
+        },
+        "pos": {
+          "x": 260,
+          "y": 0
+        }
+      },
+      {
+        "id": "s_lst00001",
+        "kind": "data.transform",
+        "name": "Danh sách",
+        "config": {
+          "fields": [
+            {
+              "key": "name",
+              "name": "Tên khách",
+              "formula": "NỐI(LẤY({{s_fnd00001.rows}}; \"Tên khách\"); \", \")"
+            }
+          ]
+        },
+        "pos": {
+          "x": 520,
+          "y": 0
+        }
+      },
+      {
+        "id": "s_ntf00001",
+        "kind": "send.message",
+        "name": "Báo người phụ trách",
+        "config": {
+          "to": "member",
+          "userIds": [
+            ""
+          ],
+          "text": "Có {{s_fnd00001.count}} khách lâu chưa liên hệ: {{s_lst00001.name}}"
+        },
+        "pos": {
+          "x": 780,
+          "y": 0
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "s_sch00001",
+        "port": "next",
+        "to": "s_fnd00001"
+      },
+      {
+        "from": "s_fnd00001",
+        "port": "found",
+        "to": "s_lst00001"
+      },
+      {
+        "from": "s_lst00001",
+        "port": "done",
+        "to": "s_ntf00001"
+      }
+    ]
+  },
+  "needs": [
+    {
+      "stepId": "s_fnd00001",
+      "path": "/tableId",
+      "kind": "table",
+      "name": "Bảng khách hàng",
+      "hint": "cần các cột Tên khách và Lần liên hệ cuối"
+    },
+    {
+      "stepId": "s_fnd00001",
+      "path": "/filters/0/column",
+      "kind": "column",
+      "name": "Lần liên hệ cuối",
+      "hint": "cột kiểu Ngày"
+    },
+    {
+      "stepId": "s_fnd00001",
+      "path": "/sort/0/column",
+      "kind": "column",
+      "name": "Lần liên hệ cuối",
+      "hint": "cột kiểu Ngày"
+    },
+    {
+      "stepId": "s_ntf00001",
+      "path": "/userIds/0",
+      "kind": "person",
+      "name": "Người phụ trách"
+    }
+  ]
+}

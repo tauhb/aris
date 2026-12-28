@@ -1,0 +1,48 @@
+{
+  "name": "@aris/web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "vitest run",
+    "gen:mascots": "node scripts/gen-mascots.mjs",
+    "gen:providers": "node scripts/gen-providers.mjs"
+  },
+  "dependencies": {
+    "@aris/contracts": "workspace:*",
+    "@better-auth/passkey": "1.7.15",
+    "@dagrejs/dagre": "1.1.8",
+    "@novnc/novnc": "1.4.0",
+    "@observablehq/plot": "0.6.17",
+    "@orpc/client": "1.16.1",
+    "@orpc/contract": "1.16.1",
+    "@tanstack/react-query": "5.105.1",
+    "@xterm/addon-fit": "0.10.0",
+    "@xterm/xterm": "5.5.0",
+    "@xyflow/react": "12.12.1",
+    "better-auth": "1.7.15",
+    "highlight.js": "11.12.0",
+    "lucide-react": "1.96.0",
+    "mermaid": "12.2.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-markdown": "10.1.0",
+    "rehype-highlight": "7.0.2",
+    "remark-gfm": "4.0.1"
+  },
+  "devDependencies": {
+    "@fontsource-variable/inter": "5.3.2",
+    "@lobehub/icons-static-svg": "1.95.1",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.8",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.1.2",
+    "jsdom": "30.1.3",
+    "typescript": "5.9.3",
+    "vite": "8.3.5",
+    "vitest": "3.2.4",
+    "zod": "4.6.7"
+  }
+}

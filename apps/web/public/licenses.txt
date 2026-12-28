@@ -1,0 +1,9 @@
+Phần mềm và tài nguyên của bên thứ ba dùng trong giao diện Aris
+
+Lucide (icon) - ISC License
+Copyright (c) Lucide Icons and Contributors 2026. Một phần icon có nguồn từ Feather (MIT), Copyright (c) 2013-2026 Cole Bemis.
+https://lucide.dev/license
+
+Inter (phông chữ) - SIL Open Font License 1.1
+Copyright (c) 2016 The Inter Project Authors. Toàn văn: /fonts/inter/LICENSE
+https://github.com/rsms/inter

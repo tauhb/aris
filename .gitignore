@@ -1,0 +1,15 @@
+node_modules/
+spikes/.tmp/
+.taste-skill/
+.DS_Store
+spikes/computer/authorized_keys
+.env.dev
+.data/
+e2e/test-results/
+e2e/playwright-report/
+dist/
+machines/hand/bin/
+machines/hand/hand
+apps/desktop/release/
+
+packages/evals/replays/_chua-duyet/

@@ -1,0 +1,15 @@
+
+# Lớp chỉ dùng cho test live: thêm model DeepSeek thật vào route aris-gateway.
+- id: llm-pi-ai
+  config:
+    providers:
+      aris-gateway:
+        displayName: aris gateway
+        apiKeyEnv: ARIS_RUNNER_TOKEN
+        api: openai-completions
+        baseURL: !!js process.env.ARIS_GATEWAY_URL
+        models:
+          - id: deepseek-flash
+            contextWindow: 1048576
+          - id: deepseek-v4-pro
+            contextWindow: 1048576

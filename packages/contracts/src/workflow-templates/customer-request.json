@@ -1,0 +1,126 @@
+{
+  "format": "aris-workflow",
+  "version": 1,
+  "name": "Yêu cầu khách từ biểu mẫu",
+  "description": "Khách điền biểu mẫu, yêu cầu được lưu vào bảng và nhân viên nhận thông báo.",
+  "graph": {
+    "steps": [
+      {
+        "id": "s_form0001",
+        "kind": "trigger.form",
+        "name": "Biểu mẫu yêu cầu",
+        "config": {
+          "title": "Gửi yêu cầu cho chúng tôi",
+          "intro": "",
+          "thanks": "Cảm ơn anh/chị, đã nhận thông tin.",
+          "fields": [
+            {
+              "key": "full_name",
+              "label": "Họ tên",
+              "type": "text",
+              "required": true
+            },
+            {
+              "key": "phone",
+              "label": "Số điện thoại",
+              "type": "text",
+              "required": true
+            },
+            {
+              "key": "content",
+              "label": "Nội dung yêu cầu",
+              "type": "long",
+              "required": true
+            }
+          ]
+        },
+        "pos": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "id": "s_wrt00001",
+        "kind": "table.write",
+        "name": "Lưu yêu cầu",
+        "config": {
+          "tableId": "",
+          "mode": "add",
+          "values": {
+            "Họ tên": "{{s_form0001.full_name}}",
+            "Số điện thoại": "{{s_form0001.phone}}",
+            "Nội dung": "{{s_form0001.content}}"
+          }
+        },
+        "pos": {
+          "x": 260,
+          "y": 0
+        }
+      },
+      {
+        "id": "s_ntf00001",
+        "kind": "send.message",
+        "name": "Báo nhân viên",
+        "config": {
+          "to": "member",
+          "userIds": [
+            ""
+          ],
+          "text": "Có yêu cầu mới từ {{s_form0001.full_name}} ({{s_form0001.phone}}): {{s_form0001.content}}"
+        },
+        "pos": {
+          "x": 520,
+          "y": 0
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "s_form0001",
+        "port": "next",
+        "to": "s_wrt00001"
+      },
+      {
+        "from": "s_wrt00001",
+        "port": "done",
+        "to": "s_ntf00001"
+      }
+    ]
+  },
+  "needs": [
+    {
+      "stepId": "s_wrt00001",
+      "path": "/tableId",
+      "kind": "table",
+      "name": "Bảng lưu yêu cầu khách",
+      "hint": "cần các cột Họ tên, Số điện thoại, Nội dung"
+    },
+    {
+      "stepId": "s_wrt00001",
+      "path": "/values/Họ tên",
+      "kind": "column",
+      "name": "Họ tên",
+      "hint": "cột kiểu Chữ"
+    },
+    {
+      "stepId": "s_wrt00001",
+      "path": "/values/Số điện thoại",
+      "kind": "column",
+      "name": "Số điện thoại",
+      "hint": "cột kiểu Chữ"
+    },
+    {
+      "stepId": "s_wrt00001",
+      "path": "/values/Nội dung",
+      "kind": "column",
+      "name": "Nội dung",
+      "hint": "cột kiểu Chữ"
+    },
+    {
+      "stepId": "s_ntf00001",
+      "path": "/userIds/0",
+      "kind": "person",
+      "name": "Người nhận thông báo"
+    }
+  ]
+}

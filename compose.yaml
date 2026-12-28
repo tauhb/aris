@@ -1,0 +1,36 @@
+name: aris
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_PASSWORD: aris
+      POSTGRES_DB: aris
+    ports: ["127.0.0.1:5442:5432"]
+    volumes:
+      - aris-pg:/var/lib/postgresql/data
+      - ./tools/stack/pg-init.sql:/docker-entrypoint-initdb.d/10-roles.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d aris"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  # NC4: nghe tin thoại. Không chạy mặc định (profile whisper, tools/stack chỉ bật postgres); chưa tải mô hình thì không khởi động được.
+  # Dùng: xem infra/whisper/README.md rồi `docker compose --profile whisper up -d whisper`, đặt ARIS_WHISPER_URL=http://127.0.0.1:8178.
+  whisper:
+    profiles: ["whisper"]
+    build: ./infra/whisper
+    image: aris-whisper
+    container_name: aris-whisper
+    restart: unless-stopped
+    # Dev: channels chạy trên máy nên cần cổng, chỉ loopback. Máy chủ thật: bỏ `ports`, channels gọi http://aris-whisper:8080 trong mạng compose.
+    ports: ["127.0.0.1:8178:8080"]
+    volumes:
+      - aris-whisper-models:/models:ro
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://127.0.0.1:8080/ >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+volumes:
+  aris-pg: {}
+  aris-whisper-models: {}

@@ -1,0 +1,21 @@
+- id: subprocess
+  disabled: true
+- id: sandbox
+  disabled: true
+- id: fs-sandbox
+  disabled: true
+- insert:
+    - id: ssh
+      name: '@deepseek-ai/dsh-ssh'
+      config:
+        host: aris-computer
+        launch: { kind: node-script, node: /usr/local/bin/node }
+        helper: /opt/dsh-ssh/node_modules/@deepseek-ai/dsh-ssh/lib/helper.js
+        helperHash: !!js process.env.ARIS_SSH_HELPER_HASH
+        workspace: /workspace
+    - id: fs-ssh
+      name: '@deepseek-ai/dsh-fs-ssh'
+    - id: subprocess-ssh
+      name: '@deepseek-ai/dsh-subprocess-ssh'
+    - id: sandbox-ssh
+      name: '@deepseek-ai/dsh-sandbox-ssh'

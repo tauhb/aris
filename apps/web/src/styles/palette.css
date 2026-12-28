@@ -1,0 +1,77 @@
+/* GĐ 7 P2: bảng ⌘K (bản vẽ BangTim / DtBangTim). Khuôn hộp thoại 7A. */
+.cmdk-overlay { position: fixed; inset: 0; z-index: 40; display: flex; justify-content: center; align-items: flex-start; padding: 120px 16px 16px; background: var(--scrim-strong); }
+@media (max-height: 799px) { .cmdk-overlay { padding-top: 96px; } }
+.cmdk { width: 640px; max-width: calc(100vw - 32px); max-height: calc(100vh - 136px); display: flex; flex-direction: column; overflow: hidden; background: var(--sheet-bg); border: 1px solid var(--border); border-radius: var(--r-block); box-shadow: var(--shadow-dialog); color: var(--text); }
+.cmdk-top { height: 56px; flex-shrink: 0; display: flex; align-items: center; gap: 12px; padding: 0 20px; border-bottom: 1px solid var(--border); color: var(--faint); }
+.cmdk-field { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; }
+.cmdk-field > .i { width: 20px; height: 20px; flex-shrink: 0; }
+.cmdk-top input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; box-shadow: none; background: transparent; color: var(--text); font: 400 16px/1 Inter, system-ui, sans-serif; padding: 0; }
+.cmdk-top input::placeholder { color: var(--faint); }
+.cmdk-top input:focus-visible { box-shadow: none; outline: 0; }
+.cmdk-back { display: none; }
+.cmdk-list { list-style: none; margin: 0; padding: 4px 8px 8px; overflow-y: auto; }
+.cmdk-list ul { list-style: none; margin: 0; padding: 0; }
+.cmdk-gh { font-size: 12px; font-weight: 500; color: var(--faint); padding: 12px 12px 6px; }
+.cmdk-op { display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 12px; border-radius: var(--r-control); cursor: pointer; }
+.cmdk-op[aria-selected="true"] { --faint: var(--muted); background: var(--active); }
+.cmdk-op[aria-disabled="true"] { cursor: default; color: var(--faint); }
+.cmdk-m { width: 28px; height: 28px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+.cmdk-m .g-stack { width: 28px; height: 28px; }
+.cmdk-m .g-stack .mascot { width: 18px !important; height: 18px !important; }
+.cmdk-ic { width: 28px; height: 28px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border-radius: var(--r-control); background: var(--raised); color: var(--muted); font-size: 12px; font-weight: 600; }
+.cmdk-ic .i { width: 16px; height: 16px; }
+.cmdk-nm { flex-shrink: 0; max-width: 300px; font-size: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cmdk-sub { flex: 1; min-width: 0; font-size: 13px; color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cmdk-kd { margin-left: auto; flex-shrink: 0; font-size: 12px; color: var(--faint); }
+.cmdk-note { height: 44px; display: flex; align-items: center; padding: 0 12px; font-size: 13px; color: var(--faint); }
+/* NC23a: dòng Tin nhắn (bản vẽ A7): tên và ngày một hàng, đoạn trích có <mark> một hàng dưới. */
+.cmdk-op.cmdk-msg { height: auto; min-height: 56px; padding-top: 6px; padding-bottom: 6px; }
+.cmdk-mt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.cmdk-mh { display: flex; align-items: baseline; gap: 12px; min-width: 0; }
+.cmdk-mh .cmdk-nm { font-size: 13.5px; }
+.cmdk-mh .cmdk-sub { flex: none; margin-left: auto; font-size: 12px; }
+.cmdk-sn { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cmdk-sn mark { background: color-mix(in oklab, var(--accent) 22%, transparent); color: var(--text); border-radius: var(--r-chip); padding: 0 1px; }
+.cmdk-gf { padding: 6px 12px; font-size: 12px; color: var(--faint); }
+.cmdk-none { height: 120px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 14px; color: var(--muted); }
+.cmdk-foot { height: 40px; flex-shrink: 0; display: flex; align-items: center; gap: 18px; padding: 0 20px; border-top: 1px solid var(--border); font-size: 12px; color: var(--faint); }
+.cmdk-foot span { display: flex; align-items: center; gap: 6px; }
+.cmdk-foot kbd { min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--border); border-radius: var(--r-chip); font: 500 11px Inter, system-ui, sans-serif; color: var(--muted); }
+/* Gợi ý ⌘K trong ô tìm đầu cột là nút mở bảng; kbd giữ kiểu cũ. */
+.list-search-k { flex: none; display: flex; padding: 0; border: 0; background: transparent; cursor: pointer; border-radius: var(--r-chip); }
+/* Nút kính lúp ở tiêu đề màn danh sách: chỉ điện thoại. */
+.list-bar { display: contents; }
+.cmdk-open { display: none; }
+/* Điện thoại: toàn màn, không lớp phủ, nút Quay lại, dòng phụ xuống hàng, không chân bảng. */
+@media (max-width: 767px) {
+  .list-search-k { display: none; }
+  .list-bar { display: flex; align-items: center; padding-right: 6px; }
+  .list-bar .list-title { flex: 1; min-width: 0; }
+  .cmdk-open { display: flex; width: 44px; height: 44px; margin-left: auto; }
+  .cmdk-open .i { width: 22px; height: 22px; }
+  .cmdk-overlay { padding: 0; background: var(--sheet-bg); }
+  .cmdk { width: 100%; max-width: none; height: 100%; max-height: none; border: 0; border-radius: 0; box-shadow: none; }
+  .cmdk-top { gap: 4px; padding: env(safe-area-inset-top) 16px 0 4px; }
+  .cmdk-back { display: flex; width: 44px; height: 44px; }
+  .cmdk-back .i { width: 22px; height: 22px; }
+  .cmdk-field { --faint: var(--muted); flex: 1; height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: var(--r-control); background: var(--raised); }
+  .cmdk-field > .i { width: 18px; height: 18px; }
+  .cmdk-top input { font-size: 15px; }
+  .cmdk-list { padding: 0 0 16px; }
+  .cmdk-gh { font-size: 13px; padding: 14px 16px 4px; }
+  .cmdk-op { height: auto; min-height: 52px; padding: 0 16px; gap: 0 14px; border-radius: 0; flex-wrap: wrap; align-content: center; }
+  .cmdk-m { width: 32px; height: 32px; }
+  .cmdk-m .mascot { width: 32px !important; height: 32px !important; }
+  .cmdk-m .g-stack { width: 32px; height: 32px; }
+  .cmdk-m .g-stack .mascot { width: 20px !important; height: 20px !important; }
+  .cmdk-ic { width: 32px; height: 32px; border-radius: var(--r-control); }
+  .cmdk-ic .i { width: 18px; height: 18px; }
+  .cmdk-nm { font-size: 15px; max-width: calc(100% - 46px); }
+  .cmdk-sub { flex-basis: 100%; padding-left: 46px; margin-top: -8px; }
+  .cmdk-kd { display: none; }
+  .cmdk-op.cmdk-msg { flex-wrap: nowrap; min-height: 60px; padding-left: 16px; padding-right: 16px; gap: 14px; }
+  .cmdk-op.cmdk-msg .cmdk-sub { flex-basis: auto; padding-left: 0; margin-top: 0; }
+  .cmdk-gf { padding: 6px 16px; }
+  .cmdk-note { padding: 0 16px; }
+  .cmdk-foot { display: none; }
+}

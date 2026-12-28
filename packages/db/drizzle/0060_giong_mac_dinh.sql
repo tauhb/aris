@@ -1,0 +1,1 @@
+ALTER TABLE "voice_credential" ADD COLUMN "default_voice_id" text;

@@ -1,0 +1,188 @@
+{
+  "format": "aris-workflow",
+  "version": 1,
+  "name": "Tổng hợp đầu ngày",
+  "description": "Mỗi sáng lấy các việc đến hạn hôm nay, nhờ bot soạn bản tóm tắt và gửi cho bạn.",
+  "graph": {
+    "steps": [
+      {
+        "id": "s_sch00001",
+        "kind": "trigger.schedule",
+        "name": "Đầu ngày",
+        "config": {
+          "schedule": {
+            "kind": "schedule",
+            "every": "day",
+            "at": "08:00"
+          },
+          "timezone": "Asia/Ho_Chi_Minh"
+        },
+        "pos": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "id": "s_fnd00001",
+        "kind": "table.read",
+        "name": "Việc hôm nay",
+        "config": {
+          "tableId": "",
+          "match": "all",
+          "filters": [
+            {
+              "column": "Hạn",
+              "op": "eq",
+              "value": "today"
+            },
+            {
+              "column": "Trạng thái",
+              "op": "is_not",
+              "value": "Xong"
+            }
+          ],
+          "sort": [],
+          "limit": 30,
+          "columns": []
+        },
+        "pos": {
+          "x": 260,
+          "y": 0
+        }
+      },
+      {
+        "id": "s_lst00001",
+        "kind": "data.transform",
+        "name": "Danh sách việc",
+        "config": {
+          "fields": [
+            {
+              "key": "task",
+              "name": "Danh sách việc",
+              "formula": "NỐI(LẤY({{s_fnd00001.rows}}; \"Việc\"); \"; \")"
+            }
+          ]
+        },
+        "pos": {
+          "x": 390,
+          "y": -80
+        }
+      },
+      {
+        "id": "s_bot00001",
+        "kind": "bot.task",
+        "name": "Soạn tóm tắt",
+        "config": {
+          "botId": "",
+          "instruction": "Viết bản tóm tắt ngắn cho đầu ngày từ các việc sau (mỗi việc cách nhau dấu chấm phẩy), nhóm theo mức độ gấp:\n{{s_lst00001.task}}",
+          "fields": [],
+          "timeoutMin": 30
+        },
+        "pos": {
+          "x": 650,
+          "y": -80
+        }
+      },
+      {
+        "id": "s_ntf00001",
+        "kind": "send.message",
+        "name": "Gửi tóm tắt",
+        "config": {
+          "to": "member",
+          "userIds": [
+            ""
+          ],
+          "text": "{{s_bot00001.text}}"
+        },
+        "pos": {
+          "x": 910,
+          "y": -80
+        }
+      },
+      {
+        "id": "s_emp00001",
+        "kind": "send.message",
+        "name": "Báo không có việc",
+        "config": {
+          "to": "member",
+          "userIds": [
+            ""
+          ],
+          "text": "Hôm nay chưa có việc nào đến hạn."
+        },
+        "pos": {
+          "x": 520,
+          "y": 80
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "s_sch00001",
+        "port": "next",
+        "to": "s_fnd00001"
+      },
+      {
+        "from": "s_fnd00001",
+        "port": "found",
+        "to": "s_lst00001"
+      },
+      {
+        "from": "s_lst00001",
+        "port": "done",
+        "to": "s_bot00001"
+      },
+      {
+        "from": "s_bot00001",
+        "port": "done",
+        "to": "s_ntf00001"
+      },
+      {
+        "from": "s_fnd00001",
+        "port": "not_found",
+        "to": "s_emp00001"
+      }
+    ]
+  },
+  "needs": [
+    {
+      "stepId": "s_fnd00001",
+      "path": "/tableId",
+      "kind": "table",
+      "name": "Bảng việc cần làm",
+      "hint": "cần các cột Việc, Hạn, Trạng thái"
+    },
+    {
+      "stepId": "s_fnd00001",
+      "path": "/filters/0/column",
+      "kind": "column",
+      "name": "Hạn",
+      "hint": "cột kiểu Ngày"
+    },
+    {
+      "stepId": "s_fnd00001",
+      "path": "/filters/1/column",
+      "kind": "column",
+      "name": "Trạng thái",
+      "hint": "cột kiểu Chọn, có lựa chọn Xong"
+    },
+    {
+      "stepId": "s_bot00001",
+      "path": "/botId",
+      "kind": "bot",
+      "name": "Bot soạn tóm tắt"
+    },
+    {
+      "stepId": "s_ntf00001",
+      "path": "/userIds/0",
+      "kind": "person",
+      "name": "Người nhận bản tóm tắt"
+    },
+    {
+      "stepId": "s_emp00001",
+      "path": "/userIds/0",
+      "kind": "person",
+      "name": "Người nhận bản tóm tắt"
+    }
+  ]
+}

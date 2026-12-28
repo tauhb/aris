@@ -1,0 +1,29 @@
+# Lỗ hổng nghiêm trọng đã xem và bỏ qua khi phát hành. Mỗi dòng phải có lý do; không bỏ qua cả gói khi chỉ xem một mã.
+ignore:
+  # Chỉ xảy ra trên Windows; image chạy Linux.
+  - { vulnerability: GHSA-ghv9-86vm-4v8m, package: { name: cross-spawn } }
+  # Máy chủ dev của Vite, giao diện của Vitest và worker của nó: có mặt vì better-auth khai báo peer, không dịch vụ nào chạy chúng.
+  - { vulnerability: GHSA-p4f5-76q4-ffq7, package: { name: vite } }
+  - { vulnerability: GHSA-5xrq-8626-4rwp, package: { name: vitest } }
+  - { vulnerability: GHSA-5gmw-xhrv-c9v3, package: { name: tinypool } }
+  - { vulnerability: GHSA-85c8-ppgw-ccpr, package: { name: tinypool } }
+  # Thư viện chuẩn Go trong age, esbuild và Docker CLI, ghi từng mã để lỗ hổng mới vẫn chặn phát hành:
+  # template JavaScript, hàm Is* của địa chỉ IP, máy chủ HTTP/1 và HTTP/2, TLS nối lại phiên, Root.Mkdir trên Windows.
+  # Không chương trình nào trong ba cái mở máy chủ hay chạy Windows; age chỉ đọc tệp, esbuild biên dịch mã của Aris, Docker CLI chỉ nói chuyện với socket của chính máy.
+  - { vulnerability: GO-2023-1752, package: { name: stdlib, location: '/usr/bin/age*' } }
+  - { vulnerability: GO-2024-2887, package: { name: stdlib, location: '/usr/bin/age*' } }
+  - { vulnerability: GO-2025-3563, package: { name: stdlib, location: '/usr/bin/age*' } }
+  - { vulnerability: GO-2026-4337, package: { name: stdlib, location: '/usr/bin/age*' } }
+  - { vulnerability: GO-2026-6604, package: { name: stdlib, location: '/usr/bin/age*' } }
+  - { vulnerability: GO-2026-6612, package: { name: stdlib, location: '/usr/bin/age*' } }
+  - { vulnerability: GO-2024-2887, package: { name: stdlib, location: '/app/node_modules/**/esbuild' } }
+  - { vulnerability: GO-2025-3563, package: { name: stdlib, location: '/app/node_modules/**/esbuild' } }
+  - { vulnerability: GO-2026-4337, package: { name: stdlib, location: '/app/node_modules/**/esbuild' } }
+  - { vulnerability: GO-2026-6612, package: { name: stdlib, location: '/app/node_modules/**/esbuild' } }
+  - { vulnerability: GO-2026-4337, package: { name: stdlib, location: /usr/local/bin/docker } }
+  - { vulnerability: GO-2026-6604, package: { name: stdlib, location: /usr/local/bin/docker } }
+  - { vulnerability: GO-2026-6612, package: { name: stdlib, location: /usr/local/bin/docker } }
+  # rclone 1.75.1 (bản mới nhất lúc xem): ta chỉ dùng nó đẩy tệp tới kho S3 do chủ máy đặt, không mở máy chủ HTTP/2, không chạy Windows, không giải nén brotli từ nơi lạ.
+  - { vulnerability: GO-2026-6612, package: { location: /usr/local/bin/rclone } }
+  - { vulnerability: GO-2026-6604, package: { name: stdlib, location: /usr/local/bin/rclone } }
+  - { vulnerability: GO-2026-6888, package: { location: /usr/local/bin/rclone } }

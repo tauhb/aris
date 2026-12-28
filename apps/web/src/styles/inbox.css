@@ -1,0 +1,234 @@
+/* Hội thoại khách (GĐ 6D, khung GĐ 7A bản vẽ Khach).
+   Tệp này nạp từ component (sau hoặc trước aris.css tuỳ thứ tự module), nên mọi luật đều có tiền tố `.inbox`/`.psec` để không phụ thuộc thứ tự. */
+
+/* ---------- GĐ 7A: hai ô của tấm (bản vẽ Khach): cột khách 300 | hội thoại (+ ngăn thông tin 320) ---------- */
+.inbox { display: contents; }
+.shell-sheet:has(> .inbox) { --list-w: 300px; }
+.inbox > .ib-list { grid-column: 1; grid-row: 1 / -1; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.inbox > .ib-main { grid-column: 2; grid-row: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); min-width: 0; min-height: 0; }
+.inbox .ib-day { align-self: center; margin: 4px 0; font-weight: 500; }
+/* Ô lọc kênh ở đầu cột khách, cạnh ô tìm. */
+.inbox .ib-channel-wrap .menu { left: 0; right: auto; top: calc(100% + 6px); min-width: 240px; }
+.inbox .ib-channel-wrap .menu { width: max-content; max-width: min(360px, calc(100vw - 32px)); }
+/* .menu button > span { flex: 1 } của aris.css kéo giãn ô chữ kênh: giữ vuông; nhãn một dòng, dài thì cắt. */
+.inbox .ib-channel-wrap .menu .ch-logo { flex: none; background: var(--surface); }
+@media (max-width: 600px) { .inbox .ib-channel-wrap .menu { left: auto; right: 0; } }
+.inbox .ib-channel-wrap .menu > button > span:not(.ch-logo) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.inbox .ib-channel-wrap .menu > button > .i:last-child { color: var(--muted); }
+.inbox .ib-channel { margin-left: 4px; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border: 0; border-radius: var(--r-control); background: transparent; color: var(--muted); font: inherit; font-size: 13px; cursor: pointer; }
+.inbox .ib-channel .i { width: 14px; height: 14px; }
+.inbox .ib-channel:hover, .inbox .ib-channel[aria-expanded="true"] { background: var(--surface); color: var(--text); }
+
+/* ---------- cột danh sách ---------- */
+/* Tab gạch chân như tab Cài đặt công ty (.sc-tabs); không đủ chỗ thì cuộn ngang và mờ dần ở mép phải. */
+.inbox .ib-tabs { display: flex; gap: 22px; padding: 0 20px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--border);
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); }
+.inbox .ib-tabs::-webkit-scrollbar { display: none; }
+.inbox .ib-tabs button { flex: none; height: 44px; padding: 0; border: 0; background: none; color: var(--muted); font: inherit; white-space: nowrap; box-shadow: inset 0 -2px 0 transparent; cursor: pointer; }
+.inbox .ib-tabs button:hover { color: var(--text); }
+.inbox .ib-tabs button.on { color: var(--text); font-weight: 500; box-shadow: inset 0 -2px 0 var(--text); }
+.inbox .ib-rows { flex: 1; min-height: 0; overflow-y: auto; padding: 8px; display: grid; align-content: start; gap: 2px; }
+.inbox .ib-none { padding: 12px; }
+.inbox .ib-more { justify-self: center; padding: 10px 0; }
+/* Dòng hội thoại: khuôn .bot-row (lưới 3 cột, 2 dòng, bo 14px), avatar tròn 36px. */
+.inbox .ib-row { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: 12px; row-gap: 2px; align-items: center; padding: 12px; border-radius: var(--r-card); color: inherit; transition: background-color var(--t-hover) ease; }
+.inbox .ib-row:hover { background: var(--surface); }
+.inbox .ib-row[aria-current="page"] { background: var(--active); }
+.inbox .ib-ava { grid-row: 1 / 3; display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--raised); color: var(--text); font-size: 13px; font-weight: 600; }
+.inbox .ib-ava.big { width: 44px; height: 44px; font-size: 16px; }
+.inbox .ib-row .name { grid-column: 2; display: flex; align-items: center; gap: 8px; min-width: 0; font-weight: 500; }
+.inbox .ib-row .name .ib-ch { min-width: 0; flex: 0 1 auto; color: var(--muted); font-size: var(--fs-small); font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.inbox .ib-row .name .n { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.inbox .ib-row time { grid-column: 3; grid-row: 1; justify-self: end; color: var(--faint); font-size: var(--fs-small); }
+.inbox .ib-row .preview { grid-column: 2; grid-row: 2; color: var(--muted); font-size: 13px; line-height: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.inbox .ib-state { grid-column: 3; grid-row: 2; justify-self: end; display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-small); font-weight: 500; white-space: nowrap; }
+.inbox .ib-state::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+.inbox .ib-state.warn { color: var(--warning); }
+.inbox .ib-state.muted { color: var(--muted); }
+.inbox .ib-dot { grid-column: 3; grid-row: 2; justify-self: end; width: 6px; height: 6px; border-radius: 50%; background: var(--text); }
+/* Ô chữ loại kênh (Telegram: "T"), nền xám trung tính như ChannelLogo của Cài đặt → Kênh. */
+
+/* ---------- cột giữa: hội thoại ---------- */
+.inbox .ib-conv { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; min-height: 0; min-width: 0; }
+/* Máy tính: cao bằng thanh trên của chat bot (--topbar 64px, bản vẽ Khach); điện thoại 56px. */
+.inbox .ib-conv-top { display: flex; align-items: center; gap: 6px; height: var(--topbar); box-sizing: border-box; padding: 0 16px 0 24px; border-bottom: 1px solid var(--border); min-width: 0; }
+.inbox .ib-back { display: none; }
+.inbox .ib-conv-name { flex: 1; display: flex; align-items: center; gap: 10px; min-width: 0; padding: 0; border: 0; background: none; color: var(--text); font: inherit; font-size: 16px; font-weight: 600; text-align: left; cursor: pointer; }
+.inbox .ib-conv-name .ib-ava { grid-row: auto; width: 28px; height: 28px; }
+.inbox .ib-conv-name .n { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.inbox .ib-conv-name:hover .n { text-decoration: underline; text-underline-offset: 3px; }
+.inbox .ib-take { height: 30px; border-radius: var(--r-control); font-size: 13px; }
+.inbox .ib-msgs { padding: 24px 24px 12px; overflow-y: auto; }
+.inbox .ib-lane { min-height: 100%; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; }
+.inbox .ib-older { align-self: center; }
+/* Tin: khuôn .msg-row/.msg của Transcript. Khách bên trái (.msg.bot), bot và người trực bên phải (.msg.user).
+   Cùng ngôn ngữ với Trò chuyện: tin người (khách, nhân viên) có nền --bubble-user, tin bot không khung. Ba bên phân biệt bằng phía, tên và linh vật. */
+.inbox .ib-msg { display: flex; align-items: flex-end; gap: 10px; }
+.inbox .ib-msg.user { justify-content: flex-end; }
+.inbox .ib-msg.bot { justify-content: flex-start; }
+.inbox .ib-body { display: grid; gap: 4px; max-width: 78%; min-width: 0; }
+.inbox .ib-msg.user .ib-body { justify-items: end; }
+.inbox .ib-msg.bot .ib-body { justify-items: start; }
+.inbox .ib-msg .msg { max-width: 100%; padding: 11px 16px; border-radius: var(--r-card); overflow-wrap: anywhere; }
+.inbox .ib-msg .msg:is(.user, .bot) { --faint: var(--muted); background: var(--bubble-user); }
+.inbox .ib-msg.from-bot .msg { padding: 0; background: none; }
+.inbox .ib-msg.failed .msg { opacity: .55; }
+.inbox .ib-msg > .mascot, .inbox .ib-gut { flex: none; width: 18px; margin-bottom: 4px; }
+.inbox .ib-from { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: var(--fs-small); }
+.inbox .ib-from-block { padding: 0; border: 0; background: none; color: var(--negative); font: inherit; cursor: pointer; }
+.inbox .ib-retry { display: inline-flex; align-items: center; gap: 6px; padding: 2px 0; border: 0; background: none; color: var(--negative); font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; }
+.inbox .ib-retry .i { width: 14px; height: 14px; }
+.inbox .ib-file { display: inline-flex; align-items: center; gap: 8px; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.inbox .msg p + .ib-file { margin-top: 6px; }
+/* Nháp chờ duyệt: viền nét đứt, ba nút dưới, nút chính "Gửi". */
+.inbox .ib-draft-row { justify-content: flex-end; }
+.inbox .ib-draft-wrap { display: grid; gap: 8px; justify-items: end; width: min(360px, 78%); }
+.inbox .ib-draft { width: 100%; padding: 12px 14px; border: 1px dashed var(--control); border-radius: var(--r-card); }
+.inbox .ib-draft-l { display: block; margin-bottom: 6px; font-size: var(--fs-small); font-weight: 500; }
+.inbox .ib-draft textarea { width: 100%; padding: 6px 8px; border: 1px solid var(--control); border-radius: var(--r-control); background: var(--ground); color: var(--text); font: inherit; resize: vertical; }
+.inbox .ib-draft-acts { display: flex; gap: 8px; }
+.inbox .ib-draft-acts .kn-btn { height: 34px; border-radius: var(--r-control); font-size: 14px; }
+/* Ô soạn: khuôn .composer-wrap/.composer, rộng theo cột. */
+.inbox .ib-composer { padding: 8px 24px 20px; }
+.inbox .ib-composer .composer { max-width: none; align-items: center; }
+.inbox .ib-composer .send:disabled { background: var(--raised); color: var(--muted); cursor: default; }
+.inbox .ib-err { margin: 0 4px 8px; font-size: 13px; }
+.inbox .ib-clip { position: relative; }
+.inbox .ib-clip-menu { top: auto; bottom: 40px; left: -4px; right: auto; }
+.inbox .ib-clip-empty { padding: 8px 10px; }
+
+/* ---------- cột phải ---------- */
+.inbox .ib-side { display: flex; flex-direction: column; min-height: 0; padding: 20px; border-left: 1px solid var(--border); overflow-y: auto; }
+.inbox .ib-side-x { display: inline-grid; align-self: flex-end; margin: -8px -8px 4px 0; }
+/* Ngăn thông tin chỉ hiện khi bấm tên khách: ≥ 1280 là khối cạnh hội thoại; hẹp hơn thì trượt đè có lớp tối. */
+@media (min-width: 1280px) {
+  .inbox.side-open > .ib-main { grid-template-columns: minmax(0, 1fr) var(--panel-width); column-gap: var(--gap-block); }
+  .inbox:not(.side-open) .ib-side { display: none; }
+}
+@media (max-width: 1279px) {
+  .inbox .ib-side { position: fixed; top: 8px; right: 8px; bottom: 8px; z-index: 16; width: min(var(--panel-float-width), calc(100vw - 16px)); box-shadow: var(--shadow-dialog); transform: translateX(calc(100% + 16px)); opacity: 0; visibility: hidden; transition: transform var(--t-panel) var(--ease-in), opacity var(--t-panel) var(--ease-in), visibility 0s linear var(--t-panel); }
+  .inbox .ib-side.open { transform: none; opacity: 1; visibility: visible; transition: transform var(--t-panel) var(--ease-out), opacity var(--t-panel) var(--ease-out); }
+}
+.inbox .ib-who { display: flex; align-items: center; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--border); }
+.inbox .ib-who > div { display: grid; gap: 4px; min-width: 0; }
+.inbox .ib-who b { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+.inbox .ib-who small { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: var(--fs-small); }
+.inbox .ib-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 49px; border-bottom: 1px solid var(--border); }
+.inbox .ib-line .l { color: var(--muted); }
+.inbox .ib-line .v { color: var(--text); }
+.inbox .ib-assign, .inbox .ib-bot-pick { position: relative; display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.inbox .ib-assign select, .inbox .ib-bot-pick select { appearance: none; -webkit-appearance: none; padding: 0 18px 0 0; border: 0; background: transparent; color: var(--text); font: inherit; font-weight: 500; cursor: pointer; text-align: right; }
+.inbox .ib-assign > .i, .inbox .ib-bot-pick > .i { position: absolute; right: 0; width: 14px; height: 14px; color: var(--muted); pointer-events: none; }
+.inbox .ib-assign .avatar { width: 24px; height: 24px; font-size: 11px; }
+.inbox .ib-acts { display: grid; gap: 10px; padding-top: 18px; }
+/* Ô chọn bot đứng riêng trên nút "Cho bot trả lời" / "Duyệt" (bản vẽ ai-dang-nhan). */
+.inbox .ib-acts > .ib-bot-pick { height: 40px; padding: 0 12px; border: 1px solid var(--control); border-radius: var(--r-control); background: var(--ground); }
+.inbox .ib-acts > .ib-bot-pick select { flex: 1; text-align: left; height: 100%; }
+.inbox .ib-acts > .ib-bot-pick > .i { right: 12px; }
+.inbox .ib-acts .wide { justify-self: stretch; justify-content: center; width: 100%; height: 40px; border-radius: var(--r-control); }
+.inbox .ib-acts .ghost.wide { border-color: var(--border); background: var(--surface); }
+.inbox .ib-acts .danger { color: var(--negative); }
+.inbox .ib-acts .form-error { font-size: 13px; }
+
+/* ---------- ngăn bot: thư mục "Cho khách" (khuôn khối "Tệp của bot") ---------- */
+.psec .psec-note { color: var(--faint); font-size: 13px; padding: 0 0 4px; }
+.psec .cf-row { cursor: default; }
+.psec .cf-row .icon-btn { width: 28px; height: 28px; }
+.psec .cf-row .icon-btn .i { width: 14px; height: 14px; }
+
+/* ---------- điện thoại (< 768): danh sách và hội thoại là hai màn; ngăn thông tin phủ cả màn ---------- */
+@media (max-width: 767px) {
+  .inbox > .ib-list, .inbox > .ib-main { grid-column: 1; }
+  .inbox > .ib-list { padding-bottom: calc(56px + env(safe-area-inset-bottom)); }
+  .inbox.has-thread > .ib-list, .inbox:not(.has-thread) > .ib-main { display: none; }
+  .inbox .ib-tabs { padding: 0 16px; }
+  .inbox .ib-rows { padding: 6px 0; }
+  .inbox .ib-row { border-radius: 0; padding: 12px 16px; }
+  .inbox .ib-side { inset: 0; width: 100%; border: 0; border-radius: 0; }
+  .inbox .ib-conv-top { height: var(--topbar); padding: 0 16px 0 8px; }
+  .inbox .ib-conv-name .ib-ava { width: 32px; height: 32px; }
+  .inbox .ib-take { height: 34px; font-size: 14px; }
+  .inbox .ib-back { display: inline-grid; }
+  .inbox .ib-conv-name { font-size: 17px; }
+  .inbox .ib-msgs { padding: 16px; }
+  .inbox .ib-body { max-width: 86%; }
+  .inbox .ib-composer { padding: 8px 12px 12px; }
+}
+/* Giảm chuyển động: ngăn không trượt, chỉ mờ (80ms theo token). */
+@media (prefers-reduced-motion: reduce) { .inbox .ib-side, .inbox .ib-side.open { transform: none; } }
+
+/* GĐ 6E2: dòng thời hạn, tin lỗi có câu riêng, ảnh khách, hộp tính phí */
+/* Có dòng thời hạn thì hội thoại có bốn hàng: đầu, dòng thời hạn, tin, ô soạn. */
+.inbox .ib-conv:has(> .ib-window) { grid-template-rows: auto auto minmax(0, 1fr) auto; }
+.inbox .ib-window { display: flex; align-items: center; gap: 8px; margin: 0; padding: 8px 20px; border-bottom: 1px solid var(--border); color: var(--muted); font-size: 12px; }
+.inbox .ib-window svg { width: 14px; height: 14px; color: var(--faint); flex: none; }
+.inbox .ib-fail { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 12px; }
+.inbox .ib-fail svg { color: var(--warning); width: 14px; height: 14px; }
+.inbox img.ib-ava { object-fit: cover; }
+.ib-paid { border: 1px solid var(--border); }
+/* Cùng khuôn hộp "Bật chế độ Thành viên?" (trong cài đặt, tiêu đề có lề dưới 8px). */
+.ib-paid .ng-head h2 { margin-bottom: 8px; }
+/* Nhãn "Zalo OA" cạnh tên khách ở đầu hội thoại: chữ nhỏ xám như ở dòng danh sách. */
+.inbox .ib-conv-name .ib-ch { flex: none; color: var(--muted); font-size: var(--fs-small); font-weight: 400; white-space: nowrap; }
+@media (max-width: 600px) { .inbox .ib-window { padding: 8px 16px; } }
+
+/* GĐ 6E3: khối Phòng ở ngăn phải — dưới nút Tiếp quản, đường kẻ + tiêu đề riêng (bản vẽ e3-phong-*). Lớp .ib-room-* không kèm .inbox vì hộp "Cài đặt phòng" ở Cài đặt → Kênh dùng lại. */
+.ib-room { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border); }
+.ib-room h3 { margin: 0 0 2px; font-size: var(--fs-body); font-weight: 600; }
+.ib-room-bot { position: relative; border-bottom: 1px solid var(--border); }
+.ib-room-botbtn { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 0; border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.ib-room-botbtn:disabled { cursor: default; opacity: 1; }
+.ib-room-botbtn .v { margin-left: auto; color: var(--muted); font-size: var(--fs-small); }
+.ib-room-menu { position: absolute; top: 40px; right: 0; z-index: 5; }
+.ib-room-seg { display: flex; width: 100%; margin: 6px 0 0; border: 0; }
+.ib-room-seg button { flex: 1; padding: 0 8px; font-size: 13px; white-space: nowrap; }
+.ib-room-hint { display: flex; align-items: flex-start; gap: 6px; margin: 0; color: var(--faint); font-size: var(--fs-small); }
+.ib-room-hint .i { width: 14px; height: 14px; flex: none; margin-top: 3px; }
+.ib-room-l { margin-top: 6px; color: var(--text); font-size: 13px; font-weight: 500; }
+.ib-room-ins { width: 100%; box-sizing: border-box; resize: vertical; padding: 10px 12px; border: 1px solid var(--control); border-radius: var(--r-card); background: var(--ground); color: var(--text); font: inherit; }
+.ib-room-select { position: relative; display: block; width: 100%; }
+.ib-room-select select { display: block; width: 100%; box-sizing: border-box; height: 38px; padding: 0 32px 0 12px; border: 1px solid var(--control); border-radius: var(--r-card); background: var(--ground); color: var(--text); font: inherit; appearance: none; }
+.ib-room-select .i { position: absolute; top: 50%; right: 10px; transform: translateY(-50%); pointer-events: none; }
+.ib-room-auto { display: flex; align-items: center; gap: 8px; min-height: 36px; }
+.ib-room-auto .n { flex: 1; }
+.inbox .ib-join { margin: 0; padding: 12px 14px; border-radius: var(--r-card); background: var(--surface); color: var(--text); }
+.inbox .ib-note { align-self: center; max-width: 80%; margin: 8px auto; padding: 8px 12px; border-radius: var(--r-card); background: var(--surface); color: var(--muted); font-size: var(--fs-small); white-space: pre-wrap; }
+.inbox .ib-at { color: var(--mention); }
+.inbox .ib-from-auto { padding: 0; border: 0; background: none; color: var(--muted); font: inherit; cursor: pointer; }
+
+/* NC8a: khung thông tin khách từ widget. */
+.inbox .ib-line .ib-page { min-width: 0; overflow-wrap: anywhere; text-align: right; }
+.inbox .ib-side-note { margin: 10px 0 0; color: var(--faint); font-size: var(--fs-small); }
+
+/* NC4 Email (bản vẽ E5, E6, E7, E9): tiêu đề thư, thẻ nhỏ, "Xem thư gốc", dòng người nhận, hộp Thư gốc. */
+.inbox .ib-subject { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; margin-left: 2px; font-size: var(--fs-small); font-weight: 600; overflow-wrap: anywhere; }
+.inbox .ib-subject svg { flex: none; width: 14px; height: 14px; color: var(--muted); }
+.inbox .ib-tag { display: inline-block; padding: 1px 7px; border-radius: var(--r-chip); background: var(--raised); color: var(--muted); font-size: 11.5px; font-weight: 500; white-space: nowrap; }
+.inbox .ib-from .ib-tag { margin-right: 0; }
+.inbox .ib-mailmeta { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; color: var(--faint); font-size: 12px; }
+.inbox .ib-orig { padding: 2px 6px; margin-left: -4px; border: 0; border-radius: var(--r-chip); background: none; color: var(--accent); font: inherit; font-weight: 500; cursor: pointer; }
+.inbox .ib-orig:hover { background: var(--raised); }
+.inbox .ib-mailaddr { overflow: hidden; text-overflow: ellipsis; max-width: 260px; }
+@media (max-width: 600px) { .inbox .ib-mailaddr { display: none; } }
+.inbox .ib-mailto { margin: 6px 0 0 16px; color: var(--faint); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.inbox .em-orig { width: min(640px, 100%); max-height: min(760px, 100%); overflow-y: auto; }
+.inbox .em-kv { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 4px 12px; margin: 0; padding-bottom: 14px; border-bottom: 1px solid var(--border); font-size: 13.5px; }
+.inbox .em-kv dt { color: var(--faint); }
+.inbox .em-kv dd { margin: 0; overflow-wrap: anywhere; }
+/* Chữ thuần, giữ xuống dòng; không bao giờ là HTML. */
+.inbox .em-body { margin: 0; font: inherit; font-size: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.inbox .em-files { display: flex; flex-wrap: wrap; gap: 12px; }
+.inbox .em-note, .inbox .em-wait { margin: 0; color: var(--muted); font-size: 12.5px; }
+
+/* Điện thoại: vùng bấm từ 44px. */
+@media (max-width: 767px) {
+  .inbox .col-head .list-search { height: 44px; }
+  .inbox :is(.ib-channel, .ib-conv-name, .ib-take, .ib-older, .ib-retry, .ib-orig, .ib-from-block, .ib-from-auto, .ib-more, .text-act) { min-height: 44px; }
+  .inbox :is(.ib-channel, .ib-tabs button, .ib-orig, .ib-from-block, .ib-from-auto, .icon-btn) { min-width: 44px; }
+  .inbox .icon-btn, .inbox .psec .cf-row .icon-btn { min-height: 44px; }
+  .inbox .ib-from { flex-wrap: wrap; }
+  .inbox a.ib-file { min-height: 44px; }
+  .inbox :is(.ib-draft-acts, .ib-acts) button, .inbox .ib-acts .wide, .ib-paid button, .inbox .ib-room-seg button, .inbox .ib-room-menu button { min-height: 44px; min-width: 44px; }
+  .inbox :is(.ib-assign, .ib-bot-pick, .ib-room-select) select, .inbox .ib-draft textarea { min-height: 44px; }
+  .inbox .ib-acts > .ib-bot-pick { height: auto; min-height: 44px; }
+}

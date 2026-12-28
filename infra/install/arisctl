@@ -1,0 +1,358 @@
+#!/usr/bin/env bash
+# Lệnh quản trị bản Aris tự cài (N1).
+set -euo pipefail
+
+ARIS_HOME=/opt/aris
+
+compose() { env -i PATH="$PATH" HOME=/root docker compose -p aris-server --project-directory "$ARIS_HOME" --env-file "$ARIS_HOME/.env" -f "$ARIS_HOME/compose.yaml" "$@"; }
+usage() { echo "arisctl status | logs [dịch vụ] | owner-link | backup [--stop] | restore <thư mục> --kit <tệp> | resume | upgrade [phiên bản] [--yes]"; }
+TTY=${ARIS_TTY:-/dev/tty}
+die() { echo "DỪNG: $*" >&2; exit 1; }
+ask() {
+  local reply=''
+  printf '%s ' "$1" >&2
+  { [ -r "$TTY" ] && IFS= read -r reply <&3; } 3<"$TTY" 2>/dev/null || return 1
+  printf '%s' "$reply"
+}
+env_value() { sed -n "s/^$1=//p" "$ARIS_HOME/.env"; }
+# Ghi lại một biến trong .env (giá trị rỗng: bỏ biến đó); tệp luôn 600, đổi một lần.
+set_env() {
+  local tmp="$ARIS_HOME/.env.tmp"
+  ( umask 077
+    # Mã 1 là không còn dòng nào; mã khác là đọc hay ghi lỗi (hết đĩa): không thay .env.
+    { grep -v "^$1=" "$ARIS_HOME/.env" || [ $? = 1 ] || exit 1
+      [ -z "$2" ] || printf '%s=%s\n' "$1" "$2"; } > "$tmp" )
+  mv "$tmp" "$ARIS_HOME/.env"
+}
+
+# Trình cài, nâng cấp, khôi phục, bật lại, sao lưu có dừng dịch vụ: mỗi lúc chỉ một lệnh.
+take_lock() {
+  exec 9>/var/lock/aris-install.lock
+  flock -n 9 || die "trình cài hoặc một lệnh khác đang chạy"
+}
+
+# Dấu nâng cấp dở, hai dòng: giai đoạn và lời chỉ dẫn. Ghi ra đĩa hẳn rồi mới đổi tên: mất điện không để lại dấu rỗng.
+#   stopped    dịch vụ dừng để sao lưu, dữ liệu và tệp cài chưa đổi
+#   migrating  dữ liệu có thể đã đổi: chỉ còn đường khôi phục
+#   finishing  bản mới đã chạy, còn đặt tệp cài
+MARK="$ARIS_HOME/state/upgrading"
+mark() { install -d -m 700 "$ARIS_HOME/state" && printf '%s\n%s\n' "$1" "$2" > "$MARK.tmp" && sync "$MARK.tmp" && mv "$MARK.tmp" "$MARK" && sync "$ARIS_HOME/state"; }
+mark_phase() { sed -n 1p "$MARK" 2>/dev/null || true; }
+mark_note() { sed -n 2p "$MARK"; }
+# Đứt lúc đang sao lưu: bật lại đúng bản đang cài.
+recover_stopped() {
+  [ "$(mark_phase)" = stopped ] || return 0
+  echo "nâng cấp trước đứt khi đang sao lưu, dữ liệu chưa đổi: bật lại bản đang cài"
+  compose up -d --wait --wait-timeout 300
+  rm -f "$MARK"
+}
+
+# --stop: dừng mọi thứ còn ghi dữ liệu để bản sao lưu khớp tuyệt đối; lỗi thì vẫn bật lại đúng những gì đang chạy.
+stopped_services=() stopped_machines=()
+stop_machines() {
+  local machine egress
+  egress=$(sed -n 's/^ARIS_EGRESS_NAME=//p' "$ARIS_HOME/.env")
+  while IFS= read -r machine; do [ -z "$machine" ] || stopped_machines+=("$machine"); done < <(docker ps -q --filter label=aris.computer --filter "label=aris.install=${egress:-aris-egress}")
+  [ ${#stopped_machines[@]} = 0 ] || docker stop "${stopped_machines[@]}" >/dev/null
+}
+resume_stopped() {
+  # Bật cả hai dù một bên lỗi.
+  local code=0
+  [ ${#stopped_services[@]} = 0 ] || compose start "${stopped_services[@]}" || code=1
+  [ ${#stopped_machines[@]} = 0 ] || docker start "${stopped_machines[@]}" >/dev/null || code=1
+  return $code
+}
+# Dừng mọi thứ còn ghi dữ liệu, nhớ lại những gì đang chạy.
+stop_writers() {
+  local service running
+  running=$(compose ps --status running --services)
+  for service in proxy api channels runtime; do
+    grep -qx "$service" <<< "$running" && stopped_services+=("$service")
+  done
+  [ ${#stopped_services[@]} = 0 ] || compose stop "${stopped_services[@]}"
+  stop_machines
+}
+backup() {
+  case "${1:-}" in
+    '') ;;
+    --stop)
+      take_lock
+      trap resume_stopped EXIT
+      stop_writers
+      ;;
+    *) usage >&2; return 2 ;;
+  esac
+  compose exec -T backup node --import tsx src/backup/main.ts run
+}
+
+newest_backup() { local dir last='' root; root=$(env_value ARIS_BACKUP_HOST_DIR); for dir in "${root:-$ARIS_HOME/backups}"/aris-*Z; do [ -d "$dir" ] && last=$dir; done; printf '%s' "$last"; }
+
+status() {
+  local rows services bad=0 service state health code
+  echo "phiên bản: $(sed -n 's/^ARIS_VERSION=//p' "$ARIS_HOME/.env")"
+  # Đọc từ đĩa: vẫn thấy được khi api hỏng.
+  local last
+  last=$(newest_backup)
+  echo "sao lưu gần nhất: $([ -z "$last" ] && echo 'chưa có' || echo "${last##*/aris-}")"
+  [ ! -e "$MARK" ] || { echo "nâng cấp bị dở: $(mark_note)"; bad=1; }
+  rows=$(compose ps -a --format '{{.Service}}|{{.State}}|{{.Health}}|{{.ExitCode}}')
+  [ -n "$rows" ] || { echo "chưa có dịch vụ nào chạy"; return 1; }
+  while IFS='|' read -r service state health code; do
+    printf '%-10s %s %s\n' "$service" "$state" "$health"
+    # migrate chạy một lần rồi thoát.
+    if [ "$service" = migrate ]; then [ "$code" = 0 ] || bad=1
+    elif [ "$state" != running ] || { [ -n "$health" ] && [ "$health" != healthy ]; }; then bad=1; fi
+  done <<< "$rows"
+  # Container bị xoá hẳn không có dòng nào trong ps: so với danh sách dịch vụ của compose.
+  services=$(compose config --services)
+  while IFS= read -r service; do
+    grep -q "^$service|" <<< "$rows" || { printf '%-10s %s\n' "$service" "không có container"; bad=1; }
+  done <<< "$services"
+  # Mỗi giao thức tcp, udp một luật chặn metadata.
+  if [ "$(iptables -w -S DOCKER-USER 2>/dev/null | grep -c '169.254.0.0/16')" -lt 2 ]; then
+    echo "thiếu luật tường lửa chặn metadata: sudo systemctl restart aris-firewall"; bad=1
+  fi
+  return $bad
+}
+
+# Khôi phục đè lên máy này từ một bản sao lưu. Kiểm hết trước khi ghi; đứt giữa chừng thì chạy lại đúng lệnh.
+restore() {
+  local set='' kit=''
+  while [ $# -gt 0 ]; do
+    case $1 in
+      --kit) kit=${2:-}; shift 2 || break ;;
+      *) set=$1; shift ;;
+    esac
+  done
+  [ -d "$set" ] && [ -f "$kit" ] || { usage >&2; return 2; }
+  set=$(cd "$set" && pwd)
+  # Không chạy chồng với trình cài hay một lượt khôi phục khác.
+  take_lock
+  local image info master auth recipient domain
+  # Nâng cấp hỏng hay đứt giữa chừng: về bản cũ trước, vì bản sao lưu là của bản cũ.
+  # Postgres của bản mới có thể không lên được: dựng lại bằng bản cũ rồi mới kiểm.
+  if [ "$(mark_phase)" = migrating ]; then
+    revert_files || die "không về được bản cũ; chưa đụng dữ liệu"
+    compose up -d --wait --wait-timeout 300 postgres || die "Postgres không khoẻ; xem: arisctl logs postgres"
+  fi
+  image="aris-app:$(env_value ARIS_VERSION)"
+  # Chỉ đọc đúng các dòng cần; bộ khoá không bao giờ được chạy như script.
+  master=$(sed -n 's/^ARIS_MASTER_KEY=//p' "$kit"); auth=$(sed -n 's/^BETTER_AUTH_SECRET=//p' "$kit")
+  [ -n "$master" ] && [ -n "$auth" ] && grep -q '^ARIS_BACKUP_IDENTITY=' "$kit" || die "bộ khoá thiếu dòng khoá"
+  tool() { compose run --rm -T --no-deps --cap-add DAC_READ_SEARCH -v "$set:/restore:ro" backup node --import tsx src/backup/main.ts restore "$1" < "$kit"; }
+  info=$(tool check) || die "không dùng được bản sao lưu này; chưa thay đổi gì trên máy"
+  echo "bản sao lưu lúc $(sed -n 's/^created_at=//p' <<< "$info"): $(sed -n 's/^counts=//p' <<< "$info")"
+  [ "$(sed -n 's/^version=//p' <<< "$info")" = "$(env_value ARIS_VERSION)" ] || echo "lưu ý: bản sao lưu từ thẻ $(sed -n 's/^version=//p' <<< "$info"), máy này đang cài thẻ $(env_value ARIS_VERSION)"
+  # Chạy lại đúng bản đang khôi phục dở thì không hỏi lại; bản khác thì hỏi.
+  local mark
+  mark=$(sha256sum "$set/SHA256SUMS" | cut -d' ' -f1)
+  if [ "$(sed -n 's/^target_orgs=//p' <<< "$info")" != 0 ] && [ "$(cat "$ARIS_HOME/state/restoring" 2>/dev/null)" != "$mark" ]; then
+    domain=$(env_value ARIS_BASE_URL); domain=${domain#*://}; domain=${domain%%/*}; domain=${domain%%:*}
+    [ "$(ask "Máy này đã có dữ liệu, khôi phục sẽ xoá nó. Gõ $domain để tiếp tục:")" = "$domain" ] || die "không xác nhận: chưa thay đổi gì"
+  fi
+  install -d -m 700 "$ARIS_HOME/state"
+  echo "$mark" > "$ARIS_HOME/state/restoring"
+  compose stop proxy api channels runtime backup
+  # Máy bot gắn ổ sắp bị ghi đè; runtime bật lại chúng khi cần.
+  stop_machines
+  # Thư đến trước lúc resume mà chưa đọc sẽ không được tự trả lời.
+  touch "$ARIS_HOME/state/mail-hold-pending"
+  # Ghi cờ trước khi đụng dữ liệu: đứt giữa chừng rồi bật lại vẫn đứng yên.
+  set_env ARIS_AUTOMATION_PAUSED 1
+  touch "$ARIS_HOME/state/paused"
+  tool load || die "khôi phục dở dang; sửa lỗi rồi chạy lại đúng lệnh này"
+  recipient=$(sed -n 's/^ARIS_BACKUP_IDENTITY=//p' "$kit" | docker run --rm --interactive --log-driver none --network none "$image" age-keygen -y) || die "không đọc được khoá giải"
+  set_env ARIS_MASTER_KEY "$master"
+  set_env BETTER_AUTH_SECRET "$auth"
+  set_env ARIS_BACKUP_RECIPIENT "$recipient"
+  compose up -d --wait --wait-timeout 300 || die "có dịch vụ không khoẻ; chạy: arisctl status và arisctl logs, rồi chạy lại lệnh này"
+  # Bộ khoá người chạy đang cầm là bộ đúng; tệp của lượt cài mới không còn mở được gì.
+  # Nhưng --kit trỏ đúng tệp trên máy thì đó có thể là bản duy nhất: giữ, trình cài sẽ hỏi cất.
+  if [ ! "$kit" -ef "$ARIS_HOME/recovery-kit.txt" ]; then rm -f "$ARIS_HOME/recovery-kit.txt"; touch "$ARIS_HOME/state/kit-confirmed"; fi
+  rm -f "$ARIS_HOME/state/restoring"
+  # Còn thiếu đặt tệp cài thì khôi phục không làm thay được.
+  [ "$(mark_phase)" = finishing ] || rm -f "$MARK"
+  echo "Đã khôi phục. Routine, webhook và kênh ngoài đang TẠM DỪNG; chat trong web vẫn chạy."
+  [ "$(sed -n 's/^base_url=//p' <<< "$info")" = "$(env_value ARIS_BASE_URL)" ] || echo "Địa chỉ đã đổi từ $(sed -n 's/^base_url=//p' <<< "$info"): passkey cũ không dùng được (mật khẩu vẫn được), webhook kênh phải đăng ký lại."
+  echo "Cấu hình ngoài bộ khoá (SMTP, kho sao lưu, VAPID, Meta, Zalo) đặt lại trong $ARIS_HOME/.env."
+  echo "Tắt máy cũ trước, rồi chạy: sudo arisctl resume"
+}
+
+resume() {
+  take_lock
+  [ ! -e "$ARIS_HOME/state/restoring" ] || die "khôi phục đang dở: chạy lại arisctl restore trước"
+  [ "$(mark_phase)" != migrating ] || die "nâng cấp bị dở: $(mark_note)"
+  recover_stopped
+  # Lượt trước có thể đã bỏ cờ mà chưa bật xong dịch vụ: vẫn chạy up.
+  [ "$(env_value ARIS_AUTOMATION_PAUSED)" = 1 ] || { rm -f "$ARIS_HOME/state/paused" "$ARIS_HOME/state/mail-hold-pending"; compose up -d --wait --wait-timeout 300; echo "không có gì đang tạm dừng"; return 0; }
+  [ ! -e "$ARIS_HOME/state/mail-hold-pending" ] || echo "Thư email chưa đọc và tin Zalo lấy bù, đến trước lúc bật lại, sẽ không được bot tự trả lời (máy cũ có thể đã trả lời): xem chúng trong hộp thư khách." >&2
+  [ "$(ask "Máy cũ đã tắt chưa? Hai máy cùng chạy sẽ gửi tin đôi. Gõ DA TAT để bật lại:")" = 'DA TAT' ] || die "chưa bật lại"
+  if [ -e "$ARIS_HOME/state/mail-hold-pending" ]; then
+    # Tệp trong state để trình cài ghi lại mốc khi dựng lại .env bằng --kit.
+    date -u +%Y-%m-%dT%H:%M:%SZ > "$ARIS_HOME/state/mail-hold-before"
+    set_env ARIS_MAIL_HOLD_BEFORE "$(cat "$ARIS_HOME/state/mail-hold-before")"
+  fi
+  set_env ARIS_AUTOMATION_PAUSED ''
+  rm -f "$ARIS_HOME/state/paused" "$ARIS_HOME/state/mail-hold-pending"
+  compose up -d --wait --wait-timeout 300
+  echo "đã bật lại routine, webhook và kênh ngoài"
+}
+
+# Đổi tệp cài về bản trước khi nâng cấp. Tệp giữ lại mà rỗng thì không đè tệp đang có.
+revert_files() {
+  local file
+  for file in compose.yaml .env; do
+    [ -s "$ARIS_HOME/previous/$file" ] || { echo "thiếu $ARIS_HOME/previous/$file" >&2; return 1; }
+  done
+  for file in compose.yaml .env; do
+    install -m 600 "$ARIS_HOME/previous/$file" "$ARIS_HOME/$file.tmp" && mv "$ARIS_HOME/$file.tmp" "$ARIS_HOME/$file" || return 1
+  done
+}
+
+# Tải bản mới, kiểm chữ ký, hỏi; phần còn lại do arisctl của bản mới làm (upgrade_apply).
+upgrade() {
+  local want=latest yes=0 current target
+  while [ $# -gt 0 ]; do
+    case $1 in --yes) yes=1 ;; -*) usage >&2; return 2 ;; *) want=${1#v} ;; esac
+    shift
+  done
+  take_lock
+  [ ! -e "$ARIS_HOME/state/restoring" ] || die "khôi phục đang dở: chạy lại arisctl restore trước"
+  [ "$(mark_phase)" != migrating ] || die "nâng cấp trước bị dở: $(mark_note)"
+  recover_stopped
+  # Đứt giữa lúc thay thư mục bản phát hành.
+  [ -d "$ARIS_HOME/release" ] || [ ! -d "$ARIS_HOME/release.old" ] || mv "$ARIS_HOME/release.old" "$ARIS_HOME/release"
+  [ -f "$ARIS_HOME/release/install.sh" ] || die "máy này cài từ image dựng tại chỗ (--image-tag): không nâng cấp bằng lệnh này được"
+  current=$(env_value ARIS_VERSION)
+  rm -rf "$ARIS_HOME"/release.new.*
+  # Không dùng local: trap chạy lúc thoát, ngoài phạm vi hàm.
+  new_release=$(mktemp -d "$ARIS_HOME/release.new.XXXXXX")
+  trap 'rm -rf "$new_release"' EXIT
+  if [ "$(mark_phase)" = finishing ]; then
+    echo "bản $current đã chạy, còn đặt tệp cài"
+    bash "$ARIS_HOME/release/install.sh" fetch "$current" "$new_release" || return 1
+    upgrade_finish
+    return
+  fi
+  bash "$ARIS_HOME/release/install.sh" fetch "$want" "$new_release" || return 1
+  target=$(sed -n 's/^VERSION=//p' "$new_release/release.env")
+  [ "$target" != "$current" ] || { echo "đang ở bản $current, không có gì để nâng cấp"; return 0; }
+  [ "$(printf '%s\n%s\n' "$current" "$target" | sort -V | tail -1)" = "$target" ] || die "bản $target cũ hơn bản đang cài ($current): không hạ bản được"
+  echo "== Thay đổi từ $current tới $target"
+  awk -v current="$current" '/^## /{ if ($2 == current) exit; show=1 } show' "$new_release/CHANGELOG.md"
+  echo
+  echo "Dịch vụ sẽ tắt trong lúc sao lưu và nâng cấp. Nâng cấp hỏng thì cần bộ khoá khôi phục để quay lại: tìm sẵn nó."
+  if [ $yes = 0 ]; then case "$(ask "Nâng cấp từ $current lên $target? [c/K]")" in c|C|có|Có|y|Y) ;; *) die "chưa thay đổi gì" ;; esac; fi
+  # exec: chỉ còn một tiến trình, không ai xoá thư mục bản mới khi nó đang dùng.
+  exec bash "$new_release/arisctl" upgrade-apply "$new_release"
+}
+
+STOPPED_NOTE="đứt khi đang sao lưu, dữ liệu chưa đổi. Bật lại bản đang cài: sudo arisctl resume; hoặc làm lại: sudo arisctl upgrade"
+# Terminal có thể mất giữa chừng: từ migration trở đi lệnh con ghi ra tệp, không để lỗi in ra màn hình thành lỗi nâng cấp.
+logged() { "$@" >> "$ARIS_HOME/state/upgrade.log" 2>&1; }
+
+# Lỗi trước migration: trả mọi thứ về như cũ.
+upgrade_undo() {
+  rm -rf "$new_release"
+  # Tệp cài chỉ bị đổi từ khi có dấu migrating.
+  if [ "$(mark_phase)" = migrating ]; then
+    revert_files && mark stopped "$STOPPED_NOTE" || { echo "Không về được bản cũ: $(mark_note)" >&2; return; }
+  fi
+  if resume_stopped; then rm -f "$MARK"; echo "Đã quay lại bản cũ; dữ liệu không đổi." >&2
+  else echo "Dữ liệu không đổi nhưng có dịch vụ chưa bật lại được; chạy: sudo arisctl resume" >&2; fi
+}
+
+# Lỗi từ migration trở đi: database có thể đã đổi, mã cũ không được chạy trên đó. Tắt hết, chỉ đường khôi phục.
+upgrade_failed() {
+  tail -20 "$ARIS_HOME/state/upgrade.log" >&2 || true
+  logged compose stop proxy api channels runtime backup || true
+  logged stop_machines || true
+  revert_files || true
+  echo >&2 || true
+  echo "Nâng cấp hỏng: $1. Dịch vụ đang tắt." >&2 || true
+  die "$(mark_note)"
+}
+
+# Bản mới đã khoẻ: lỗi ở đây không được dẫn tới khôi phục, vì khách đã nhắn vào bản mới.
+upgrade_finish() {
+  logged bash "$new_release/install.sh" finish || { tail -20 "$ARIS_HOME/state/upgrade.log" >&2 || true; die "bản mới đang chạy nhưng chưa đặt xong tệp cài. Chạy lại: sudo arisctl upgrade"; }
+  rm -f "$MARK"
+  rm -rf "$ARIS_HOME/previous"
+}
+
+# Chạy bằng arisctl của bản mới, dưới khoá mà upgrade đang giữ.
+upgrade_apply() {
+  local from to before set
+  new_release=$1
+  trap 'rm -rf "$new_release"' EXIT
+  from=$(env_value ARIS_VERSION); to=$(sed -n 's/^VERSION=//p' "$new_release/release.env")
+  bash "$new_release/install.sh" pull || die "chưa thay đổi gì"
+  env -i PATH="$PATH" HOME=/root docker compose -p aris-server --project-directory "$ARIS_HOME" --env-file "$ARIS_HOME/.env" -f "$new_release/compose.yaml" config -q || die "cấu hình hiện tại không hợp với bản $to; chưa thay đổi gì"
+  before=$(newest_backup)
+  trap upgrade_undo EXIT
+  mark stopped "$STOPPED_NOTE"
+  stop_writers
+  compose exec -T backup node --import tsx src/backup/main.ts run || die "sao lưu không xong nên chưa nâng cấp"
+  set=$(newest_backup)
+  [ -n "$set" ] && [ "$set" != "$before" ] || die "không thấy bản sao lưu vừa tạo nên chưa nâng cấp"
+  stopped_services+=(backup)
+  compose stop backup
+  # Giữ tệp cài cũ, chắc chắn đủ và đã nằm trên đĩa, rồi mới đổi.
+  rm -rf "$ARIS_HOME/previous" "$ARIS_HOME/previous.tmp"
+  install -d -m 700 "$ARIS_HOME/previous.tmp"
+  install -m 600 "$ARIS_HOME/.env" "$ARIS_HOME/compose.yaml" "$ARIS_HOME/previous.tmp/"
+  cmp "$ARIS_HOME/.env" "$ARIS_HOME/previous.tmp/.env" && cmp "$ARIS_HOME/compose.yaml" "$ARIS_HOME/previous.tmp/compose.yaml" || die "không giữ được tệp cài cũ"
+  sync "$ARIS_HOME/previous.tmp/.env" "$ARIS_HOME/previous.tmp/compose.yaml" "$ARIS_HOME/previous.tmp"
+  mv "$ARIS_HOME/previous.tmp" "$ARIS_HOME/previous"
+  mark migrating "khôi phục bản $from bằng: sudo arisctl restore $set --kit <tệp bộ khoá khôi phục>"
+  install -m 600 "$new_release/compose.yaml" "$ARIS_HOME/compose.yaml.tmp"
+  mv "$ARIS_HOME/compose.yaml.tmp" "$ARIS_HOME/compose.yaml"
+  set_env ARIS_VERSION "$to"
+  # Từ đây rớt SSH cũng làm tới cùng; `|| true` vì in ra terminal đã mất là lỗi.
+  : > "$ARIS_HOME/state/upgrade.log"
+  trap '' HUP PIPE
+  trap 'rm -rf "$new_release"' EXIT
+  echo "aris: đang đổi dữ liệu sang bản $to" || true
+  logged compose run --rm -T migrate || upgrade_failed "migration lỗi"
+  logged compose up -d --wait --wait-timeout 300 || upgrade_failed "có dịch vụ không khoẻ"
+  # Không ghi được dấu mới (hết đĩa) thì gỡ dấu cũ: bản mới đã nhận tin, không được chỉ người ta đi khôi phục.
+  mark finishing "Chạy lại: sudo arisctl upgrade" || rm -f "$MARK"
+  upgrade_finish
+  drop_old_images "$from" "$to" || true
+  echo "Đã nâng cấp từ $from lên $to. Bản sao lưu trước nâng cấp: $set" || true
+}
+
+# Giữ image bản đang chạy và bản liền trước; bản phát hành cũ hơn thì bỏ, nếu không đĩa đầy dần.
+drop_old_images() {
+  local image refs
+  docker images --format '{{.Repository}}:{{.Tag}}' | grep -E '^aris-(app|web|computer|egress):[0-9]+\.[0-9]+\.[0-9]+$' | while IFS= read -r image; do
+    case "${image##*:}" in "$1"|"$2") continue ;; esac
+    refs=$(docker image inspect -f '{{range .RepoDigests}}{{.}} {{end}}' "$image")
+    # shellcheck disable=SC2086  # nhiều tên của cùng một image
+    docker image rm $refs "$image" >/dev/null 2>&1 || true
+  done
+}
+
+main() {
+  local cmd=${1:-}
+  [ $# -eq 0 ] || shift
+  case "$cmd" in
+    status|logs|owner-link|backup|restore|resume|upgrade|upgrade-apply) ;;
+    ''|-h|--help|help) usage; return 0 ;;
+    *) usage >&2; return 2 ;;
+  esac
+  [ "$(id -u)" = 0 ] || { echo "arisctl cần chạy bằng root (sudo)" >&2; return 1; }
+  [ -f "$ARIS_HOME/.env" ] || { echo "chưa cài Aris trên máy này ($ARIS_HOME)" >&2; return 1; }
+  case "$cmd" in
+    status) status ;;
+    backup) backup "$@" ;;
+    restore) restore "$@" ;;
+    resume) resume ;;
+    upgrade) upgrade "$@" ;;
+    upgrade-apply) upgrade_apply "$@" ;;
+    logs) compose logs "$@" ;;
+    owner-link) compose exec -T api node --import tsx /app/packages/db/src/owner-link-main.ts ;;
+  esac
+}
+
+main "$@"

@@ -1,0 +1,2 @@
+ALTER TABLE "bot_message" ADD COLUMN "call_id" text;--> statement-breakpoint
+CREATE UNIQUE INDEX "bot_message_call_uidx" ON "bot_message" USING btree ("from_run_id","call_id") WHERE "bot_message"."from_run_id" is not null and "bot_message"."call_id" is not null;

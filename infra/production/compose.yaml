@@ -1,0 +1,217 @@
+# Bản tự cài của Aris (N1). compose.yaml ở gốc repo chỉ cho dev. Chỉ proxy mở cổng.
+# Runtime giữ Docker socket, tức ngang quyền quản trị máy chủ: máy chủ phải dành riêng cho Aris.
+name: aris-server
+
+x-service: &service
+  init: true
+  restart: unless-stopped
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL]
+
+x-self: &self
+  # Địa chỉ của chính bản cài: công cụ của bot không được gọi vòng về đây.
+  ARIS_SELF_CIDRS: ${ARIS_SUBNET_PREFIX:-10.213.17}.0/24,172.17.0.0/16
+  ARIS_SELF_HOSTS: postgres:5432,api:3100,api:3136,runtime:3200,runtime:3330,channels:3340,channels:3341
+
+x-mail: &mail
+  ARIS_SMTP_URL: ${ARIS_SMTP_URL:-}
+  ARIS_MAIL_FROM: ${ARIS_MAIL_FROM:-aris <no-reply@localhost>}
+
+# Sau khôi phục: routine, webhook và kênh ngoài đứng yên tới `arisctl resume`.
+x-paused: &paused
+  ARIS_AUTOMATION_PAUSED: ${ARIS_AUTOMATION_PAUSED:-}
+  ARIS_MAIL_HOLD_BEFORE: ${ARIS_MAIL_HOLD_BEFORE:-}
+
+x-db: &db
+  DATABASE_URL: postgres://aris:${POSTGRES_PASSWORD:?}@postgres:5432/aris
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      POSTGRES_USER: aris
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+      POSTGRES_DB: aris
+    volumes: ["postgres-data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "aris", "-d", "aris", "-h", "127.0.0.1"]
+      interval: 3s
+      retries: 40
+    networks: [backend]
+
+  migrate:
+    <<: *service
+    image: aris-app:${ARIS_VERSION:-dev}
+    restart: "no"
+    working_dir: /app/apps/api
+    command: ["node", "--import", "tsx", "/app/packages/db/src/migrate-main.ts"]
+    environment:
+      <<: *db
+      APP_DATABASE_URL: postgres://aris_app:${ARIS_APP_DB_PASSWORD:?}@postgres:5432/aris
+    depends_on: { postgres: { condition: service_healthy } }
+    networks: [backend]
+
+  api:
+    <<: *service
+    image: aris-app:${ARIS_VERSION:-dev}
+    working_dir: /app/apps/api
+    command: ["node", "--import", "tsx", "src/index.ts"]
+    environment:
+      <<: [*db, *self, *mail, *paused]
+      APP_DATABASE_URL: postgres://aris_app:${ARIS_APP_DB_PASSWORD:?}@postgres:5432/aris
+      ARIS_MASTER_KEY: ${ARIS_MASTER_KEY:?}
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?}
+      ARIS_INTERNAL_SECRET: ${ARIS_INTERNAL_SECRET:?}
+      ARIS_BASE_URL: ${ARIS_BASE_URL:?}
+      ARIS_HOST: 0.0.0.0
+      PORT: "3100"
+      ARIS_SIGNUP: ${ARIS_SIGNUP:-invite}
+      ARIS_BACKUP: "1"
+      ARIS_BACKUP_OFFSITE: ${ARIS_BACKUP_S3_BUCKET:+1}
+      ARIS_INTERNAL_HOST: 0.0.0.0
+      ARIS_API_INTERNAL_PORT: "3136"
+      ARIS_TRUST_PROXY: "1"
+      ARIS_TRUSTED_PROXY_CIDR: ${ARIS_SUBNET_PREFIX:-10.213.17}.0/26
+      ARIS_RUNTIME_INTERNAL_URL: http://runtime:3200
+      ARIS_CHANNELS_INTERNAL_URL: http://channels:3341
+      ARIS_CHANNELS_PUBLIC_URL: ${ARIS_BASE_URL:?}/channels
+      ARIS_WHISPER_URL: ${ARIS_WHISPER_URL:-}
+      ARIS_VAPID_PUBLIC_KEY: ${ARIS_VAPID_PUBLIC_KEY:-}
+      ARIS_VAPID_PRIVATE_KEY: ${ARIS_VAPID_PRIVATE_KEY:-}
+      ARIS_VAPID_SUBJECT: ${ARIS_VAPID_SUBJECT:-}
+    depends_on: { migrate: { condition: service_completed_successfully } }
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3100/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 5s
+      retries: 24
+    networks: [edge, backend]
+
+  channels:
+    <<: *service
+    image: aris-app:${ARIS_VERSION:-dev}
+    working_dir: /app/apps/channels
+    command: ["node", "--import", "tsx", "src/main.ts"]
+    environment:
+      <<: [*db, *mail, *paused]
+      ARIS_MASTER_KEY: ${ARIS_MASTER_KEY:?}
+      ARIS_INTERNAL_SECRET: ${ARIS_INTERNAL_SECRET:?}
+      ARIS_BASE_URL: ${ARIS_BASE_URL:?}
+      ARIS_HOST: 0.0.0.0
+      PORT: "3340"
+      ARIS_INTERNAL_HOST: 0.0.0.0
+      ARIS_CHANNELS_INTERNAL_PORT: "3341"
+      ARIS_TRUST_PROXY: "1"
+      ARIS_TRUSTED_PROXY_CIDR: ${ARIS_SUBNET_PREFIX:-10.213.17}.0/26
+      ARIS_CHANNELS_PUBLIC_URL: ${ARIS_BASE_URL:?}/channels
+      ARIS_RUNTIME_INTERNAL_URL: http://runtime:3200
+      ARIS_API_INTERNAL_URL: http://api:3136
+      ARIS_WHISPER_URL: ${ARIS_WHISPER_URL:-}
+      ARIS_META_APP_ID: ${ARIS_META_APP_ID:-}
+      ARIS_META_APP_SECRET: ${ARIS_META_APP_SECRET:-}
+      ARIS_META_VERIFY_TOKEN: ${ARIS_META_VERIFY_TOKEN:-}
+      ARIS_ZALO_APP_ID: ${ARIS_ZALO_APP_ID:-}
+      ARIS_ZALO_APP_SECRET: ${ARIS_ZALO_APP_SECRET:-}
+    depends_on: { migrate: { condition: service_completed_successfully } }
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3340/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 5s
+      retries: 24
+    networks: [edge, backend]
+
+  runtime:
+    <<: *service
+    image: aris-app:${ARIS_VERSION:-dev}
+    # Root trong container chỉ để đổi uid cho runner (mỗi space một uid); runner không còn capability nào.
+    user: "0:0"
+    cap_add: [SETUID, SETGID, KILL, CHOWN, DAC_READ_SEARCH]
+    # Trần cho mã của bot: nproc tính theo từng uid runner, hai trần còn lại cho cả container.
+    ulimits: { nproc: 512 }
+    pids_limit: 4096
+    mem_limit: ${ARIS_RUNTIME_MEMORY:-4g}
+    stop_grace_period: 30s
+    working_dir: /app/apps/runtime
+    command: ["node", "--import", "tsx", "src/main.ts"]
+    environment:
+      <<: [*db, *self, *mail, *paused]
+      ARIS_MASTER_KEY: ${ARIS_MASTER_KEY:?}
+      ARIS_INTERNAL_SECRET: ${ARIS_INTERNAL_SECRET:?}
+      ARIS_BASE_URL: ${ARIS_BASE_URL:?}
+      ARIS_DATA_DIR: /data
+      ARIS_GATEWAY_URL: http://api:3100/llm/v1
+      PORT: "3200"
+      ARIS_INTERNAL_HOST: 0.0.0.0
+      ARIS_HAND_LISTEN: 0.0.0.0:3330
+      ARIS_HAND_URL_FOR_CONTAINERS: ws://runtime:3330
+      ARIS_COMPUTER_IMAGE: aris-computer:${ARIS_VERSION:-dev}
+      ARIS_EGRESS_IMAGE: aris-egress:${ARIS_VERSION:-dev}
+      ARIS_EGRESS_NAME: ${ARIS_EGRESS_NAME:-aris-egress}
+      ARIS_EGRESS_NETWORK: ${ARIS_HUB_NETWORK:-aris-hub}
+      ARIS_MAX_RUNNERS: ${ARIS_MAX_RUNNERS:-}
+    volumes:
+      - runtime-data:/data
+      - /var/run/docker.sock:/var/run/docker.sock
+    depends_on: { migrate: { condition: service_completed_successfully } }
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3200/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 5s
+      retries: 24
+    networks: [backend, hub]
+
+  # Sao lưu lúc 03:00. Cần Docker socket để đọc ổ máy bot; không nhận khoá gốc, không mở cổng.
+  backup:
+    <<: *service
+    image: aris-app:${ARIS_VERSION:-dev}
+    user: "0:0"
+    working_dir: /app/apps/runtime
+    command: ["node", "--import", "tsx", "src/backup/main.ts", "serve"]
+    environment:
+      <<: *db
+      ARIS_BASE_URL: ${ARIS_BASE_URL:?}
+      ARIS_VERSION: ${ARIS_VERSION:-dev}
+      ARIS_IMAGE: aris-app:${ARIS_VERSION:-dev}
+      ARIS_PROJECT: aris-server
+      ARIS_TIMEZONE: ${ARIS_TIMEZONE:-}
+      ARIS_BACKUP_RECIPIENT: ${ARIS_BACKUP_RECIPIENT:?}
+      ARIS_BACKUP_HOMES: ${ARIS_BACKUP_HOMES:-1}
+      ARIS_BACKUP_S3_ENDPOINT: ${ARIS_BACKUP_S3_ENDPOINT:-}
+      ARIS_BACKUP_S3_BUCKET: ${ARIS_BACKUP_S3_BUCKET:-}
+      ARIS_BACKUP_S3_REGION: ${ARIS_BACKUP_S3_REGION:-}
+      ARIS_BACKUP_S3_PREFIX: ${ARIS_BACKUP_S3_PREFIX:-}
+      ARIS_BACKUP_S3_ACCESS_KEY_ID: ${ARIS_BACKUP_S3_ACCESS_KEY_ID:-}
+      ARIS_BACKUP_S3_SECRET_ACCESS_KEY: ${ARIS_BACKUP_S3_SECRET_ACCESS_KEY:-}
+    volumes:
+      - ${ARIS_BACKUP_HOST_DIR:-/opt/aris/backups}:/backups
+      - /var/run/docker.sock:/var/run/docker.sock
+    depends_on: { migrate: { condition: service_completed_successfully } }
+    networks: [backend]
+
+  proxy:
+    <<: *service
+    image: aris-web:${ARIS_VERSION:-dev}
+    cap_add: [NET_BIND_SERVICE]
+    environment:
+      ARIS_SITE_ADDRESS: ${ARIS_SITE_ADDRESS:?}
+    ports:
+      - "${ARIS_HTTP_PORT:-80}:80"
+      - "${ARIS_HTTPS_PORT:-443}:443"
+    volumes: ["caddy-data:/data", "caddy-config:/config"]
+    depends_on: [api, channels]
+    networks: [edge]
+
+networks:
+  edge:
+    ipam: { config: [{ subnet: "${ARIS_SUBNET_PREFIX:-10.213.17}.0/26" }] }
+  backend:
+    ipam: { config: [{ subnet: "${ARIS_SUBNET_PREFIX:-10.213.17}.64/26" }] }
+  # Chỉ runtime và aris-egress (do runtime tạo) ở đây: máy bot gọi về runtime qua egress.
+  hub:
+    name: ${ARIS_HUB_NETWORK:-aris-hub}
+    ipam: { config: [{ subnet: "${ARIS_SUBNET_PREFIX:-10.213.17}.128/26" }] }
+
+volumes:
+  postgres-data:
+  runtime-data:
+  caddy-data:
+  caddy-config:

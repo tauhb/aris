@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# openssl giả: chỉ trả lời chữ ký đúng hay sai.
+[ ! -e /tmp/chu-ky-sai ]

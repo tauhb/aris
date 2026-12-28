@@ -1,0 +1,136 @@
+/* Bổ sung cho bản vẽ: token light, trang đăng nhập, form, panel sửa bot, khung chat rỗng. */
+
+.auth { min-height: 100svh; display: grid; place-items: center; padding: 24px 16px; background: var(--frame); }
+.auth-card { width: min(400px, 100%); display: grid; gap: 18px; padding: 32px 28px; border: 1px solid var(--border); border-radius: var(--r-block); background: var(--sheet-bg); }
+.auth-card .brand-row { display: flex; align-items: center; gap: 10px; }
+.auth-card .brand-row .word { font-size: 17px; font-weight: 600; }
+.auth-card h1 { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; line-height: 28px; }
+.auth-card .sub { color: var(--muted); }
+.field { display: grid; gap: 8px; }
+.field label { font-weight: 500; }
+/* Ô chọn chưa có màu riêng: không dùng màu xanh mặc định của trình duyệt. */
+:where(input[type="checkbox"], input[type="radio"]) { accent-color: var(--text); }
+.field input, .field textarea, .field select {
+  height: 40px; padding: 0 14px; border-radius: var(--r-control); border: 1px solid var(--control);
+  background: var(--ground); color: var(--text); font: inherit;
+}
+/* GĐ 7 P1 (dọn sót 7A): ô chọn trong form cùng lề chữ trái với ô nhập — bỏ giao diện hệ thống (có lề trong riêng), mũi tên vẽ bằng nền như .cmp-botrow select. */
+:is(.field, .rt-f, .sc-f, .src-auth) select:not([multiple]) { appearance: none; -webkit-appearance: none; padding-right: 32px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23949494' stroke-width='1.6' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; }
+.field textarea { height: auto; min-height: 120px; padding: 10px 14px; line-height: 20px; resize: vertical; }
+.field .hint { color: var(--faint); font-size: var(--fs-small); }
+.form-error { color: var(--negative); }
+.auth-card .switch-link { color: var(--muted); }
+.auth-card .switch-link a { color: var(--text); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+.btn-primary.full { width: 100%; justify-content: center; height: 40px; }
+
+.empty-chat { margin: auto; max-width: 420px; text-align: center; display: grid; gap: 10px; justify-items: center; color: var(--muted); }
+.empty-chat .mascot { width: 56px; height: 56px; }
+.empty-chat h2 { color: var(--text); font-size: var(--fs-section); font-weight: 600; }
+.missing-bot { display: grid; place-content: center; justify-items: center; gap: 10px; text-align: center; padding: 0 24px; }
+.missing-bot-icon { width: 56px; height: 56px; border-radius: var(--r-block); background: var(--raised); display: grid; place-items: center; color: var(--muted); }
+.missing-bot-icon .i { width: 26px; height: 26px; }
+.missing-bot h2 { margin-top: 6px; font-size: var(--fs-section); font-weight: 600; }
+.missing-bot p { max-width: 380px; margin: 0; color: var(--muted); }
+.missing-bot .btn-primary { margin-top: 8px; }
+.msg { white-space: pre-wrap; overflow-wrap: anywhere; }
+.msg :is(table, pre) { overflow-wrap: normal; }
+.msg.draft { color: var(--muted); }
+.typing { justify-self: start; color: var(--faint); font-size: 13px; }
+.run-error { justify-self: start; color: var(--negative); font-size: 13px; }
+.run-error.act { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: var(--r-card); background: var(--pill-warning-bg); color: var(--pill-warning-ink); }
+.run-error.act span { flex: 1; }
+.agent-step { margin: 0; justify-self: start; max-width: 100%; color: var(--muted); font-size: 13px; line-height: 18px; overflow-wrap: anywhere; }
+.mascot-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; }
+.mascot-grid button { display: grid; place-items: center; height: 36px; border: 0; border-radius: var(--r-control); background: transparent; cursor: pointer; }
+.mascot-grid button[aria-pressed="true"] { background: transparent; box-shadow: inset 0 0 0 2px var(--text); }
+.mascot-grid .mascot { width: 24px; height: 24px; }
+.saved { color: var(--faint); font-size: var(--fs-small); }
+/* Luồng trống: căn khung chào vào giữa vùng chat. */
+.transcript:has(> .empty-chat) { display: grid; place-items: center; }
+/* Ô nhập trong panel không tràn mép; nút chính vừa chữ như bản vẽ. */
+.panel .field input, .panel .field select, .panel .field textarea { width: 100%; min-width: 0; box-sizing: border-box; }
+.panel .block { min-width: 0; }
+.block > .btn-primary, .block > .ghost { justify-self: start; }
+.panel .block { grid-template-columns: minmax(0, 1fr); }
+.mascot-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+.mascot-grid button { min-width: 0; }
+.settings-overlay { position: fixed; inset: 0; background: var(--scrim-strong); display: grid; place-items: center; padding: 16px; z-index: 20; }
+.settings { width: min(960px, 100%); height: min(680px, 100%); display: grid; grid-template-columns: 200px minmax(0, 1fr); background: var(--ground); border-radius: var(--r-block); overflow: hidden; box-shadow: var(--shadow-dialog); }
+.settings-nav { display: grid; align-content: start; gap: 2px; padding: 16px 10px; border-right: 1px solid var(--border); }
+.settings-nav button { display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 12px; border: 0; border-radius: var(--r-control); background: transparent; color: var(--nav-idle); text-align: left; cursor: pointer; }
+.settings-nav button[aria-current="page"] { color: var(--text); background: var(--active); }
+.settings-nav .i { color: var(--faint); }
+.settings-nav button[aria-current="page"] .i { color: var(--text); }
+.settings-top { display: none; }
+.settings-body { position: relative; overflow: auto; padding: 22px 28px; display: grid; align-content: start; gap: var(--gap); }
+.settings-body h2 { font-size: var(--fs-title); font-weight: 600; margin-bottom: 8px; }
+.settings-body section { display: grid; gap: var(--gap); }
+/* Khối con không đẩy cột rộng hơn màn (ô chọn dài, dòng không ngắt). */
+.settings-body > *, .settings-body section > * { min-width: 0; }
+.settings-close { position: absolute; top: 14px; right: 14px; }
+/* Menu nền --raised trong Cài đặt và Kết nối: mục đang trỏ dùng --menu-hover, chữ mờ đổi thành chữ phụ. */
+:is(.settings, .kn, .plg-block, .plg-dlg) .menu { --faint: var(--muted); }
+:is(.settings, .kn, .plg-block, .plg-dlg) .menu button:hover:not([aria-disabled="true"], .ch-menu-off) { background: var(--menu-hover); }
+.prov-list > .prov-row:hover, .kn-card .plg-row:hover { --faint: var(--muted); }
+
+/* Điện thoại: Cài đặt, đăng nhập/bắt đầu toàn màn; vùng bấm từ 44px trong các màn này, Kết nối và plugin. */
+@media (max-width: 767px) {
+  :is(.auth-card, .settings, .kn, .plg-block, .plg-dlg) :is(button:not(.switch, .bc-switch, .cmp-sw, .sw, .ch-ava-x), select, textarea, summary, input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], .switch), [role="menuitem"]) { min-height: 44px; }
+  :is(.auth-card, .settings, .kn, .plg-block, .plg-dlg) :is(.icon-btn, .kn-act, .kn-btn, .ws-arrow, .ch-ava-add, .seg button) { min-width: 44px; }
+  :is(.settings, .kn, .plg-block, .plg-dlg) :is(.kn-search, .voice-find, .search-field, .oc-input) { min-height: 46px; }
+  :is(.settings, .kn, .plg-block, .plg-dlg) input[type="color"] { width: 44px; height: 44px; }
+  :is(.auth-card, .settings, .kn, .plg-block, .plg-dlg) label:has(> input:is([type="checkbox"]:not(.switch), [type="radio"])) { min-height: 44px; }
+  :is(.auth-card, .settings, .kn, .plg-block, .plg-dlg) :is(a.ghost, a.kn-btn, a.cmp-btn, a.btn-primary, a.btn-secondary) { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; }
+  :is(.auth-card, .settings, .kn, .plg-block, .plg-dlg) :is(.switch-link a, .ak-doc, .ch-manifest, .nt-hint a, a.text-act) { position: relative; }
+  :is(.auth-card, .settings, .kn, .plg-block, .plg-dlg) :is(.switch-link a, .ak-doc, .ch-manifest, .nt-hint a, a.text-act)::after { content: ""; position: absolute; inset: -12px -4px; }
+  :is(.settings, .kn, .plg-block, .plg-dlg) .switch::before { content: ""; position: absolute; inset: -12px -5px; }
+  :is(.settings, .kn, .plg-block, .plg-dlg) .bc-switch::before { content: ""; position: absolute; inset: -12px -5px; }
+  .settings .cmp-sw::before { content: ""; position: absolute; inset: -10px -2px; }
+  /* Nút chữ nằm giữa câu: giữ chiều cao dòng, nới vùng bấm bằng lớp trong suốt. */
+  .st-head .sum .text-act { position: relative; min-height: 0; padding-block: 0; }
+  .st-head .sum .text-act::after { content: ""; position: absolute; inset: -14px -4px; }
+  .settings .ch-ava-x::before { content: ""; position: absolute; inset: -8px; }
+}
+
+@media (max-width: 767px) {
+  .settings-overlay { padding: 0; }
+  /* Hộp nhỏ dùng chung lớp phủ (mời thành viên, chia sẻ, xoá bot): chừa lề hai bên. */
+  .settings-overlay:not(:has(> .settings)) { padding: 16px; }
+  .settings { width: 100%; height: 100%; border-radius: 0; grid-template-columns: 1fr; grid-template-rows: auto auto minmax(0, 1fr); }
+  .settings-top { display: flex; align-items: center; gap: 4px; height: 48px; padding: 0 8px; border-bottom: 1px solid var(--border); }
+  .settings-top-t { font-size: var(--fs-section); font-weight: 600; }
+  .settings-close { display: none; }
+  .settings-nav .i { display: none; }
+  .auth { padding: 0; place-items: stretch; background: var(--sheet-bg); }
+  .auth > .auth-card { width: 100%; align-content: center; border: 0; border-radius: 0; padding: 24px 16px; }
+  .auth > .auth-card.wide { align-content: start; }
+  .settings-nav { grid-auto-flow: column; grid-auto-columns: max-content; gap: 4px; padding: 12px 56px 12px 12px; border-right: 0; border-bottom: 1px solid var(--border); overflow-x: auto; }
+  /* Gạch dưới đi theo mục đang chọn (aria-current), không theo nút đang có focus. */
+  .settings-nav button { border-radius: 0; background: transparent; }
+  .settings-nav button[aria-current="page"] { background: transparent; box-shadow: inset 0 -2px 0 var(--text); }
+  .settings-nav button:focus-visible { outline-offset: -2px; }
+  .settings-body { padding: 18px 16px; }
+  .settings-close { top: 10px; }
+}
+
+/* Khối mã bản sáng: github-dark.css (Markdown.tsx) chỉ hợp nền tối; ghi đè màu chữ cho nền sáng, mọi màu ≥ 4.5:1. */
+:root[data-theme="light"] .md figure.code .hljs { color: var(--code-ink); }
+:root[data-theme="light"] .md figure.code :is(.hljs-keyword, .hljs-doctag, .hljs-template-tag, .hljs-template-variable, .hljs-type, .hljs-variable.language_) { color: var(--code-keyword); }
+:root[data-theme="light"] .md figure.code :is(.hljs-title, .hljs-title.class_, .hljs-title.function_) { color: var(--code-title); }
+:root[data-theme="light"] .md figure.code :is(.hljs-attr, .hljs-attribute, .hljs-literal, .hljs-meta, .hljs-number, .hljs-operator, .hljs-variable, .hljs-selector-attr, .hljs-selector-class, .hljs-selector-id) { color: var(--code-attr); }
+:root[data-theme="light"] .md figure.code :is(.hljs-regexp, .hljs-string, .hljs-meta .hljs-string) { color: var(--code-string); }
+:root[data-theme="light"] .md figure.code :is(.hljs-built_in, .hljs-symbol) { color: var(--code-builtin); }
+:root[data-theme="light"] .md figure.code :is(.hljs-comment, .hljs-code, .hljs-formula) { color: var(--code-comment); }
+:root[data-theme="light"] .md figure.code :is(.hljs-name, .hljs-quote, .hljs-selector-tag, .hljs-selector-pseudo) { color: var(--code-tag); }
+/* hết khối mã bản sáng */
+
+.desktop-update { height: 36px; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 13px; color: var(--muted); border-radius: var(--r-block); background: var(--sheet-bg); }
+.desktop-update a { color: var(--text); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+.desktop-app { display: grid; gap: 12px; }
+.desktop-dl { display: flex; flex-wrap: wrap; gap: 8px; }
+a.ghost { text-decoration: none; }
+/* Dải bản mới: hàng riêng phía trên tấm khung, dải icon trải hết chiều cao. */
+.app:has(> .desktop-update) { grid-template-rows: auto minmax(0, 1fr); }
+.app:has(> .desktop-update) > .rail { grid-row: 1 / 3; }
+.app > .desktop-update { grid-column: 2; grid-row: 1; }
+.app:has(> .desktop-update) > .shell-sheet { grid-row: 2; }

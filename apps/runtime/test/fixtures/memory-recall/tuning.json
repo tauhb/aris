@@ -1,0 +1,2065 @@
+{
+ "today": "2026-12-20",
+ "bot": [
+  {
+   "id": "1000",
+   "text": "Cô Hạnh Vũ niềng răng mắc cài sứ, tái khám thứ Bảy tuần đầu mỗi tháng",
+   "at": "2026-09-01T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "163z",
+   "text": "Cô Hạnh Vũ trả góp phí niềng 12 kỳ, còn lại 7 kỳ",
+   "at": "2026-09-14T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "1c7y",
+   "text": "Cô Hạnh Vũ dị ứng thuốc tê có adrenaline, đã ghi đỏ trên hồ sơ",
+   "at": "2026-09-27T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "1ibx",
+   "text": "Cô Hạnh Vũ muốn nhận nhắc lịch qua Zalo, không gọi giờ hành chính",
+   "at": "2026-10-10T00:00:00.000Z",
+   "by": "user:u1"
+  },
+  {
+   "id": "1ofw",
+   "text": "Anh Đức Phạm cấy hai trụ implant hàm dưới, chờ tích hợp 4 tháng",
+   "at": "2026-10-23T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "1ujv",
+   "text": "Anh Đức Phạm bị tiểu đường, cần đo đường huyết trước mọi thủ thuật",
+   "at": "2026-11-05T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "20nu",
+   "text": "Anh Đức Phạm yêu cầu hoá đơn đỏ đứng tên công ty vận tải của anh",
+   "at": "2026-11-18T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "26rt",
+   "text": "Anh Đức Phạm hay đến trễ nên xếp ca cuối buổi sáng",
+   "at": "2026-09-07T00:00:00.000Z",
+   "by": "bot:b1",
+   "exp": "2026-12-01"
+  },
+  {
+   "id": "2cvs",
+   "text": "Bé Na con chị Loan sợ tiếng khoan, cần bác sĩ Trâm khám",
+   "at": "2026-09-20T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "2izr",
+   "text": "Chị Loan đăng ký gói chăm sóc răng cho cả nhà bốn người",
+   "at": "2026-10-03T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "2p3q",
+   "text": "Chị Loan phàn nàn bãi giữ xe cơ sở Bình Thạnh quá chật",
+   "at": "2026-10-16T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "2v7p",
+   "text": "Bé Na trám hai răng sữa, hẹn kiểm tra lại sau sáu tháng",
+   "at": "2026-10-29T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "31bo",
+   "text": "Ông Tư Lành làm hàm giả tháo lắp, chỉnh khớp cắn hai lần",
+   "at": "2026-11-11T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "37fn",
+   "text": "Ông Tư Lành nghe kém, nhắn con gái tên Thuỷ khi đổi lịch",
+   "at": "2026-12-10T03:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "3djm",
+   "text": "Ông Tư Lành được giảm 15% vì là người cao tuổi",
+   "at": "2026-09-13T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "3jnl",
+   "text": "Ông Tư Lành hẹn thử khung hàm vào chiều thứ Tư",
+   "at": "2026-09-26T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "3prk",
+   "text": "Chị Mai Trịnh tẩy trắng răng, ê buốt kéo dài ba ngày",
+   "at": "2026-10-09T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "3vvj",
+   "text": "Chị Mai Trịnh muốn dán sứ sáu răng cửa trước đám cưới",
+   "at": "2026-10-22T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "41zi",
+   "text": "Chị Mai Trịnh đặt cọc 8 triệu cho veneer, chưa chốt màu",
+   "at": "2026-11-04T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "483h",
+   "text": "Chị Mai Trịnh thích tông trắng tự nhiên, không lấy màu quá sáng",
+   "at": "2026-11-17T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "4e7g",
+   "text": "Anh Khôi Đặng nhổ răng khôn số 38, cắt chỉ sau bảy ngày",
+   "at": "2026-09-06T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "4kbf",
+   "text": "Anh Khôi Đặng dùng bảo hiểm Liên Việt, cần phiếu chỉ định có dấu",
+   "at": "2026-09-19T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "4qfe",
+   "text": "Anh Khôi Đặng còn nợ 1,2 triệu tiền chụp phim",
+   "at": "2026-10-02T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "4wjd",
+   "text": "Anh Khôi Đặng chỉ rảnh sau 18 giờ",
+   "at": "2026-10-15T00:00:00.000Z",
+   "by": "user:u1"
+  },
+  {
+   "id": "52nc",
+   "text": "Bà Sáu Ngọc điều trị nha chu, cạo vôi mỗi ba tháng",
+   "at": "2026-10-28T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "58rb",
+   "text": "Bà Sáu Ngọc đang uống thuốc chống đông, hỏi bác sĩ tim trước khi nhổ",
+   "at": "2026-11-10T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "5eva",
+   "text": "Bà Sáu Ngọc thích được bác sĩ Quân trực tiếp làm",
+   "at": "2026-11-23T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "5kz9",
+   "text": "Bà Sáu Ngọc đổi số điện thoại mới đuôi 4471",
+   "at": "2026-09-12T00:00:00.000Z",
+   "by": "bot:b1",
+   "exp": "2026-12-01"
+  },
+  {
+   "id": "5r38",
+   "text": "Lab Phương Nam nhận làm mão zirconia, giao sau năm ngày",
+   "at": "2026-09-25T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "5x77",
+   "text": "Lab Phương Nam làm sai màu mão của anh Bảo, đã nhận làm lại miễn phí",
+   "at": "2026-10-08T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "63b6",
+   "text": "Lab Phương Nam đối soát công nợ vào ngày 25 hằng tháng",
+   "at": "2026-10-21T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "69f5",
+   "text": "Lab Phương Nam liên hệ anh Tín, chỉ nghe máy buổi sáng",
+   "at": "2026-11-03T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "6fj4",
+   "text": "Lab Vạn Phúc làm khay niềng trong suốt, giá 2,4 triệu mỗi bộ",
+   "at": "2026-11-16T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "6ln3",
+   "text": "Lab Vạn Phúc hay trễ hàng khay niềng vào dịp cuối tháng",
+   "at": "2026-12-08T03:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "6rr2",
+   "text": "Lab Vạn Phúc cần gửi file scan định dạng STL",
+   "at": "2026-09-18T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "6xv1",
+   "text": "Lab Vạn Phúc đang chờ ký lại hợp đồng nguyên tắc",
+   "at": "2026-10-01T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "73z0",
+   "text": "Công ty Tân Á cung cấp găng tay, đặt tối thiểu 50 hộp",
+   "at": "2026-10-14T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "7a2z",
+   "text": "Công ty Tân Á tăng giá khẩu trang y tế 6% từ đợt này",
+   "at": "2026-10-27T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "7g6y",
+   "text": "Công ty Tân Á giao hàng cơ sở Gò Vấp vào sáng thứ Hai",
+   "at": "2026-11-09T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "7max",
+   "text": "Công ty Tân Á cho công nợ 30 ngày",
+   "at": "2026-11-22T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "7sew",
+   "text": "Hãng Medix bảo trì ghế nha số 3 bị rò hơi",
+   "at": "2026-09-11T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "7yiv",
+   "text": "Hãng Medix báo giá thay đèn trám mới 4,5 triệu",
+   "at": "2026-09-24T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "84mu",
+   "text": "Kỹ thuật viên Medix tên Sơn, gọi trước một ngày",
+   "at": "2026-10-07T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "8aqt",
+   "text": "Máy X-quang cơ sở Gò Vấp hiệu chuẩn lại vào tháng Ba",
+   "at": "2026-10-20T00:00:00.000Z",
+   "by": "user:u1"
+  },
+  {
+   "id": "8gus",
+   "text": "Nồi hấp tiệt trùng số 2 thay gioăng cửa hôm 12/10",
+   "at": "2026-11-02T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "8myr",
+   "text": "Máy nén khí kêu to, chị Vy đề xuất chuyển ra ban công",
+   "at": "2026-11-15T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "8t2q",
+   "text": "Máy scan trong miệng chỉ còn một đầu chụp dùng được",
+   "at": "2026-09-04T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "8z6p",
+   "text": "Tủ lạnh vật liệu trám phải giữ dưới 8 độ",
+   "at": "2026-09-17T00:00:00.000Z",
+   "by": "bot:b1",
+   "exp": "2026-12-01"
+  },
+  {
+   "id": "95ao",
+   "text": "Anh Bảo làm cầu răng ba đơn vị, đã mài cùi",
+   "at": "2026-09-30T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "9ben",
+   "text": "Anh Bảo đi công tác Đà Nẵng, hoãn gắn cầu sang giữa tháng",
+   "at": "2026-10-13T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "9him",
+   "text": "Anh Bảo giới thiệu thêm hai đồng nghiệp đến khám",
+   "at": "2026-10-26T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "9nml",
+   "text": "Anh Bảo muốn thanh toán bằng chuyển khoản tách hai đợt",
+   "at": "2026-11-08T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "9tqk",
+   "text": "Chị Uyên đang mang thai, không chụp phim cho tới khi sinh",
+   "at": "2026-11-21T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "9zuj",
+   "text": "Chị Uyên viêm lợi thai kỳ, dặn dùng bàn chải lông mềm",
+   "at": "2026-12-17T03:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "a5yi",
+   "text": "Chị Uyên hỏi về trám răng thẩm mỹ sau sinh",
+   "at": "2026-09-23T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "ac2h",
+   "text": "Chị Uyên chuyển nhà về quận 7, muốn đổi sang cơ sở gần hơn",
+   "at": "2026-10-06T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "ai6g",
+   "text": "Cậu Tín Lê học sinh lớp 9, niềng kim loại, mẹ đứng tên thanh toán",
+   "at": "2026-10-19T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "aoaf",
+   "text": "Cậu Tín Lê bong mắc cài răng số 4 hai lần",
+   "at": "2026-11-01T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "auee",
+   "text": "Mẹ cậu Tín Lê xin lịch cuối tuần vì con học cả ngày",
+   "at": "2026-11-14T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "b0id",
+   "text": "Cậu Tín Lê quên đeo thun liên hàm, bác sĩ đã nhắc",
+   "at": "2026-09-03T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "b6mc",
+   "text": "Cô giáo Diệp bọc sứ răng hàm sau khi lấy tuỷ",
+   "at": "2026-09-16T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "bcqb",
+   "text": "Cô giáo Diệp còn đau khi nhai, hẹn chụp phim kiểm tra",
+   "at": "2026-09-29T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "biua",
+   "text": "Cô giáo Diệp chỉ đến được trong kỳ nghỉ hè hoặc Chủ nhật",
+   "at": "2026-10-12T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "boy9",
+   "text": "Cô giáo Diệp đề nghị xuất biên lai để nộp công đoàn trường",
+   "at": "2026-10-25T00:00:00.000Z",
+   "by": "user:u1"
+  },
+  {
+   "id": "bv28",
+   "text": "Anh Hoàng Kha mất răng cửa do ngã xe, làm răng tạm",
+   "at": "2026-11-07T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "c167",
+   "text": "Anh Hoàng Kha cần ghép xương trước khi cấy trụ",
+   "at": "2026-11-20T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "c7a6",
+   "text": "Anh Hoàng Kha hỏi trả góp qua thẻ tín dụng",
+   "at": "2026-09-09T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "cde5",
+   "text": "Anh Hoàng Kha hút thuốc, bác sĩ yêu cầu ngưng hai tuần",
+   "at": "2026-09-22T00:00:00.000Z",
+   "by": "bot:b1",
+   "exp": "2026-12-01"
+  },
+  {
+   "id": "cji4",
+   "text": "Chị Ngân quản lý nhân sự Cty Sợi Việt đặt khám răng định kỳ cho 120 công nhân",
+   "at": "2026-10-05T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "cpm3",
+   "text": "Đợt khám công nhân Sợi Việt chia bốn buổi thứ Bảy",
+   "at": "2026-10-18T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "cvq2",
+   "text": "Cty Sợi Việt trả phí sau khi nhận đủ phiếu khám",
+   "at": "2026-10-31T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "d1u1",
+   "text": "Chị Ngân muốn báo cáo tổng hợp tỉ lệ sâu răng theo xưởng",
+   "at": "2026-11-13T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "d7y0",
+   "text": "Trường Mầm non Hoa Sữa xin buổi dạy đánh răng cho lớp lá",
+   "at": "2026-09-02T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "de1z",
+   "text": "Trường Hoa Sữa cần mang theo 80 bộ bàn chải tặng bé",
+   "at": "2026-12-15T03:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "dk5y",
+   "text": "Cô hiệu phó Hoa Sữa tên Yến là đầu mối liên hệ",
+   "at": "2026-09-28T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "dq9x",
+   "text": "Buổi ở Hoa Sữa dời sang sau Tết dương lịch",
+   "at": "2026-10-11T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "dwdw",
+   "text": "Bác sĩ Trâm nghỉ sinh từ tháng Hai, bàn giao ca trẻ em cho bác sĩ Lâm",
+   "at": "2026-10-24T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "e2hv",
+   "text": "Bác sĩ Quân đi hội thảo implant ở Hà Nội ngày 8 đến 10",
+   "at": "2026-11-06T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "e8lu",
+   "text": "Bác sĩ Lâm không nhận ca nhổ răng khôn mọc ngầm",
+   "at": "2026-11-19T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "eept",
+   "text": "Bác sĩ Hiếu trực cấp cứu tối thứ Sáu",
+   "at": "2026-09-08T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "ekts",
+   "text": "Phụ tá Vy xin đổi ca sáng thứ Ba cho chị Hồng",
+   "at": "2026-09-21T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "eqxr",
+   "text": "Phụ tá Khang đang thử việc, chưa được lấy dấu một mình",
+   "at": "2026-10-04T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "ex1q",
+   "text": "Lễ tân Hồng phụ trách gọi xác nhận lịch ngày hôm sau",
+   "at": "2026-10-17T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "f35p",
+   "text": "Kế toán Phượng chốt doanh thu ca tối trước 21 giờ",
+   "at": "2026-10-30T00:00:00.000Z",
+   "by": "user:u1"
+  },
+  {
+   "id": "f99o",
+   "text": "Anh chủ muốn báo cáo lịch trống gửi mỗi sáng thứ Hai",
+   "at": "2026-11-12T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "ffdn",
+   "text": "Soạn tin nhắc tái khám thì xưng phòng khám, không xưng bot",
+   "at": "2026-09-01T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "flhm",
+   "text": "Khi khách huỷ lịch phải hỏi lý do và đề xuất giờ khác",
+   "at": "2026-09-14T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "frll",
+   "text": "Danh sách khách chờ ghế trống lưu trong bảng Chờ lịch",
+   "at": "2026-09-27T00:00:00.000Z",
+   "by": "bot:b1",
+   "exp": "2026-12-01"
+  },
+  {
+   "id": "fxpk",
+   "text": "Đã gửi báo giá niềng trong suốt cho gia đình anh Phong",
+   "at": "2026-10-10T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "g3tj",
+   "text": "Anh Phong so giá với phòng khám khác, cần gọi lại tư vấn",
+   "at": "2026-10-23T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "g9xi",
+   "text": "Vợ anh Phong muốn làm cùng đợt để được giảm",
+   "at": "2026-11-05T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "gg1h",
+   "text": "Anh Phong hẹn trả lời trước ngày 28",
+   "at": "2026-11-18T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "gm5g",
+   "text": "Chị Thảo khiếu nại bị tính hai lần tiền cạo vôi, đã hoàn 300 nghìn",
+   "at": "2026-09-07T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "gs9f",
+   "text": "Chị Thảo đánh giá một sao trên Google, quản lý đã gọi xin lỗi",
+   "at": "2026-12-13T03:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "gyde",
+   "text": "Chị Thảo được tặng một lần tẩy trắng để bù",
+   "at": "2026-10-03T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "h4hd",
+   "text": "Chị Thảo yêu cầu không bác sĩ thực tập nào làm cho mình",
+   "at": "2026-10-16T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "halc",
+   "text": "Chú Bảy Thành cấy implant toàn hàm, đã đóng đợt một 60 triệu",
+   "at": "2026-10-29T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "hgpb",
+   "text": "Chú Bảy Thành ở Long An, gom thủ thuật vào một ngày",
+   "at": "2026-11-11T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "hmta",
+   "text": "Chú Bảy Thành sưng nhẹ sau cấy, kê thêm kháng sinh",
+   "at": "2026-11-24T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "hsx9",
+   "text": "Con trai chú Bảy Thành ở Úc hỏi hồ sơ qua email",
+   "at": "2026-09-13T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "hz18",
+   "text": "Chị Kim Oanh đeo hàm duy trì, làm mất một lần",
+   "at": "2026-09-26T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "i557",
+   "text": "Chị Kim Oanh hỏi giá làm lại hàm duy trì trong",
+   "at": "2026-10-09T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "ib96",
+   "text": "Chị Kim Oanh muốn đổi giờ sang buổi trưa",
+   "at": "2026-10-22T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "ihd5",
+   "text": "Chị Kim Oanh bị khớp thái dương hàm, chuyển khám chuyên khoa",
+   "at": "2026-11-04T00:00:00.000Z",
+   "by": "user:u1"
+  },
+  {
+   "id": "inh4",
+   "text": "Anh Vinh Trần lấy tuỷ răng 26, còn một buổi trám bít",
+   "at": "2026-11-17T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "itl3",
+   "text": "Anh Vinh Trần bỏ hẹn hai lần liên tiếp",
+   "at": "2026-09-06T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "izp2",
+   "text": "Anh Vinh Trần phản ánh chờ quá 40 phút",
+   "at": "2026-09-19T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "j5t1",
+   "text": "Anh Vinh Trần xin chuyển hồ sơ sang cơ sở Gò Vấp",
+   "at": "2026-10-02T00:00:00.000Z",
+   "by": "bot:b1",
+   "exp": "2026-12-01"
+  },
+  {
+   "id": "jbx0",
+   "text": "Nhà thuốc Tâm An giao thuốc giảm đau theo đơn gộp",
+   "at": "2026-10-15T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "ji0z",
+   "text": "Nhà thuốc Tâm An báo hết nước súc miệng chlorhexidine",
+   "at": "2026-10-28T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "jo4y",
+   "text": "Công ty rác y tế Môi Trường Xanh thu gom thứ Ba và thứ Năm",
+   "at": "2026-11-10T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "ju8x",
+   "text": "Giấy tờ bàn giao rác y tế cất ở tủ hồ sơ tầng 2",
+   "at": "2026-11-23T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "k0cw",
+   "text": "Công ty giặt ủi Trắng Tinh làm mất năm khăn phẫu thuật",
+   "at": "2026-09-12T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "k6gv",
+   "text": "Giặt ủi Trắng Tinh tính tiền theo ký, chốt cuối tháng",
+   "at": "2026-12-11T03:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "kcku",
+   "text": "Phần mềm lịch hẹn hay lỗi khi hai người sửa cùng lúc",
+   "at": "2026-10-08T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "kiot",
+   "text": "Tổng đài nhắn tin còn khoảng 900 tin trong gói",
+   "at": "2026-10-21T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "koss",
+   "text": "Mật độ khách đông nhất là tối thứ Năm và sáng Chủ nhật",
+   "at": "2026-11-03T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "kuwr",
+   "text": "Mẫu phiếu đồng ý nhổ răng đã cập nhật bản mới",
+   "at": "2026-11-16T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "l10q",
+   "text": "Trang Facebook nhận nhiều câu hỏi về giá bọc sứ",
+   "at": "2026-09-05T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "l74p",
+   "text": "Bài đăng ưu đãi tẩy trắng cần bác sĩ Quân duyệt nội dung",
+   "at": "2026-09-18T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "ld8o",
+   "text": "Chiến dịch khám miễn phí cho tài xế công nghệ bàn lại sau",
+   "at": "2026-10-01T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "ljcn",
+   "text": "Đội thiết kế cần ảnh trước sau đã được khách đồng ý",
+   "at": "2026-10-14T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "lpgm",
+   "text": "Anh Lộc thợ điện hẹn thay dây ổ cắm phòng ghế 2",
+   "at": "2026-10-27T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "lvkl",
+   "text": "Hợp đồng thuê mặt bằng Gò Vấp còn đến hết năm 2028",
+   "at": "2026-11-09T00:00:00.000Z",
+   "by": "user:u1"
+  },
+  {
+   "id": "m1ok",
+   "text": "Chủ nhà cơ sở Bình Thạnh báo tăng tiền thuê 8% từ tháng Tư",
+   "at": "2026-11-22T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "m7sj",
+   "text": "Bảo vệ ca đêm xin ứng lương trước Tết",
+   "at": "2026-09-11T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "mdwi",
+   "text": "Đề xuất mua thêm ghế chờ cho khu lễ tân",
+   "at": "2026-09-24T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "mk0h",
+   "text": "Chị Hồng đề nghị in thẻ hẹn khổ nhỏ để bỏ ví",
+   "at": "2026-10-07T00:00:00.000Z",
+   "by": "bot:b1",
+   "exp": "2026-12-01"
+  },
+  {
+   "id": "mq4g",
+   "text": "Khách hay hỏi có làm việc ngày lễ 2/9 không",
+   "at": "2026-10-20T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "mw8f",
+   "text": "Sổ quỹ lệch 450 nghìn hôm thứ Sáu, chưa tìm ra",
+   "at": "2026-11-02T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "n2ce",
+   "text": "Máy POS ngân hàng Đông Đô mất kết nối buổi chiều",
+   "at": "2026-11-15T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "n8gd",
+   "text": "Ngân hàng Đông Đô đề nghị lắp thêm mã QR tĩnh",
+   "at": "2026-09-04T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "nekc",
+   "text": "Bảng giá in ngoài cửa còn ghi mức cũ",
+   "at": "2026-09-17T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "nkob",
+   "text": "Vòi nước phòng tiệt trùng rỉ, báo chủ nhà",
+   "at": "2026-12-09T03:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "nqsa",
+   "text": "Anh Phúc bên mạng đổi mật khẩu wifi khách mỗi quý",
+   "at": "2026-10-13T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "nww9",
+   "text": "Camera hành lang lưu hình được 14 ngày",
+   "at": "2026-10-26T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "o308",
+   "text": "Bình oxy dự phòng kiểm áp suất đầu tháng",
+   "at": "2026-11-08T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "o947",
+   "text": "Hộp thuốc cấp cứu thiếu một ống adrenaline, đã đặt bù",
+   "at": "2026-11-21T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "of86",
+   "text": "Vật liệu lấy dấu silicone còn ba hộp",
+   "at": "2026-09-10T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "olc5",
+   "text": "Chỉ khâu tự tiêu sắp cận hạn, dùng trước",
+   "at": "2026-09-23T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "org4",
+   "text": "Mũi khoan kim cương đặt thêm hai vỉ cỡ nhỏ",
+   "at": "2026-10-06T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "oxk3",
+   "text": "Thuốc tê Lidocaine nhập lô mới từ Tân Á",
+   "at": "2026-10-19T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "p3o2",
+   "text": "Composite màu A2 tiêu thụ nhanh nhất",
+   "at": "2026-11-01T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "p9s1",
+   "text": "Khăn choàng cổ cho khách còn một bịch",
+   "at": "2026-11-14T00:00:00.000Z",
+   "by": "user:u1"
+  },
+  {
+   "id": "pfw0",
+   "text": "Bác Hai Long hẹn lắp mão sứ sáng thứ Ba",
+   "at": "2026-09-03T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "plzz",
+   "text": "Bác Hai Long quên mang phim cũ, hẹn gửi qua Zalo",
+   "at": "2026-09-16T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "ps3y",
+   "text": "Cô Thu Cúc hỏi giá cạo vôi cho ba mẹ",
+   "at": "2026-09-29T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "py7x",
+   "text": "Cô Thu Cúc đổi sang lịch chiều thứ Năm",
+   "at": "2026-10-12T00:00:00.000Z",
+   "by": "bot:b1",
+   "exp": "2026-12-01"
+  },
+  {
+   "id": "q4bw",
+   "text": "Chị Diễm xin bản sao hồ sơ để đi nước ngoài",
+   "at": "2026-10-25T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "qafv",
+   "text": "Anh Sang hỏi làm răng giả trả góp được không",
+   "at": "2026-11-07T00:00:00.000Z",
+   "by": "bot:b1"
+  }
+ ],
+ "shared": [
+  {
+   "id": "qgju",
+   "text": "Giờ mở cửa: 8 giờ đến 20 giờ, Chủ nhật nghỉ lúc 17 giờ",
+   "at": "2026-09-01T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "qmnt",
+   "text": "Cơ sở chính ở đường Phan Đăng Lưu, quận Bình Thạnh",
+   "at": "2026-09-14T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "qsrs",
+   "text": "Cơ sở hai ở đường Quang Trung, quận Gò Vấp",
+   "at": "2026-09-27T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "qyvr",
+   "text": "Hotline đặt lịch chung cho hai cơ sở do lễ tân trực",
+   "at": "2026-10-10T00:00:00.000Z",
+   "by": "user:u1"
+  },
+  {
+   "id": "r4zq",
+   "text": "Giá cạo vôi đánh bóng là 300 nghìn một lần",
+   "at": "2026-10-23T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "rb3p",
+   "text": "Giá trám composite từ 350 đến 600 nghìn mỗi răng",
+   "at": "2026-11-05T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "rh7o",
+   "text": "Giá tẩy trắng tại ghế 2,5 triệu, máng tại nhà 1,2 triệu",
+   "at": "2026-11-18T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "rnbn",
+   "text": "Giá bọc mão zirconia 4,5 triệu một răng",
+   "at": "2026-09-07T00:00:00.000Z",
+   "by": "bot:b1",
+   "exp": "2026-12-01"
+  },
+  {
+   "id": "rtfm",
+   "text": "Giá niềng mắc cài kim loại trọn gói 32 triệu",
+   "at": "2026-09-20T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "rzjl",
+   "text": "Giá niềng trong suốt từ 65 triệu",
+   "at": "2026-10-03T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "s5nk",
+   "text": "Giá trụ implant Hàn Quốc 14 triệu, Thuỵ Sĩ 26 triệu",
+   "at": "2026-10-16T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "sbrj",
+   "text": "Giá nhổ răng khôn mọc lệch từ 1,5 đến 3 triệu",
+   "at": "2026-10-29T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "shvi",
+   "text": "Giá lấy tuỷ răng hàm 1,8 triệu chưa gồm mão",
+   "at": "2026-11-11T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "snzh",
+   "text": "Chụp phim toàn cảnh 200 nghìn, miễn phí nếu làm implant",
+   "at": "2026-12-10T03:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "su3g",
+   "text": "Khám và tư vấn lần đầu không thu phí",
+   "at": "2026-09-13T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "t07f",
+   "text": "Bảo hành mão sứ 7 năm, implant trụ 15 năm",
+   "at": "2026-09-26T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "t6be",
+   "text": "Bảo hành miếng trám 12 tháng nếu tái khám đúng hẹn",
+   "at": "2026-10-09T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "tcfd",
+   "text": "Không bảo hành khi khách tự ý chỉnh sửa ở nơi khác",
+   "at": "2026-10-22T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "tijc",
+   "text": "Khách huỷ lịch phẫu thuật dưới 24 giờ mất 30% tiền cọc",
+   "at": "2026-11-04T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "tonb",
+   "text": "Đặt cọc 30% cho mọi ca phục hình sứ",
+   "at": "2026-11-17T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "tura",
+   "text": "Hoàn cọc trong 7 ngày làm việc qua chuyển khoản",
+   "at": "2026-09-06T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "u0v9",
+   "text": "Trả góp 0% qua thẻ cho hoá đơn từ 10 triệu",
+   "at": "2026-09-19T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "u6z8",
+   "text": "Giảm 10% cho gia đình từ ba người trở lên",
+   "at": "2026-10-02T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "ud37",
+   "text": "Giảm 15% cho người trên 65 tuổi",
+   "at": "2026-10-15T00:00:00.000Z",
+   "by": "user:u1"
+  },
+  {
+   "id": "uj76",
+   "text": "Sinh viên xuất trình thẻ được giảm 8% cạo vôi",
+   "at": "2026-10-28T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "upb5",
+   "text": "Không cộng dồn hai chương trình giảm giá",
+   "at": "2026-11-10T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "uvf4",
+   "text": "Hoá đơn điện tử xuất trong ngày, sai thông tin sửa trong tuần",
+   "at": "2026-11-23T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "v1j3",
+   "text": "Chuyển khoản vào tài khoản công ty, không nhận tài khoản cá nhân",
+   "at": "2026-09-12T00:00:00.000Z",
+   "by": "bot:b1",
+   "exp": "2026-12-01"
+  },
+  {
+   "id": "v7n2",
+   "text": "Bảo lãnh trực tiếp với bảo hiểm Liên Việt và An Bình",
+   "at": "2026-09-25T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "vdr1",
+   "text": "Hồ sơ bảo hiểm cần đơn thuốc, phiếu chỉ định, hoá đơn",
+   "at": "2026-10-08T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "vjv0",
+   "text": "Ca phẫu thuật phải có phiếu đồng ý ký tay",
+   "at": "2026-10-21T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "vpyz",
+   "text": "Trẻ dưới 16 tuổi cần người giám hộ ký",
+   "at": "2026-11-03T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "vw2y",
+   "text": "Phụ nữ mang thai chỉ làm thủ thuật trong tam cá nguyệt giữa",
+   "at": "2026-11-16T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "w26x",
+   "text": "Khách có bệnh tim mạch phải có giấy của bác sĩ điều trị",
+   "at": "2026-12-08T03:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "w8aw",
+   "text": "Dụng cụ sau mỗi khách ngâm khử khuẩn rồi hấp 134 độ",
+   "at": "2026-09-18T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "weev",
+   "text": "Test chỉ thị nồi hấp ghi sổ đầu ngày",
+   "at": "2026-10-01T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "wkiu",
+   "text": "Rác sắc nhọn bỏ hộp vàng, đầy ba phần tư thì niêm phong",
+   "at": "2026-10-14T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "wqmt",
+   "text": "Bị kim đâm phải rửa, báo quản lý và xét nghiệm trong 2 giờ",
+   "at": "2026-10-27T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "wwqs",
+   "text": "Khách ngất: đặt nằm, đo huyết áp, gọi 115",
+   "at": "2026-11-09T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "x2ur",
+   "text": "Ảnh khách chỉ đăng khi có văn bản đồng ý",
+   "at": "2026-11-22T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "x8yq",
+   "text": "Không gửi phim X-quang qua nhóm chat nội bộ",
+   "at": "2026-09-11T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "xf2p",
+   "text": "Hồ sơ bệnh án giấy lưu tối thiểu 10 năm",
+   "at": "2026-09-24T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "xl6o",
+   "text": "Nhân viên mặc đồng phục xanh, thứ Bảy mặc áo phông công ty",
+   "at": "2026-10-07T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "xran",
+   "text": "Chấm công bằng vân tay, trễ quá 15 phút ghi nhận",
+   "at": "2026-10-20T00:00:00.000Z",
+   "by": "user:u1"
+  },
+  {
+   "id": "xxem",
+   "text": "Xin nghỉ phép báo trước 3 ngày, gửi quản lý cơ sở",
+   "at": "2026-11-02T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "y3il",
+   "text": "Nghỉ ốm gửi giấy khám trong vòng 2 ngày",
+   "at": "2026-11-15T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "y9mk",
+   "text": "Ngày phép năm 12 ngày, không dồn sang năm sau",
+   "at": "2026-09-04T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "yfqj",
+   "text": "Lương trả ngày 5 hằng tháng qua tài khoản",
+   "at": "2026-09-17T00:00:00.000Z",
+   "by": "bot:b1",
+   "exp": "2026-12-01"
+  },
+  {
+   "id": "ylui",
+   "text": "Thưởng doanh số tính trên tiền thực thu, chốt cuối tháng",
+   "at": "2026-09-30T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "yryh",
+   "text": "Hoa hồng giới thiệu nội bộ 200 nghìn mỗi khách implant",
+   "at": "2026-10-13T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "yy2g",
+   "text": "Thử việc hai tháng, hưởng 85% lương",
+   "at": "2026-10-26T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "z46f",
+   "text": "Trực lễ được tính 300% lương ngày",
+   "at": "2026-11-08T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "zaae",
+   "text": "Phụ cấp gửi xe 150 nghìn mỗi tháng",
+   "at": "2026-11-21T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "zged",
+   "text": "Đồng phục hỏng được cấp lại miễn phí mỗi năm một lần",
+   "at": "2026-12-17T03:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "zmic",
+   "text": "Họp toàn phòng khám sáng thứ Hai đầu tháng lúc 7 giờ 30",
+   "at": "2026-09-23T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "zsmb",
+   "text": "Họp giao ban bác sĩ chiều thứ Sáu bàn ca khó",
+   "at": "2026-10-06T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "zyqa",
+   "text": "Đào tạo tiệt trùng lại cho phụ tá mỗi quý",
+   "at": "2026-10-19T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "04u9",
+   "text": "Tiệc tất niên dự kiến tối 17/01 ở nhà hàng Bến Sông",
+   "at": "2026-11-01T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "0ay8",
+   "text": "Du lịch công ty tháng Sáu, đăng ký trước tháng Tư",
+   "at": "2026-11-14T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "0h27",
+   "text": "Nghỉ Tết âm lịch từ 29 tháng Chạp đến mùng 5",
+   "at": "2026-09-03T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "0n66",
+   "text": "Nghỉ tết dương lịch một ngày, có bác sĩ trực điện thoại",
+   "at": "2026-09-16T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "0ta5",
+   "text": "Quản lý cơ sở Bình Thạnh là chị Như",
+   "at": "2026-09-29T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "0ze4",
+   "text": "Quản lý cơ sở Gò Vấp là anh Toàn",
+   "at": "2026-10-12T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "15i3",
+   "text": "Giám đốc chuyên môn là bác sĩ Quân",
+   "at": "2026-10-25T00:00:00.000Z",
+   "by": "user:u1"
+  },
+  {
+   "id": "1bm2",
+   "text": "Người duyệt chi trên 5 triệu là anh chủ",
+   "at": "2026-11-07T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "1hq1",
+   "text": "Mua vật tư dưới 5 triệu quản lý cơ sở tự quyết",
+   "at": "2026-11-20T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "1nu0",
+   "text": "Đặt vật tư gom vào thứ Tư hằng tuần",
+   "at": "2026-09-09T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "1txz",
+   "text": "Kiểm kê kho ngày cuối tháng, hai người cùng đếm",
+   "at": "2026-09-22T00:00:00.000Z",
+   "by": "bot:b1",
+   "exp": "2026-12-01"
+  },
+  {
+   "id": "201y",
+   "text": "Vật tư cận hạn dưới 3 tháng phải dán nhãn đỏ",
+   "at": "2026-10-05T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "265x",
+   "text": "Nhà cung cấp mới cần hồ sơ công bố thiết bị y tế",
+   "at": "2026-10-18T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "2c9w",
+   "text": "Hợp đồng nhà cung cấp do kế toán Phượng lưu",
+   "at": "2026-10-31T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "2idv",
+   "text": "Thanh toán nhà cung cấp vào thứ Sáu tuần thứ hai và tư",
+   "at": "2026-11-13T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "2ohu",
+   "text": "Tạm ứng đi công tác quyết toán trong 5 ngày",
+   "at": "2026-09-02T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "2ult",
+   "text": "Tiền mặt cuối ngày quá 20 triệu phải nộp ngân hàng",
+   "at": "2026-12-15T03:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "30ps",
+   "text": "Khiếu nại phải phản hồi khách trong 24 giờ",
+   "at": "2026-09-28T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "36tr",
+   "text": "Đánh giá xấu trên mạng do quản lý trả lời, nhân viên không tự đáp",
+   "at": "2026-10-11T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "3cxq",
+   "text": "Khảo sát hài lòng gửi sau điều trị hai ngày",
+   "at": "2026-10-24T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "3j1p",
+   "text": "Tin nhắc lịch gửi trước một ngày và trước hai giờ",
+   "at": "2026-11-06T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "3p5o",
+   "text": "Nhắc tái khám cạo vôi sau sáu tháng",
+   "at": "2026-11-19T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "3v9n",
+   "text": "Sinh nhật khách gửi lời chúc kèm mã giảm 5%",
+   "at": "2026-09-08T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "41dm",
+   "text": "Giọng nhắn tin cho khách lịch sự, gọi anh chị",
+   "at": "2026-09-21T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "47hl",
+   "text": "Không hứa chắc kết quả điều trị trong tin nhắn",
+   "at": "2026-10-04T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "4dlk",
+   "text": "Quảng cáo dịch vụ nha khoa phải xin giấy xác nhận nội dung",
+   "at": "2026-10-17T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "4jpj",
+   "text": "Ngân sách quảng cáo tháng 25 triệu, chủ yếu Facebook",
+   "at": "2026-10-30T00:00:00.000Z",
+   "by": "user:u1"
+  },
+  {
+   "id": "4pti",
+   "text": "Logo dùng màu xanh biển, không đặt trên nền đỏ",
+   "at": "2026-11-12T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "4vxh",
+   "text": "Website cập nhật bảng giá mỗi đầu quý",
+   "at": "2026-09-01T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "521g",
+   "text": "Kênh đặt lịch gồm điện thoại, Zalo và form website",
+   "at": "2026-09-14T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "585f",
+   "text": "Mục tiêu năm 2027 mở thêm cơ sở thứ ba ở Thủ Đức",
+   "at": "2026-09-27T00:00:00.000Z",
+   "by": "bot:b1",
+   "exp": "2026-12-01"
+  },
+  {
+   "id": "5e9e",
+   "text": "Chỉ tiêu implant quý này là 45 trụ",
+   "at": "2026-10-10T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "5kdd",
+   "text": "Tỉ lệ khách quay lại quý trước đạt 58%",
+   "at": "2026-10-23T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "5qhc",
+   "text": "Doanh thu niềng chiếm khoảng một phần ba",
+   "at": "2026-11-05T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "5wlb",
+   "text": "Phòng tiệt trùng chỉ phụ tá được phân công mới vào",
+   "at": "2026-11-18T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "62pa",
+   "text": "Chìa khoá kho vật tư do quản lý cơ sở giữ",
+   "at": "2026-09-07T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "68t9",
+   "text": "Mất điện thì chạy máy phát, chìa ở phòng bảo vệ",
+   "at": "2026-12-13T03:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "6ex8",
+   "text": "Bình chữa cháy kiểm định vào tháng Năm",
+   "at": "2026-10-03T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "6l17",
+   "text": "Sự cố thang máy gọi ban quản lý toà nhà",
+   "at": "2026-10-16T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "6r56",
+   "text": "Máy lạnh vệ sinh định kỳ ba tháng một lần",
+   "at": "2026-10-29T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "6x95",
+   "text": "Nước uống cho khách đặt của Suối Mơ, giao thứ Hai",
+   "at": "2026-11-11T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "73d4",
+   "text": "Cây xanh sảnh chờ do bên Vườn Nhỏ chăm hai tuần một lần",
+   "at": "2026-11-24T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "79h3",
+   "text": "Văn phòng phẩm đặt chung một lần mỗi tháng",
+   "at": "2026-09-13T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "7fl2",
+   "text": "Máy in phiếu hẹn dùng giấy nhiệt khổ 80 mm",
+   "at": "2026-09-26T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "7lp1",
+   "text": "Mạng nội bộ tách riêng wifi khách",
+   "at": "2026-10-09T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "7rt0",
+   "text": "Mật khẩu phần mềm đổi khi có người nghỉ việc",
+   "at": "2026-10-22T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "7xwz",
+   "text": "Sao lưu dữ liệu bệnh án lúc 23 giờ mỗi đêm",
+   "at": "2026-11-04T00:00:00.000Z",
+   "by": "user:u1"
+  },
+  {
+   "id": "840y",
+   "text": "Email chung dùng để nhận hoá đơn đầu vào",
+   "at": "2026-11-17T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "8a4x",
+   "text": "Phiếu thu đánh số liên tục, huỷ phải ghi lý do",
+   "at": "2026-09-06T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "8g8w",
+   "text": "Bảng lịch trực dán ở phòng nghỉ và trong nhóm Zalo",
+   "at": "2026-09-19T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "8mcv",
+   "text": "Khách nước ngoài báo giá bằng tiền Việt, nhận thẻ quốc tế",
+   "at": "2026-10-02T00:00:00.000Z",
+   "by": "bot:b1",
+   "exp": "2026-12-01"
+  },
+  {
+   "id": "8sgu",
+   "text": "Bác sĩ cộng tác chỉ làm chỉnh nha vào thứ Năm",
+   "at": "2026-10-15T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "8ykt",
+   "text": "Ghế số 4 dành riêng cho trẻ em vào cuối tuần",
+   "at": "2026-10-28T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "94os",
+   "text": "Không nhận thủ thuật mới sau 19 giờ 30",
+   "at": "2026-11-10T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "9asr",
+   "text": "Ca implant xếp buổi sáng khi đủ hai phụ tá",
+   "at": "2026-11-23T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "9gwq",
+   "text": "Khách đến không hẹn được xếp nếu chờ được 30 phút",
+   "at": "2026-09-12T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "9n0p",
+   "text": "Trễ quá 20 phút thì dời lịch nếu ca sau đã đến",
+   "at": "2026-12-11T03:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "9t4o",
+   "text": "Đau cấp cứu được ưu tiên chen giữa hai ca",
+   "at": "2026-10-08T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "9z8n",
+   "text": "Sau nhổ răng gọi hỏi thăm trong buổi tối cùng ngày",
+   "at": "2026-10-21T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "a5cm",
+   "text": "Đơn thuốc chỉ bác sĩ kê, lễ tân không tư vấn thuốc",
+   "at": "2026-11-03T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "abgl",
+   "text": "Kháng sinh dự phòng theo phác đồ bác sĩ Quân duyệt",
+   "at": "2026-11-16T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "ahkk",
+   "text": "Phim chụp trả khách bản số qua Zalo khi được yêu cầu",
+   "at": "2026-09-05T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "anoj",
+   "text": "Chuyển hồ sơ giữa hai cơ sở qua phần mềm, không cầm tay",
+   "at": "2026-09-18T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "atsi",
+   "text": "Mã khách hàng gồm chữ viết tắt cơ sở và số thứ tự",
+   "at": "2026-10-01T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "azwh",
+   "text": "Thẻ thành viên bạc từ 20 triệu chi tiêu, vàng từ 60 triệu",
+   "at": "2026-10-14T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "b60g",
+   "text": "Điểm thưởng hết hiệu lực sau 24 tháng",
+   "at": "2026-10-27T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "bc4f",
+   "text": "Quà tặng khách implant là máy tăm nước",
+   "at": "2026-11-09T00:00:00.000Z",
+   "by": "user:u1"
+  },
+  {
+   "id": "bi8e",
+   "text": "Quà Tết cho đối tác chốt danh sách trước 10/01",
+   "at": "2026-11-22T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "bocd",
+   "text": "Đối tác doanh nghiệp được giảm 12% khám định kỳ",
+   "at": "2026-09-11T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "bugc",
+   "text": "Khám đoàn dưới 30 người thì mời khách đến phòng khám",
+   "at": "2026-09-24T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "c0kb",
+   "text": "Khám đoàn lưu động cần hai bác sĩ và ba phụ tá",
+   "at": "2026-10-07T00:00:00.000Z",
+   "by": "bot:b1",
+   "exp": "2026-12-01"
+  },
+  {
+   "id": "c6oa",
+   "text": "Xe đưa đoàn khám thuê của nhà xe Thành Công",
+   "at": "2026-10-20T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "ccs9",
+   "text": "Báo cáo doanh thu gửi anh chủ sáng thứ Hai",
+   "at": "2026-11-02T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "ciw8",
+   "text": "Báo cáo tồn kho gửi kèm đề xuất đặt hàng",
+   "at": "2026-11-15T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "cp07",
+   "text": "Biên bản sự cố viết trong ngày, lưu thư mục chung",
+   "at": "2026-09-04T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "cv46",
+   "text": "Góp ý ẩn danh bỏ vào hộp ở phòng nghỉ",
+   "at": "2026-09-17T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "d185",
+   "text": "Nội quy không ăn uống tại quầy lễ tân",
+   "at": "2026-12-09T03:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "d7c4",
+   "text": "Điện thoại cá nhân để chế độ im lặng trong phòng thủ thuật",
+   "at": "2026-10-13T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "ddg3",
+   "text": "Người mới nhận sổ tay và học quy trình trong tuần đầu",
+   "at": "2026-10-26T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "djk2",
+   "text": "Bàn giao ca ghi sổ, ký hai bên",
+   "at": "2026-11-08T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "dpo1",
+   "text": "Chìa khoá cửa cuốn có ba bản",
+   "at": "2026-11-21T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "dvs0",
+   "text": "Phòng nghỉ dọn theo lịch xoay vòng",
+   "at": "2026-09-10T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "e1vz",
+   "text": "Tủ đồ cá nhân mỗi người một ngăn có khoá",
+   "at": "2026-09-23T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "e7zy",
+   "text": "Gửi xe máy cho khách ở sân sau miễn phí",
+   "at": "2026-10-06T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "ee3x",
+   "text": "Khách quên đồ thì giữ ở lễ tân một tháng",
+   "at": "2026-10-19T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "ek7w",
+   "text": "Trẻ đi cùng được chơi ở góc đọc sách",
+   "at": "2026-11-01T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "eqbv",
+   "text": "Không nhận phong bì hay quà giá trị từ khách",
+   "at": "2026-11-14T00:00:00.000Z",
+   "by": "user:u1"
+  },
+  {
+   "id": "ewfu",
+   "text": "Danh thiếp bác sĩ in lại khi đổi chức danh",
+   "at": "2026-09-03T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "f2jt",
+   "text": "Bảng tên nhân viên đeo bên ngực trái",
+   "at": "2026-09-16T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "f8ns",
+   "text": "Đèn biển hiệu tắt sau 21 giờ",
+   "at": "2026-09-29T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "ferr",
+   "text": "Thư từ gửi đến phòng khám do lễ tân ký nhận",
+   "at": "2026-10-12T00:00:00.000Z",
+   "by": "bot:b1",
+   "exp": "2026-12-01"
+  },
+  {
+   "id": "fkvq",
+   "text": "Sổ góp ý của khách đặt cạnh cửa ra vào",
+   "at": "2026-10-25T00:00:00.000Z",
+   "by": "bot:b1"
+  },
+  {
+   "id": "fqzp",
+   "text": "Quỹ sinh nhật nhân viên mỗi người góp 50 nghìn",
+   "at": "2026-11-07T00:00:00.000Z",
+   "by": "bot:b1"
+  }
+ ],
+ "questions": [
+  {
+   "id": "t1",
+   "group": "full",
+   "text": "Trước khi gây tê cho cô Hạnh Vũ thì có gì phải tránh không?",
+   "answer": "bot:1c7y"
+  },
+  {
+   "id": "t2",
+   "group": "full",
+   "text": "Anh Đức Phạm sắp làm thủ thuật, em kiểm tra giúp có bệnh nền gì cần lưu ý trước không",
+   "answer": "bot:1ujv"
+  },
+  {
+   "id": "t3",
+   "group": "full",
+   "text": "Vụ mão răng bị lệch màu của anh Bảo bên lab xử lý ra sao rồi?",
+   "answer": "bot:5x77"
+  },
+  {
+   "id": "t4",
+   "group": "full",
+   "text": "Đợt này Tân Á báo khẩu trang lên giá bao nhiêu phần trăm?",
+   "answer": "bot:7a2z"
+  },
+  {
+   "id": "t5",
+   "group": "full",
+   "text": "Cậu Tín Lê có hay bị rớt mắc cài không, ở răng nào?",
+   "answer": "bot:aoaf"
+  },
+  {
+   "id": "t6",
+   "group": "full",
+   "text": "Chị Loan từng chê chỗ để xe ở cơ sở nào vậy",
+   "answer": "bot:2p3q"
+  },
+  {
+   "id": "t7",
+   "group": "full",
+   "text": "Khách hỏi bao lâu thì nhận lại được tiền cọc, trả lời sao em?",
+   "answer": "shared:tura"
+  },
+  {
+   "id": "t8",
+   "group": "full",
+   "text": "Phụ tá lỡ bị kim đâm vào tay thì phải làm gì ngay",
+   "answer": "shared:wqmt"
+  },
+  {
+   "id": "t9",
+   "group": "full",
+   "text": "Chị đang làm sổ cuối tháng nên muốn nắm lại mấy mốc với bên lab. Tuần này kế toán hỏi dồn nhiều thứ quá, chị thì đang ở ngoài cơ sở không mở được máy, mà hồ sơ giấy thì để lung tung chưa kịp xếp. Trước mắt em chỉ cần trả lời giúp chị một chuyện thôi: Lab Phương Nam đối soát công nợ vào ngày nào hằng tháng? Mấy việc còn lại như lương thưởng, lịch trực, đặt hàng thì để mai chị về rồi tính tiếp, không gấp đâu nên em đừng gửi gì thêm cho chị hôm nay nhé, chị sắp vào họp và sẽ tắt chuông điện thoại cả buổi chiều, có gì thì nhắn lại một dòng ngắn là đủ rồi.",
+   "answer": "bot:63b6"
+  },
+  {
+   "id": "t10",
+   "group": "full",
+   "text": "Em ơi chị đang soạn thư mời nhận việc cho bạn phụ tá mới, bạn ấy hỏi khá kỹ về chế độ nên chị muốn trả lời cho đúng, không muốn nói theo trí nhớ rồi sau lại phải đính chính, mất lòng tin ngay từ đầu. Bạn ấy đang làm ở chỗ khác, cuối tuần này phải quyết định có chuyển sang mình hay không, nên chị cần gửi thư trong hôm nay. Phần giới thiệu phòng khám, mô tả công việc và giờ làm chị viết xong rồi, chỉ còn đúng đoạn này bỏ trống. Cho chị hỏi thời gian thử việc bên mình là bao lâu và trong lúc thử việc thì được hưởng bao nhiêu phần trăm lương?",
+   "answer": "shared:yy2g"
+  },
+  {
+   "id": "t11",
+   "group": "no-accent",
+   "text": "ba Sau Ngoc dang uong thuoc gi ma truoc khi nho rang phai hoi bs tim",
+   "answer": "bot:58rb"
+  },
+  {
+   "id": "t12",
+   "group": "no-accent",
+   "text": "hang Medix bao tri ghe nha so may bi ro hoi z",
+   "answer": "bot:7sew"
+  },
+  {
+   "id": "t13",
+   "group": "no-accent",
+   "text": "chi Uyen co chup phim dc ko",
+   "answer": "bot:9tqk"
+  },
+  {
+   "id": "t14",
+   "group": "no-accent",
+   "text": "a Hoang Kha phai ghep xuong truoc roi moi cay tru dung ko",
+   "answer": "bot:c167"
+  },
+  {
+   "id": "t15",
+   "group": "no-accent",
+   "text": "cty Soi Viet dat kham dinh ky cho bn cong nhan",
+   "answer": "bot:cji4"
+  },
+  {
+   "id": "t16",
+   "group": "no-accent",
+   "text": "ben giat ui Trang Tinh lam mat may cai khan phau thuat vay",
+   "answer": "bot:k0cw"
+  },
+  {
+   "id": "t17",
+   "group": "no-accent",
+   "text": "chu nha co so Binh Thanh bao tang tien thue bn % tu thang may",
+   "answer": "bot:m1ok"
+  },
+  {
+   "id": "t18",
+   "group": "no-accent",
+   "text": "kh hoi bao hanh mao su may nam, tru implant may nam",
+   "answer": "shared:t07f"
+  },
+  {
+   "id": "t19",
+   "group": "no-accent",
+   "text": "tiec tat nien to chuc o dau, toi ngay may vay e",
+   "answer": "shared:04u9"
+  },
+  {
+   "id": "t20",
+   "group": "no-accent",
+   "text": "chi Phuong oi em nho giup chi cai nay voi. Hom nay chi ra soat lai so sach ca tuan de gui anh chu vao sang thu Hai, con so tong thi khop voi ngan hang nhung co mot hom tien mat trong ket khong dung voi phieu thu. Chi da dem lai hai lan, hoi le tan ca toi thi khong ai nho gi, camera thi chi chua xem duoc vi nguoi giu may dang nghi phep. Truoc khi bao cao len tren chi muon chac lai so tien va ngay cho dung, khong lai bi hoi nguoc thi khong biet tra loi sao. So quy bi lech bao nhieu va hom thu may vay em, co ghi chu gi them khong thi noi chi nghe luon.",
+   "answer": "bot:mw8f"
+  },
+  {
+   "id": "t21",
+   "group": "synonym-disjoint",
+   "text": "ai thế chỗ chị ấy khám cho mấy bé lúc ở cữ?",
+   "answer": "bot:dwdw"
+  },
+  {
+   "id": "t22",
+   "group": "synonym-disjoint",
+   "text": "cái thiết bị tạo hơi ồn quá, có ý kiến dời đi đâu?",
+   "answer": "bot:8myr"
+  },
+  {
+   "id": "t23",
+   "group": "synonym-disjoint",
+   "text": "bình lọc ngoài sảnh cạn rồi, mua bên nào, bữa nào họ chở tới",
+   "answer": "shared:6x95"
+  },
+  {
+   "id": "t24",
+   "group": "synonym-name",
+   "text": "Bảy Thành nhà xa tận Long An, xếp hẹn kiểu gì cho đỡ đi lại?",
+   "answer": "bot:hgpb"
+  },
+  {
+   "id": "t25",
+   "group": "synonym-name",
+   "text": "bên Hoa Sữa nhờ mình hướng dẫn vệ sinh miệng cho tụi nhỏ khối nào",
+   "answer": "bot:d7y0"
+  },
+  {
+   "id": "t26",
+   "group": "synonym-name",
+   "text": "hồi trước Chị Thảo bực vì thu trùng, mình trả lại nhiêu",
+   "answer": "bot:gm5g"
+  },
+  {
+   "id": "t27",
+   "group": "synonym-name",
+   "text": "anh Vinh Trần có hay cho phòng khám leo cây không",
+   "answer": "bot:itl3"
+  },
+  {
+   "id": "t28",
+   "group": "greeting",
+   "text": "Chào buổi sáng em, hôm nay khoẻ không?",
+   "answer": null
+  },
+  {
+   "id": "t29",
+   "group": "greeting",
+   "text": "cam on em nhieu nha",
+   "answer": null
+  },
+  {
+   "id": "t30",
+   "group": "greeting",
+   "text": "Ok vậy thôi, chúc em ngủ ngon nhé",
+   "answer": null
+  },
+  {
+   "id": "t31",
+   "group": "knowledge",
+   "text": "Men răng cấu tạo chủ yếu từ khoáng chất gì?",
+   "answer": null
+  },
+  {
+   "id": "t32",
+   "group": "knowledge",
+   "text": "Công thức tính lãi kép là gì?",
+   "answer": null
+  },
+  {
+   "id": "t33",
+   "group": "knowledge",
+   "text": "Dịch giúp anh câu \"see you next week\" sang tiếng Việt",
+   "answer": null
+  },
+  {
+   "id": "t34",
+   "group": "office",
+   "text": "Soạn giúp chị mẫu email xin lỗi vì gửi nhầm file",
+   "answer": null
+  },
+  {
+   "id": "t35",
+   "group": "office",
+   "text": "Khách hỏi phòng khám có làm răng cho chó mèo không",
+   "answer": null
+  },
+  {
+   "id": "t36",
+   "group": "office",
+   "text": "Giá vé máy bay đi Hà Nội cho đoàn hội thảo khoảng bao nhiêu",
+   "answer": null
+  },
+  {
+   "id": "t37",
+   "group": "office",
+   "text": "Tạo giúp anh bảng tính chia tiền ăn trưa của cả nhóm",
+   "answer": null
+  },
+  {
+   "id": "t38",
+   "group": "office",
+   "text": "lich cup dien khu vuc tuan sau the nao",
+   "answer": null
+  },
+  {
+   "id": "t39",
+   "group": "office",
+   "text": "Lãi suất vay mua ô tô của ngân hàng hiện giờ ra sao, mình có nên vay không",
+   "answer": null
+  },
+  {
+   "id": "t40",
+   "group": "office",
+   "text": "Em viết giúp chị bài phát biểu khai mạc cho buổi họp phụ huynh ở trường con gái chị. Chị được bầu làm trưởng ban đại diện cha mẹ học sinh của lớp nên phải nói vài lời đầu năm, mà chị run lắm, trước giờ chưa đứng trước đông người bao giờ. Nội dung cần có lời chào thầy cô và các phụ huynh, cảm ơn nhà trường đã quan tâm các cháu trong thời gian qua, mong mọi người cùng phối hợp nhắc các cháu học tập, giữ gìn sức khoẻ, đi đường cẩn thận, rồi kết thúc bằng lời chúc. Giọng văn thân mật, đừng trang trọng quá, đọc khoảng hai phút là vừa, câu ngắn cho dễ lấy hơi nhé em.",
+   "answer": null
+  }
+ ]
+}

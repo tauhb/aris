@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+case "$*" in *":${FAKE_BUSY_PORT:-none}"*) echo 'LISTEN 0 511 0.0.0.0:80 0.0.0.0:* users:(("nginx",pid=1,fd=6))' ;; esac

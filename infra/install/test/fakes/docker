@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# Docker giả: ghi lại lời gọi, trả lời theo biến FAKE_*.
+echo "docker $*" >> /tmp/calls
+# Trình cài chạy compose với môi trường sạch (env -i): cấu hình giả đi qua tệp.
+[ ! -f /tmp/fake.env ] || . /tmp/fake.env
+args=" $* "
+case "$args" in
+  *" compose version "*) exit 0 ;;
+  " info "*) exit 0 ;;
+  " ps -a "*) printf '%s' "${FAKE_CONTAINERS:-}" ;;
+  *" age-keygen -y "*) cat >/dev/null; echo age1cuakit ;;
+  *" psql -U aris -d aris -Atc "*) echo 's1 khoa-da-ma-hoa' ;;
+  # Đọc hết stdin như psql thật: thoát sớm thì printf ở đầu ống thỉnh thoảng chết vì SIGPIPE.
+  *" psql -U aris -d aris --quiet "*) cat >/dev/null ;;
+  *" restore check-key "*) cat >/dev/null; exit "${FAKE_KEY_EXIT:-0}" ;;
+  *" restore check "*) cat >/dev/null; [ -z "${FAKE_CHECK_EXIT:-}" ] || exit 1; printf 'target_orgs=%s\nversion=n1\nbase_url=http://localhost\ncreated_at=%s\ncounts=công ty 1\n' "${FAKE_TARGET_ORGS:-0}" 2027-01-01T03:00:00Z ;;
+  *" restore load "*) cat >/dev/null; [ -z "${FAKE_LOAD_EXIT:-}" ] || exit 1; echo 'đã nạp' ;;
+  *" age-keygen "*) [ -z "${FAKE_NO_AGE:-}" ] || exit 127; n=$(cat /tmp/keycount 2>/dev/null || echo 0); echo $((n+1)) > /tmp/keycount
+    printf '# created: 2027-01-01\n# public key: age1cong%s\nAGE-SECRET-KEY-1RIENG%s\n' "$n" "$n" ;;
+  *src/backup/main.ts\ run*) [ -z "${FAKE_NEW_BACKUP:-}" ] || [ "${FAKE_BACKUP_EXIT:-0}" != 0 ] || { n=$(cat /tmp/setcount 2>/dev/null || echo 10); echo $((n+1)) > /tmp/setcount; mkdir -p "/opt/aris/backups/aris-20270101T0300${n}Z"; }
+    echo 'đã sao lưu: aris-20270101T030000Z'; exit "${FAKE_BACKUP_EXIT:-0}" ;;
+  *" ps --status running --services "*) printf 'postgres\nbackup\napi\nchannels\nruntime\nproxy\n' ;;
+  " ps -q --filter label=aris.computer "*) echo may-bot-1 ;;
+  *" config --services "*) printf '%s\n' "${FAKE_SERVICES:-api}" ;;
+  " volume ls "*) [ "${FAKE_VOLUME_EXIT:-0}" = 0 ] || exit 1; printf '%s' "${FAKE_VOLUMES:-}" ;;
+  " image inspect -f "*) echo ;;
+  " image inspect "*@sha256*) [ -z "${FAKE_NO_DIGEST:-}" ] ;;
+  *" pull "*) exit "${FAKE_PULL_EXIT:-0}" ;;
+  *" login "*) cat >/dev/null; [ "$1" != --config ] || echo '{}' > "$2/config.json" ;;
+  *" run --rm -T migrate "*) exit "${FAKE_MIGRATE_EXIT:-0}" ;;
+  " images "*) printf '%s\n' "${FAKE_IMAGES:-}" ;;
+  " image inspect "*) [ -z "${FAKE_MISSING_IMAGE:-}" ] || [[ "$args" != *"$FAKE_MISSING_IMAGE"* ]] ;;
+  *" up -d "*) exit "${FAKE_UP_EXIT:-0}" ;;
+  *" ps -a --format "*) printf '%s\n' "${FAKE_PS:-api|running|healthy|0}" ;;
+  *owner-link-main.ts*) if [ "${FAKE_OWNER_EXIT:-0}" = 0 ]; then echo 'http://localhost/sign-up#claim=abc'; else exit "$FAKE_OWNER_EXIT"; fi ;;
+  *) exit 0 ;;
+esac

@@ -1,0 +1,64 @@
+/* Khối Model trong ngăn bot: chuỗi model theo thứ tự. Bám bản vẽ "Model của Aris" (desktop và điện thoại). */
+.chain { position: relative; display: grid; }
+/* Bản vẽ: khi mở, tiêu đề khối Model gọn (22px) và nằm sát lời giải thích; khi thu gọn vẫn là hàng 46px như các khối khác. */
+.psec:has(.chain) > header { min-height: 22px; padding-bottom: 0; box-sizing: content-box; }
+.psec:has(.chain) > .psec-body { padding-bottom: 14px; }
+.chain-row.solo { grid-template-columns: auto minmax(0, 1fr); }
+.chain-note { margin: 6px 0 0; color: var(--muted); font-size: 13px; line-height: 18px; }
+.chain-list { display: grid; margin-top: 6px; }
+.chain-row { display: grid; grid-template-columns: 12px 18px minmax(0, 1fr) auto; column-gap: 10px; align-items: center; min-height: 52px; padding: 7px 0; box-sizing: border-box; border-top: 1px solid var(--rule); }
+.chain-row:first-child { border-top: 0; }
+.chain-rank { color: var(--faint); font-size: 13px; font-variant-numeric: tabular-nums; }
+.chain-row .prov-logo { width: 18px; height: 18px; }
+.chain-text { min-width: 0; }
+.chain-text.gone { opacity: .72; }
+.chain-name { font-size: 13px; line-height: 18px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Trạng thái ở cuối dòng phụ là thông tin chính: cho xuống dòng thay vì cắt bằng dấu ba chấm. */
+.chain-sub { color: var(--faint); font-size: 12px; line-height: 16px; overflow-wrap: anywhere; }
+.chain-sub.warn { color: var(--warning); }
+.chain-sub.ok { color: var(--positive); }
+.chain-sub.bad { color: var(--negative); }
+.chain-acts { display: flex; }
+.chain-acts button { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: var(--r-control); background: transparent; color: var(--muted); cursor: pointer; transition: background-color var(--t-hover) ease, color var(--t-hover) ease; }
+.chain-acts button:hover:not(:disabled) { background: var(--raised); color: var(--text); }
+.chain-acts button:disabled { color: var(--control); cursor: default; }
+.chain-acts svg.i { width: 15px; height: 15px; }
+/* Bản vẽ dùng nền nổi, không viền, cho nút Thêm model. */
+.chain-add { margin-top: 6px; padding: 0 14px 0 10px; border: 0; background: var(--raised); }
+.chain-add:hover { background: var(--active); }
+.chain-add svg.i { width: 15px; height: 15px; }
+.chain-full { margin: 8px 0 0; color: var(--faint); font-size: 12px; line-height: 16px; }
+/* Menu rộng bằng khối, hiện ngay dưới nút Thêm model. */
+.chain-menu { left: 0; right: 0; top: 100%; width: auto; margin-top: 4px; max-height: min(280px, 50vh); overflow-y: auto; gap: 1px; }
+.chain .form-error { margin: 8px 0 0; }
+@media (max-width: 767px) {
+  .chain-row { min-height: 60px; padding: 8px 0; }
+  .chain-acts { margin-right: -8px; }
+  .chain-acts button { width: 44px; height: 44px; border-radius: 0; }
+  .chain-acts svg.i { width: 18px; height: 18px; }
+  .chain-add { min-height: 44px; padding: 0 16px 0 12px; }
+  .chain-add svg.i { width: 16px; height: 16px; }
+  .chain-menu { left: 0; right: 0; }
+  .chain-menu button { min-height: 44px; }
+}
+
+/* Bộ chọn model theo chuỗi: số thứ tự bên trái, tên rút gọn một dòng. Bản vẽ "Model của Aris". */
+.menu button > span.rank { flex: none; width: 12px; color: var(--faint); font-variant-numeric: tabular-nums; }
+.model-menu button > span.rank + .prov-logo + span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Dòng "Đang dùng <model> vì ..." trong chat. Dòng sự kiện, không phải tin nhắn. */
+.ms-line { display: flex; align-items: center; gap: 10px; margin: 0; color: var(--muted); font-size: 14px; line-height: 20px; }
+.ms-line .prov-logo { width: 16px; height: 16px; flex: none; color: var(--text); }
+.ms-line > span:not(.prov-logo) { flex: 1; min-width: 0; }
+.ms-line b { color: var(--text); font-weight: 500; }
+.ms-line time { color: var(--faint); font-size: 12px; }
+
+/* Thẻ khi cả chuỗi model đều lỗi: dùng .finding, thêm lưới tên model và lý do. */
+.finding.fail { align-items: flex-start; padding: 10px 14px 12px; }
+.finding.fail .dot { margin-top: 6px; }
+.fail-body { flex: 1; min-width: 0; display: grid; gap: 8px; }
+.fail-head { margin: 0; color: var(--muted); }
+.fail-grid { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; row-gap: 4px; }
+.fail-grid > b { color: var(--text); font-weight: 500; }
+.fail-grid > span { color: var(--muted); }
+.fail-edit { justify-self: start; padding: 0; border: 0; background: none; color: var(--text); font: inherit; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }

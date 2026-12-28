@@ -1,0 +1,20 @@
+{
+  "dshVersion": "0.2.2-alpha.3",
+  "capturedAt": "2026-12-24",
+  "tools": [
+    "create_goal",
+    "get_goal",
+    "interrupt_agent",
+    "list_agents",
+    "send_message",
+    "skill",
+    "subagent",
+    "subagent_fork",
+    "todo_write",
+    "update_goal",
+    "web_fetch",
+    "web_search",
+    "workflow",
+    "working_directory"
+  ]
+}

@@ -1,0 +1,11 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>long</title></head><body>
+<tang-mot></tang-mot>
+<script>
+const def = (name, html, wire) => customElements.define(name, class extends HTMLElement {
+  connectedCallback() { const r = this.attachShadow({ mode: 'open' }); r.innerHTML = html; if (wire) wire(r) }
+})
+def('tang-ba', '<p>Tầng ba</p><button>Gửi đơn</button>', (r) => { r.querySelector('button').onclick = () => { document.title = 'da gui' } })
+def('tang-hai', '<p>Tầng hai</p><tang-ba></tang-ba>')
+def('tang-mot', '<p>Tầng một</p><tang-hai></tang-hai>')
+</script>
+</body></html>

@@ -1,0 +1,9 @@
+{
+  "name": "@aris/mail",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": { "test": "vitest run" },
+  "dependencies": { "nodemailer": "10.1.7" },
+  "devDependencies": { "@types/nodemailer": "8.0.2", "@types/node": "24.10.1", "vitest": "3.2.4" }
+}

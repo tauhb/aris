@@ -1,0 +1,73 @@
+/* NC23b: khung Hỏi ngang (bản vẽ nc23 B1, B2). Dùng ngăn phải của Shell nên kế thừa --panel-width và ngăn nổi 768–1279. */
+.panel.side-panel { display: flex; flex-direction: column; padding: 0; overflow: hidden; align-content: stretch; }
+.app[data-panel-open] .work > .panel.side-panel { display: flex; }
+.side-hd { display: flex; align-items: center; gap: 6px; height: 56px; flex: none; padding: 0 10px 0 18px; border-bottom: 1px solid var(--border); }
+.side-title { flex: 1; min-width: 0; font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.side-bot { display: none; color: var(--muted); font-weight: 500; }
+.side-back { display: none; }
+.side-tabs { display: flex; gap: 4px; flex: none; padding: 8px 10px; border-bottom: 1px solid var(--border); overflow-x: auto; scrollbar-width: none; }
+.side-tab { display: flex; align-items: center; flex: none; max-width: 160px; border-radius: var(--r-control); color: var(--muted); transition: background-color var(--t-fast) var(--ease-out), color var(--t-fast) ease; }
+.side-tab > button { border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.side-tab-t { min-height: 30px; min-width: 0; padding: 0 4px 0 10px; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; }
+.side-tab:hover:not([data-on]) { color: var(--text); }
+.side-tab[data-on] { background: var(--raised); color: var(--text); }
+.side-tab[data-on] .side-tab-t { font-weight: 600; }
+.side-tab-x { display: inline-grid; place-items: center; flex: none; width: 22px; height: 22px; margin-right: 4px; border-radius: var(--r-chip); color: var(--faint); }
+.side-tab-x .i { width: 13px; height: 13px; }
+.side-tab-x:hover { background: var(--active); color: var(--text); }
+.side-tab > button:focus-visible, .side-cancel:focus-visible, .side-danger:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.side-confirm { border: 0; min-width: 0; display: flex; align-items: center; gap: 8px; flex: none; margin: 8px 12px 0; padding: 8px 10px; border-radius: var(--r-control); background: var(--raised); font-size: 13px; }
+.side-confirm > span { flex: 1; }
+.side-band { display: flex; gap: 8px; flex: none; margin: 10px 12px 0; padding: 8px 10px; border-radius: var(--r-control); background: var(--surface); color: var(--muted); font-size: 12.5px; line-height: 18px; }
+.side-band .i { flex: none; width: 16px; height: 16px; margin-top: 1px; }
+.side-body { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 12px; padding: 12px; overflow-y: auto; }
+.side-entry { display: grid; gap: 8px; }
+.side-entry .msg { max-width: 92%; padding: 9px 14px; border-radius: var(--r-card); line-height: 21px; font-size: 14px; }
+.side-entry .msg p { margin: 0; overflow-wrap: anywhere; }
+.side-entry .msg.user { justify-self: end; background: var(--bubble-user); }
+.side-entry .msg.bot { justify-self: start; max-width: 100%; padding: 0; }
+.side-empty { margin: auto 0; padding: 0 12px; color: var(--faint); font-size: 13px; line-height: 20px; text-align: center; }
+.side-wait { display: flex; align-items: center; gap: 8px; min-width: 190px; color: var(--muted); font-size: 13px; }
+.side-dots { display: inline-flex; gap: 3px; }
+.side-dots i { width: 5px; height: 5px; border-radius: 50%; background: var(--muted); animation: side-blink 1s infinite; }
+.side-dots i:nth-child(2) { animation-delay: .15s; }
+.side-dots i:nth-child(3) { animation-delay: .3s; }
+@keyframes side-blink { 50% { opacity: .3; } }
+.side-cancel, .side-danger { min-height: 28px; padding: 0 10px; border: 1px solid var(--border); border-radius: var(--r-control); background: transparent; color: var(--text); font: inherit; font-size: 13px; cursor: pointer; transition: background-color var(--t-fast) var(--ease-out); }
+.side-cancel:hover { background: var(--raised); }
+.side-danger { border-color: transparent; background: var(--pill-negative-bg); color: var(--pill-negative-ink); }
+.side-danger:hover { background: color-mix(in oklab, var(--negative) 28%, var(--surface)); }
+.side-pill { display: inline-block; padding: 1px 9px; border-radius: var(--r-pill); background: var(--pill-negative-bg); color: var(--pill-negative-ink); font-size: 12px; font-weight: 500; }
+.side-why { margin-top: 6px !important; color: var(--muted); font-size: 13px; line-height: 19px !important; }
+.side-cancelled { color: var(--faint); font-size: 13px; opacity: .8; }
+.side-a[data-status="cancelled"] { opacity: .7; }
+.side-error { display: flex; gap: 8px; flex: none; margin: 0 12px 8px; padding: 8px 10px; border-radius: var(--r-control); background: var(--pill-negative-bg); color: var(--pill-negative-ink); font-size: 13px; line-height: 18px; }
+.side-error.soft { background: var(--raised); color: var(--muted); }
+.side-error .i { flex: none; width: 16px; height: 16px; margin-top: 1px; }
+.side-cmp { display: flex; align-items: flex-end; gap: 8px; flex: none; margin: 4px 12px 12px; padding: 6px 6px 6px 14px; border-radius: var(--r-block); background: var(--sheet-bg); box-shadow: var(--shadow-composer); transition: box-shadow var(--t-fast) var(--ease-out), opacity var(--t-base) ease; }
+.side-cmp:focus-within { box-shadow: var(--shadow-composer-focus); }
+.side-cmp[data-locked] { opacity: .55; }
+.side-cmp textarea { flex: 1; min-height: 32px; max-height: 120px; padding: 6px 0; border: 0; background: transparent; color: var(--text); font: inherit; line-height: 20px; resize: none; outline: none; }
+.side-cmp textarea:focus-visible { box-shadow: none; }
+.side-cmp .send { flex: none; }
+/* Nút và chữ gợi ý ở ô nhập chính */
+.composer .side-btn { flex: none; align-self: flex-end; }
+.side-hint { display: flex; align-items: center; gap: 6px; max-width: 720px; margin: 0 auto 6px; padding: 0 12px; color: var(--muted); font-size: 12.5px; }
+.side-hint .i { width: 14px; height: 14px; flex: none; }
+@media (prefers-reduced-motion: reduce) { .side-dots i { animation: none; } }
+/* Dưới 600px: bảng toàn màn có nút quay lại */
+@media (max-width: 599px) {
+  .app .work > .panel.side-panel { position: fixed; inset: 0; z-index: 40; width: auto; border: 0; border-radius: 0; background: var(--sheet-bg); padding-bottom: env(safe-area-inset-bottom); }
+  .side-hd { padding-left: 8px; }
+  .side-back { display: inline-grid; }
+  .side-close { display: none; }
+  .side-bot { display: inline; }
+}
+/* Điện thoại: tab và nút của Hỏi ngang từ 44px. */
+@media (max-width: 767px) {
+  .side-tab { max-width: 200px; }
+  .side-tab-t, .side-cancel, .side-danger { min-height: 44px; }
+  .side-tab-x { width: 44px; height: 44px; margin-right: 0; }
+  .side-panel .icon-btn, .side-cmp .send { min-width: 44px; min-height: 44px; }
+  .side-cmp textarea { min-height: 44px; padding-block: 12px; }
+}

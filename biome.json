@@ -1,0 +1,43 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.5.15/schema.json",
+  "files": {
+    "includes": [
+      "**/*.ts",
+      "**/*.tsx",
+      "**/*.js",
+      "**/*.mjs",
+      "**/*.svg",
+      "!**/node_modules",
+      "!**/dist",
+      "!spikes",
+      "!.data",
+      "!design",
+      "!apps/web/src/lib/mascots.ts",
+      "!apps/web/src/lib/providers.gen.ts",
+      "!e2e/test-results",
+      "!e2e/playwright-report",
+      "!.taste-skill",
+      "!**/drizzle/meta",
+      "!!.claude/worktrees",
+      "!!.worktrees"
+    ]
+  },
+  "formatter": {
+    "enabled": false
+  },
+  "assist": {
+    "enabled": false
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "recommended": true,
+      "style": {
+        "noNonNullAssertion": "off"
+      },
+      "suspicious": {
+        "noExplicitAny": "off"
+      }
+    }
+  }
+}

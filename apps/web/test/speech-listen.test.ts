@@ -1,0 +1,57 @@
+import { afterEach, expect, test, vi } from 'vitest'
+import { canListen, startListening } from '../src/lib/speech/listen.ts'
+import { installFakeRecognition, uninstallSpeech } from './speech-fakes.ts'
+
+afterEach(() => { uninstallSpeech(); vi.useRealTimers() })
+const opts = () => ({ lang: 'vi-VN', onText: vi.fn(), onError: vi.fn(), onEnd: vi.fn() })
+
+test('không có API thì canListen false', () => { expect(canListen()).toBe(false) })
+test('chữ tạm rồi chữ chốt; dừng thì gửi bản chốt cuối và onEnd', () => {
+  const r = installFakeRecognition(); const o = opts()
+  const h = startListening(o)
+  const rec = r.last()
+  expect(rec.lang).toBe('vi-VN'); expect(rec.continuous).toBe(true); expect(rec.interimResults).toBe(true); expect(rec.started).toBe(true)
+  rec.say([['tuần này', false]])
+  expect(o.onText).toHaveBeenLastCalledWith('tuần này', false)
+  rec.say([['tuần này gửi', true], ['báo cáo', false]])
+  expect(o.onText).toHaveBeenLastCalledWith('tuần này gửi báo cáo', false)
+  rec.say([['tuần này gửi', true], ['báo cáo', true]])
+  h.stop()
+  expect(o.onText).toHaveBeenLastCalledWith('tuần này gửi báo cáo', true)
+  expect(o.onEnd).toHaveBeenCalledTimes(1)
+  expect(o.onError).not.toHaveBeenCalled()
+})
+test('dừng khi chỉ có chữ tạm thì chữ tạm thành chữ chốt', () => {
+  const r = installFakeRecognition(); const o = opts()
+  const h = startListening(o)
+  r.last().say([['xin chào', false]])
+  h.stop()
+  expect(o.onText).toHaveBeenLastCalledWith('xin chào', true)
+})
+test('bị chặn quyền → denied; không nghe được gì → nothing', () => {
+  const r = installFakeRecognition()
+  const a = opts(); startListening(a); r.last().fail('not-allowed'); r.last().stop()
+  expect(a.onError).toHaveBeenCalledWith('denied')
+  const b = opts(); const hb = startListening(b); hb.stop()
+  expect(b.onError).toHaveBeenCalledWith('nothing')
+  const c = opts(); startListening(c); r.last().fail('network'); r.last().stop()
+  expect(c.onError).toHaveBeenCalledWith('network')
+})
+test('abort: không gửi chữ chốt, không báo lỗi, vẫn onEnd', () => {
+  const r = installFakeRecognition(); const o = opts()
+  const h = startListening(o)
+  r.last().say([['nhầm', false]])
+  h.abort()
+  expect(o.onText).not.toHaveBeenCalledWith('nhầm', true)
+  expect(o.onError).not.toHaveBeenCalled()
+  expect(o.onEnd).toHaveBeenCalledTimes(1)
+})
+test('quá maxMs thì tự dừng như thả', () => {
+  vi.useFakeTimers()
+  const r = installFakeRecognition(); const o = opts()
+  startListening({ ...o, maxMs: 60_000 })
+  r.last().say([['dài', true]])
+  vi.advanceTimersByTime(60_000)
+  expect(o.onText).toHaveBeenLastCalledWith('dài', true)
+  expect(o.onEnd).toHaveBeenCalledTimes(1)
+})

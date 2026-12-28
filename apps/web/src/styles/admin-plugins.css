@@ -1,0 +1,18 @@
+/* Plugin và API ở /admin (admin-plugin-api-*, admin-duyet-plugin-*). Màu lấy từ biến sẵn có. */
+.apa-top { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+.apa-main { display: grid; gap: 18px; align-content: start; min-width: 0; }
+.apa-name { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.apa-name .i { width: 16px; height: 16px; color: var(--muted); flex: none; }
+.apa-name-t { display: grid; gap: 1px; min-width: 0; }
+.apa-sub { font-size: 12px; line-height: 16px; }
+.apa-more { position: relative; display: inline-block; }
+.apa-more .menu { right: 0; left: auto; top: 100%; min-width: 180px; }
+.apa-acts { display: inline-flex; gap: 6px; }
+.apa-policy { align-content: start; gap: 14px; }
+.apa-lock { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
+.apa-lock .i { width: 14px; height: 14px; }
+.apa-save { display: flex; justify-content: flex-end; }
+.apa-policy textarea { width: 100%; padding: 10px 12px; border-radius: var(--r-control); border: 1px solid var(--control); background: var(--ground); color: var(--text); resize: vertical; }
+@media (max-width: 760px) {
+  .apa-top { justify-content: flex-start; }
+}

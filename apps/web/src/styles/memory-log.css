@@ -1,0 +1,79 @@
+/* NC7: Memory tự dọn (bản vẽ đã duyệt 24/11/2026): nhãn hạn, sửa hạn, dòng dọn đêm, Cần xem, Đã quên, ngăn Nhật ký. */
+.mem-text { overflow-wrap: anywhere; }
+.mem-exp { display: inline-flex; align-items: center; height: 20px; margin-left: 8px; padding: 0 8px; border-radius: var(--r-pill); background: var(--raised); color: var(--muted); font-size: var(--fs-small); white-space: nowrap; vertical-align: 1px; }
+.mem-exp.is-soon { background: var(--pill-warning-bg); color: var(--pill-warning-ink); }
+.mem-exp-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
+.mem-exp-row input[type="date"] { height: 32px; padding: 0 10px; border: 1px solid var(--control); border-radius: var(--r-control); background: var(--ground); color: var(--text); font: inherit; font-size: 13px; }
+.mem-exp-row .mem-edit-acts { margin-left: auto; }
+.mem-exp-hint { color: var(--faint); font-size: var(--fs-small); line-height: 16px; }
+.mem-swept { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; padding: 10px 16px; border-radius: var(--r-card); background: var(--surface); color: var(--muted); font-size: 13px; }
+.mem-link { padding: 0; border: 0; background: none; color: var(--text); font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.mem-link:not(:disabled):hover { text-decoration-thickness: 2px; }
+.mem-link:disabled { opacity: .5; cursor: default; }
+.mem-note-line { color: var(--muted); font-size: 13px; }
+.mem-need-tag { height: 20px; margin-left: auto; padding: 0 8px; }
+.mem-need, .mem-forgot { display: grid; gap: 10px; padding: 16px 20px; border-radius: var(--r-card); background: var(--surface); }
+.mem-need-head { display: flex; align-items: center; gap: 8px; }
+.mem-need h2, .mem-forgot h2 { font-size: var(--fs-section); font-weight: 600; }
+.mem-need-n { min-width: 20px; height: 20px; padding: 0 6px; border-radius: var(--r-pill); background: var(--pill-warning-bg); color: var(--pill-warning-ink); font-size: 12px; font-weight: 600; line-height: 20px; text-align: center; }
+.mem-need-sub, .mem-forgot-sub { color: var(--muted); font-size: 13px; line-height: 20px; }
+.mem-need-item { display: grid; gap: 10px; padding-top: 12px; border-top: 1px solid var(--rule); }
+.mem-need-item h3 { color: var(--pill-warning-ink); font-size: 13px; font-weight: 600; }
+.mem-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.mem-card { display: grid; gap: 4px; padding: 12px 14px; border-radius: var(--r-card); background: var(--ground); font-size: 13px; line-height: 20px; }
+.mem-card.is-old p { color: var(--faint); }
+.mem-card-k { color: var(--faint); font-size: var(--fs-small); }
+.mem-card-by { color: var(--muted); font-size: var(--fs-small); }
+.mem-need-why { color: var(--muted); font-size: 13px; }
+.mem-need-acts { display: flex; justify-content: flex-end; gap: 8px; }
+.mem-forgot-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 12px; align-items: center; padding-top: 10px; border-top: 1px solid var(--rule); font-size: 13px; }
+.mem-forgot-t { overflow-wrap: anywhere; }
+
+@media (max-width: 760px) {
+  .mem-pair { grid-template-columns: minmax(0, 1fr); }
+  .mem-need-acts, .mem-exp-row { flex-direction: column; align-items: stretch; }
+  .mem-need-acts button, .mem-forgot-row button, .mem-exp-row button, .mem-swept button, .mem-exp-row input[type="date"] { min-height: 44px; }
+  /* Câu "Đêm qua đã dọn…" một dòng riêng, hai nút xuống dòng dưới; bỏ dấu "·" để không treo cuối dòng. */
+  .mem-swept { column-gap: 20px; }
+  .mem-swept > span:first-child { flex-basis: 100%; }
+  .mem-swept > span[aria-hidden="true"] { display: none; }
+  .mem-exp-row .mem-edit-acts { margin-left: 0; display: grid; grid-template-columns: 1fr 1fr; }
+  .mem-tr > :first-child .mem-exp { display: block; width: fit-content; margin: 6px 0 0; }
+  .mem-forgot-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .mem-forgot-row .mem-by { grid-column: 1; grid-row: 2; }
+  .mem-forgot-row button { grid-column: 2; grid-row: 1 / 3; }
+}
+
+/* Ngăn Nhật ký */
+.mem-log { width: min(620px, 100%); }
+.mem-log-sum { padding: 0 20px 12px; color: var(--muted); font-size: 13px; line-height: 20px; }
+.mem-log > .mem-note-line, .mem-log > .mem-log-err { padding: 0 20px 8px; }
+.mem-log-list { max-height: min(60vh, 520px); overflow: auto; border-top: 1px solid var(--rule); }
+.mem-batch { display: grid; gap: 6px; padding: 12px 20px; }
+.mem-batch + .mem-batch { border-top: 1px solid var(--rule); }
+.mem-batch-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; }
+.mem-batch-head b { font-weight: 500; }
+.mem-batch-end { margin-left: auto; }
+.mem-src { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: var(--r-pill); font-size: var(--fs-small); font-weight: 500; background: var(--raised); color: var(--text); }
+.mem-src.is-pos { background: var(--pill-positive-bg); color: var(--pill-positive-ink); }
+.mem-src.is-warn { background: var(--pill-warning-bg); color: var(--pill-warning-ink); }
+.mem-src.is-quiet { background: var(--raised); color: var(--muted); }
+.mem-src.is-info { background: color-mix(in oklab, var(--accent) 16%, transparent); color: var(--accent); }
+.mem-ops { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; font-size: 13px; line-height: 20px; }
+.mem-op { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 6px; overflow-wrap: anywhere; color: var(--muted); }
+.mem-op-sign { font-weight: 600; text-align: center; }
+.mem-op.is-pos .mem-op-sign { color: var(--positive); }
+.mem-op.is-neg .mem-op-sign { color: var(--negative); }
+.mem-op.is-warn .mem-op-sign { color: var(--warning); }
+.mem-log .mem-revs { max-height: 240px; overflow: auto; }
+@media (max-width: 760px) {
+  .mem-batch-end { margin-left: 0; }
+  .mem-batch-head button { min-height: 44px; }
+  .mem-log .mem-fold { min-height: 44px; }
+}
+/* Vịnh: dòng danh sách từ 44px; vùng bấm trong ngăn Nhật ký. */
+.mem-forgot-row { min-height: 44px; }
+@media (max-width: 767px) {
+  .mem-need button, .mem-forgot button, .mem-swept button, .mem-exp-row :is(button, input), .mem-log :is(button, select, input) { min-height: 44px; }
+  .mem-log .icon-btn { min-width: 44px; }
+}

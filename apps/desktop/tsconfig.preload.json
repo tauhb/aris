@@ -1,0 +1,9 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": false, "outDir": "dist/.preload", "rootDir": "src",
+    "module": "CommonJS", "moduleResolution": "Node10", "verbatimModuleSyntax": false,
+    "rewriteRelativeImportExtensions": true, "lib": ["ES2023", "DOM"]
+  },
+  "files": ["src/preload.ts", "src/preload-api.ts"]
+}

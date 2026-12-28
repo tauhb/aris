@@ -1,0 +1,1 @@
+ALTER TABLE "usage_record" ADD COLUMN "kind" text DEFAULT 'turn' NOT NULL;

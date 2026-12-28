@@ -1,0 +1,2 @@
+ALTER TABLE "run" ADD COLUMN "nudge_of" text;--> statement-breakpoint
+ALTER TABLE "run" ADD CONSTRAINT "run_nudge_of_run_id_fk" FOREIGN KEY ("nudge_of") REFERENCES "public"."run"("id") ON DELETE set null ON UPDATE no action;

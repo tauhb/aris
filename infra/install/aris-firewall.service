@@ -1,0 +1,15 @@
+[Unit]
+Description=Aris: chặn địa chỉ metadata của cloud
+# Đặt luật trước khi container khởi động, và đặt lại khi Docker khởi động lại.
+Before=docker.service
+PartOf=docker.service
+# Đặt sau các dịch vụ nạp lại cả bảng luật, nếu không luật bị xoá.
+After=network-pre.target netfilter-persistent.service nftables.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/aris-firewall
+
+[Install]
+WantedBy=docker.service

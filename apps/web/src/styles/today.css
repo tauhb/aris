@@ -1,0 +1,232 @@
+/* NC21a: trang Hôm nay (bản vẽ "Hôm nay", "Hôm nay: các trạng thái", "Dẫn chứng, bỏ qua, trả lời muộn", "Hôm nay trên điện thoại"). Chỉ dùng biến của aris.css. */
+.pg.today > .pg-main { grid-column: 1 / -1; }
+.today-body { max-width: 880px; width: 100%; }
+.today a.text-act, .today a.btn-primary { display: inline-flex; align-items: center; text-decoration: none; }
+.today a.text-act { color: var(--accent); }
+.today a.text-act:hover { text-decoration: underline; text-underline-offset: 3px; }
+.today-h { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; }
+.today-h h2 { font-size: var(--fs-section); font-weight: 600; letter-spacing: -0.01em; }
+.today-sub { color: var(--muted); font-size: 13px; }
+.today-n { color: var(--faint); font-size: 13px; }
+.today-ai { color: var(--faint); font-size: var(--fs-small); }
+.today-sec, .today-report { display: grid; gap: 12px; }
+.today-cards { display: grid; gap: 10px; }
+.today-err { color: var(--negative); font-size: 13px; }
+.today-note-s { color: var(--muted); font-size: 13px; }
+.today-tag { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: var(--r-pill); background: var(--pill-warning-bg); color: var(--pill-warning-ink); font-size: var(--fs-small); font-weight: 500; }
+
+/* Chưa bật, chạm trần, một dòng tóm tắt, trống */
+.today-note { display: grid; gap: 10px; justify-items: start; padding: 20px; border-radius: var(--r-block); background: var(--surface); }
+.today-note h2 { font-size: var(--fs-section); font-weight: 600; }
+.today-note p { color: var(--muted); max-width: 620px; }
+.today-warn { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border-radius: var(--r-card); background: var(--pill-warning-bg); color: var(--pill-warning-ink); }
+.today-warn .i { width: 18px; height: 18px; flex: none; margin-top: 1px; }
+.today-line { color: var(--muted); }
+.today-empty { display: grid; justify-items: center; gap: 8px; padding: 32px 16px; border-radius: var(--r-block); background: var(--surface); text-align: center; color: var(--muted); }
+.today-empty .i { width: 28px; height: 28px; color: var(--positive); }
+.today-empty h2 { color: var(--text); font-size: var(--fs-section); font-weight: 600; }
+
+/* Báo cáo hôm qua */
+.today-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.today-stat { display: grid; gap: 2px; align-content: start; padding: 14px 16px; border-radius: var(--r-card); background: var(--surface); }
+.today-stat .k { color: var(--muted); font-size: 13px; }
+.today-stat strong { font-size: var(--fs-title); font-weight: 600; letter-spacing: -0.01em; }
+.today-stat .s { color: var(--faint); font-size: var(--fs-small); overflow-wrap: anywhere; }
+/* Vịnh: danh sách thông tin là một khối --surface không viền, dòng từ 44px tách bằng một đường --rule. */
+.today-hl, .today-work { list-style: none; margin: 0; padding: 0; display: grid; border-radius: var(--r-card); background: var(--surface); }
+.today-hl li, .today-work li { display: flex; align-items: center; min-height: 44px; box-sizing: border-box; padding: 10px 12px; }
+.today-hl li + li, .today-work li + li { border-top: 1px solid var(--rule); }
+.today-hl li:first-child, .today-work li:first-child { border-radius: var(--r-card) var(--r-card) 0 0; }
+.today-hl li:last-child, .today-work li:last-child { border-radius: 0 0 var(--r-card) var(--r-card); }
+.today-hl li:only-child, .today-work li:only-child { border-radius: var(--r-card); }
+.today-hl li:hover, .today-work li:hover { --faint: var(--muted); background: var(--active); }
+.today-hl li { gap: 12px; }
+.today-hl .t { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.today-hl .who { color: var(--muted); font-size: 13px; }
+.today-hl .m { color: var(--faint); font-size: 13px; white-space: nowrap; }
+
+/* Thẻ chờ, đề xuất */
+.today-card { display: grid; gap: 6px; justify-items: start; }
+.today-card > :first-child { width: 100%; }
+/* Thẻ còn sống đã có khung riêng (cùng loại thẻ chờ với chat) nên không bọc thêm khung; link "Mở trong hội thoại" đứng ngay dưới. */
+.today-card.live { gap: 4px; }
+.today-card.live > :first-child { margin: 0; box-sizing: border-box; }
+.today-card.live > p:first-child { padding: 16px; border-radius: var(--r-card); background: var(--card-raised); box-shadow: var(--shadow-wait); }
+.today-card-foot { padding: 0 4px; }
+.today-late, .today-sug { display: grid; gap: 10px; padding: 16px; border-radius: var(--r-card); background: var(--surface); width: 100%; box-sizing: border-box; }
+/* Câu hỏi còn trả lời được là việc đang chờ người dùng: cùng khung với thẻ chờ. */
+.today-late { background: var(--card-raised); box-shadow: var(--shadow-wait); }
+.today-late-h { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.today-late-h .who { font-weight: 500; }
+.today-late-h time { margin-left: auto; color: var(--faint); font-size: var(--fs-small); }
+.today-late .q { font-weight: 500; overflow-wrap: anywhere; }
+.today-field { display: grid; gap: 6px; }
+.today-field > span, .today-why-own > span { color: var(--muted); font-size: 13px; }
+.today-field textarea, .today-why-own input { padding: 8px 12px; border: 1px solid var(--control); border-radius: var(--r-control); background: var(--ground); color: var(--text); font: inherit; resize: vertical; }
+.today-why-own input { height: var(--control-height); padding-block: 0; }
+.today-field textarea:focus-visible, .today-why-own input:focus-visible { outline: none; border-color: var(--accent); box-shadow: var(--focus-ring); }
+.today-preview { padding: 10px 12px; border-radius: var(--r-control); background: var(--card-in); color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+.today-preview span { color: var(--faint); }
+.today-acts { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.today-sug h3 { font-size: var(--fs-body); font-weight: 600; overflow-wrap: anywhere; }
+.today-sug-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; color: var(--muted); font-size: 13px; }
+.today-toggle { display: inline-flex; align-items: center; gap: 2px; padding: 0; border: 0; background: transparent; color: var(--muted); font: inherit; cursor: pointer; }
+.today-toggle:hover { color: var(--text); }
+.today-toggle .i { width: 14px; height: 14px; transition: transform var(--t-fast) var(--ease-out); }
+.today-toggle[aria-expanded="true"] .i { transform: rotate(90deg); }
+.today-ev { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.today-ev li { display: grid; gap: 4px; justify-items: start; padding: 12px; border-radius: var(--r-control); background: var(--ground); }
+.today-ev .k { color: var(--accent); font-size: var(--fs-small); font-weight: 500; }
+.today-ev blockquote { margin: 0; padding-left: 10px; border-left: 2px solid var(--control); color: var(--text); overflow-wrap: anywhere; }
+.today-why { display: grid; gap: 10px; }
+.today-why p { color: var(--muted); }
+.today-why p strong { color: var(--text); font-weight: 600; }
+.today-why-pick { display: flex; flex-wrap: wrap; gap: 8px; }
+.today-why-pick .ghost[aria-pressed="true"] { background: var(--raised); border-color: var(--accent); }
+.today-why-own { display: grid; gap: 6px; }
+
+/* Việc dở */
+.today-work li { flex-wrap: wrap; gap: 4px 12px; }
+.today-work .t { flex: 1; min-width: 200px; overflow-wrap: anywhere; }
+.today-work .b, .today-when { color: var(--faint); font-size: 13px; }
+.today-owed .acts { display: inline-flex; align-items: center; gap: 4px; }
+.today-owed .text-act { display: inline-flex; align-items: center; text-decoration: none; }
+.today-pill { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: var(--r-pill); font-size: var(--fs-small); font-weight: 500; white-space: nowrap; }
+.today-pill.warn { background: var(--pill-warning-bg); color: var(--pill-warning-ink); }
+
+@media (max-width: 767px) {
+  .today-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .today-hl li { flex-wrap: wrap; }
+  .today-hl .t { flex-basis: 100%; }
+  .today-late-h time { margin-left: 0; }
+  .today-owed .acts { flex-basis: 100%; justify-content: flex-end; }
+  .today-owed .acts > * { min-height: 44px; }
+}
+
+/* NC21b: khối Theo dõi của tôi */
+.watch-sum { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
+.watch-line .watch-ins { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.watch-err { flex-basis: 100%; margin: 0; }
+.watch-form { display: grid; gap: 12px; padding: 12px; margin-top: 8px; border-radius: var(--r-card); background: var(--surface); }
+.watch-f { display: grid; gap: 6px; border: 0; padding: 0; margin: 0; }
+.watch-f legend { padding: 0; margin-bottom: 4px; }
+.watch-f textarea { width: 100%; box-sizing: border-box; padding: 8px 12px; border: 1px solid var(--control); border-radius: var(--r-control); background: var(--ground); color: var(--text); font: inherit; resize: vertical; }
+.watch-at input { height: var(--control-height); padding: 0 10px; border: 1px solid var(--control); border-radius: var(--r-control); background: var(--ground); color: var(--text); font: inherit; }
+div.watch-f[role="radiogroup"] { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.watch-bot { display: flex; align-items: center; gap: 8px; }
+.watch-bot.off { opacity: .55; }
+.watch-kind[aria-checked="true"] { background: var(--raised); border-color: var(--accent); }
+.watch-at { display: inline-flex; align-items: center; gap: 6px; }
+.watch-actions { display: flex; gap: 8px; }
+
+/* NC19: thẻ duyệt workflow (khối "Workflow chờ bạn duyệt"): cùng kiểu thẻ chờ với chat; đã xử lý thì chỉ còn chữ. */
+.wfa-card { display: grid; gap: 10px; padding: 16px; border-radius: var(--r-card); background: var(--card-raised); box-shadow: var(--shadow-wait); width: 100%; box-sizing: border-box; }
+.wfa-card.done { padding: 4px; background: transparent; box-shadow: none; }
+.wfa-reset { justify-self: start; align-self: start; }
+@media (max-width: 767px) { .wfa-reset { min-height: 44px; } }
+.wfa-head { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; }
+.wfa-chip { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: var(--r-pill); background: var(--pill-neutral-bg); color: var(--pill-neutral-ink); font-size: var(--fs-small); font-weight: 500; white-space: nowrap; }
+.wfa-chip.off { background: var(--surface); color: var(--muted); }
+.wfa-title { font-size: var(--fs-body); font-weight: 600; overflow-wrap: anywhere; }
+.wfa-text { width: 100%; box-sizing: border-box; padding: 8px 12px; border: 1px solid var(--control); border-radius: var(--r-control); background: var(--ground); color: var(--text); font: inherit; resize: vertical; }
+.wfa-text:focus-visible { outline: none; border-color: var(--accent); box-shadow: var(--focus-ring); }
+.wfa-acts > button { max-width: 100%; white-space: normal; height: auto; min-height: 36px; padding-block: 6px; overflow-wrap: anywhere; text-align: left; }
+.wfa-acts > button[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
+.wfa-hint { margin: 0; color: var(--muted); font-size: 13px; }
+.wfa-acts, .wfa-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.wfa-left { margin-left: auto; color: var(--muted); font-size: 13px; }
+.wfa-done { margin: 0; color: var(--text); font-weight: 500; overflow-wrap: anywhere; }
+.wfa-done:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--r-chip); }
+.today .wfa-link { min-height: 32px; }
+/* NC24: việc ghi sẽ chạy sau thẻ duyệt */
+.wfa-writes { display: grid; gap: 8px; min-width: 0; }
+.wfa-writes-h { margin: 0; color: var(--muted); font-size: 13px; }
+.wfa-write { display: grid; gap: 6px; padding: 10px; border-radius: var(--r-control); background: var(--surface); min-width: 0; }
+.wfa-write-t { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-weight: 600; overflow-wrap: anywhere; }
+.wfa-via { color: var(--muted); font-size: 13px; font-weight: 400; }
+.wfa-args { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 13px; }
+.wfa-args th, .wfa-args td { padding: 6px 8px; text-align: left; vertical-align: top; border-top: 1px solid var(--rule); overflow-wrap: anywhere; }
+.wfa-args thead th { border-top: 0; color: var(--muted); font-weight: 500; }
+.wfa-args tbody th { width: 28%; font-weight: 500; }
+.wfa-args td:last-child { width: 22%; }
+.wfa-val { white-space: pre-wrap; unicode-bidi: isolate; }
+.wfa-step { color: var(--muted); font-size: 13px; font-weight: 400; unicode-bidi: isolate; }
+.wfa-write-t > span { unicode-bidi: isolate; }
+.wfa-type { color: var(--muted); }
+.wfa-none { color: var(--pill-warning-ink); font-style: normal; }
+.wfa-more { display: inline-flex; margin-left: 6px; min-height: 28px; }
+.wfa-blocked { margin: 0; padding: 8px 10px; border-radius: var(--r-control); background: var(--pill-negative-bg); color: var(--pill-negative-ink); font-size: 13px; overflow-wrap: anywhere; }
+@media (max-width: 767px) {
+  .wfa-more { min-height: 44px; }
+  .wfa-args tbody th { width: 34%; }
+  .wfa-args td:last-child { width: 26%; }
+  .wfa-acts > button, .wfa-foot .btn-text { min-height: 44px; }
+  .today .wfa-link { min-height: 44px; }
+  .wfa-left { margin-left: 0; flex-basis: 100%; order: 3; }
+}
+
+/* NC25 thẻ duyệt cả lô (bản vẽ màn 3): bảng chọn dòng; điện thoại thành danh sách dọc. Chỉ dùng ">" để không đụng bảng tham số lồng bên trong. */
+.wf-batch { display: grid; gap: 8px; min-width: 0; }
+.wf-batch-desc { margin: 0; color: var(--muted); font-size: 13px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.wf-batch-wrap { overflow-x: auto; min-width: 0; border: 1px solid var(--rule); border-radius: var(--r-control); }
+.wf-batch-table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 13px; }
+.wf-batch-table > thead > tr > th { color: var(--muted); font-weight: 500; text-align: left; white-space: nowrap; }
+.wf-batch-table > * > tr > th, .wf-batch-table > * > tr > td { padding: 8px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; overflow-wrap: break-word; }
+.wf-batch-table > tbody > tr:last-child > td { border-bottom: 0; }
+.wf-batch-table > tbody > tr:not(.wf-batch-detail):hover { background: var(--raised); }
+.wf-batch-table > tbody > tr.off > .wf-batch-cell { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--muted); }
+.wf-batch-table > tbody > tr:has(+ .wf-batch-detail) > td { border-bottom: 0; }
+.wf-batch-chk { width: 32px; }
+.wf-batch-chk input { width: 16px; height: 16px; margin: 2px 0 0; accent-color: var(--accent); cursor: pointer; }
+.wf-batch-chk input:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.wf-batch-all { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+.wf-batch-all-t { display: none; }
+.wf-batch-table > tbody > tr > .wf-batch-send { padding-block: 2px; }
+.wf-batch-more { white-space: nowrap; }
+.wf-batch-detail > td { padding-top: 0; }
+.wf-batch-detail.off { opacity: .6; }
+/* Vùng aria-live luôn dựng (kể cả rỗng) để trình đọc màn hình đọc được thay đổi; rỗng thì không chiếm chỗ. */
+.wf-batch-count:empty { margin: 0; height: 0; overflow: hidden; }
+.wf-batch-sel { display: grid; gap: 4px; }
+.wf-batch-off { margin: 0; padding-left: 18px; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+@media (max-width: 767px) {
+  .wf-batch-chk input { width: 20px; height: 20px; }
+  .wf-batch-more { min-height: 44px; }
+}
+@media (max-width: 520px) {
+  .wf-batch-table { min-width: 0; }
+  .wf-batch-table, .wf-batch-table > tbody, .wf-batch-table > thead, .wf-batch-table > thead > tr { display: block; }
+  .wf-batch-table > thead > tr > th:not(:first-child) { display: none; }
+  .wf-batch-table > thead > tr > th { display: block; }
+  .wf-batch-all { min-height: 44px; }
+  .wf-batch-all-t { display: inline; color: var(--text); }
+  .wf-batch-table > tbody > tr { display: grid; grid-template-columns: 36px minmax(0, 1fr); padding: 8px 0; border-bottom: 1px solid var(--rule); }
+  .wf-batch-table > tbody > tr:last-child, .wf-batch-table > tbody > tr:has(+ .wf-batch-detail) { border-bottom: 0; }
+  .wf-batch-table > tbody > tr > td { border: 0; padding: 2px 10px 2px 4px; overflow-wrap: anywhere; }
+  .wf-batch-table > tbody > tr > td.wf-batch-chk { grid-row: 1 / span 8; padding-left: 10px; width: auto; }
+  .wf-batch-table > tbody > tr > td:not(.wf-batch-chk) { grid-column: 2; }
+  .wf-batch-table > tbody > tr > td[data-col]:not(:nth-child(2))::before { content: attr(data-col) ": "; color: var(--muted); }
+  .wf-batch-table > tbody > tr > td:nth-child(2) { font-weight: 500; }
+  .wf-batch-table > tbody > tr.wf-batch-detail { grid-template-columns: minmax(0, 1fr); padding-top: 0; }
+  .wf-batch-table > tbody > tr.wf-batch-detail > td { grid-column: 1; padding: 0 10px 8px; }
+}
+
+/* GĐ 1: trang "Chờ bạn". Mỗi việc một khối: dòng nơi phát sinh và hạn, rồi thẻ. */
+.wait-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
+.wait-item { display: grid; gap: 6px; min-width: 0; scroll-margin: 16px; }
+.wait-meta { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; padding: 0 4px; }
+.wait-where { min-width: 0; font-weight: 500; overflow-wrap: anywhere; }
+.wait-left { color: var(--muted); font-size: 13px; white-space: nowrap; }
+.wait-left.soon { color: var(--warning); font-weight: 500; }
+.wait-parked { margin: 0; padding: 10px 14px; border-radius: var(--r-control); background: var(--pill-warning-bg); color: var(--pill-warning-ink); font-size: 13px; }
+/* Phần đã xử lý chỉ là một dòng chữ. */
+.wait-handled { margin: 0; padding: 0 4px; color: var(--muted); font-size: 13px; }
+.wait-item[data-focus] .today-card > :first-child { outline: 2px solid var(--accent); outline-offset: 3px; }
+.wait-skel { display: grid; gap: 20px; }
+.wait-skel span { height: 132px; border-radius: var(--r-card); background: var(--surface); animation: wait-pulse 1.4s ease-in-out infinite; }
+@keyframes wait-pulse { 50% { opacity: .5; } }
+@media (prefers-reduced-motion: reduce) { .wait-skel span { animation: none; } }
+@media (max-width: 767px) {
+  .today .today-body :is(button:not(.sw), a.text-act, a.btn-primary, summary, select, textarea, input:not([type="checkbox"], [type="radio"])) { min-height: 44px; }
+  .today .today-body :is(.watch-bot, .wf-batch-all) { min-height: 44px; }
+}

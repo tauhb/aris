@@ -1,0 +1,14 @@
+{
+  "name": "@aris/runtime",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": { "test": "vitest run", "dev": "tsx src/main.ts", "eval:approval": "tsx eval/approval/run.ts", "eval:cache": "tsx eval/cache/run.ts", "eval:group": "tsx eval/group/run.ts", "eval:route": "tsx eval/route/run.ts", "eval:verify": "tsx eval/verify/run.ts", "eval:resume": "tsx eval/resume/run.ts", "eval:memory": "tsx eval/memory/run.ts", "eval:kb": "tsx eval/kb/run.ts", "eval:capture": "tsx eval/capture/run.ts", "eval:approve": "tsx eval/capture/approve.ts" },
+  "dependencies": {
+    "@aris/contracts": "workspace:*", "@aris/db": "workspace:*", "@aris/mail": "workspace:*", "@deepseek-ai/dsh": "0.2.2-alpha.3", "@hono/node-server": "2.1.5", "@modelcontextprotocol/client": "2.2.0",
+    "drizzle-orm": "0.45.4", "fflate": "0.8.2", "hono": "4.13.16", "mammoth": "1.13.0", "tsx": "4.20.6", "turndown": "7.2.4", "unpdf": "2.2.2", "ws": "8.18.3", "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@aris/evals": "workspace:*", "@aris/testkit": "workspace:*", "@types/node": "24.10.1", "@types/turndown": "5.0.6", "@types/ws": "8.18.1", "vitest": "3.2.4"
+  }
+}
